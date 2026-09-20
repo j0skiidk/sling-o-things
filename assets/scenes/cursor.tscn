@@ -1,0 +1,92 @@
+[gd_scene load_steps=8 format=3 uid="uid://2t4ufj6gu7ul"]
+
+[ext_resource type="Script" uid="uid://dsu8v2spge7en" path="res://assets/scripts/cursor.gd" id="1_18h5y"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_18h5y"]
+radius = 4.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_puqjs"]
+radius = 8.0
+height = 16.0
+
+[sub_resource type="PrismMesh" id="PrismMesh_18h5y"]
+left_to_right = 0.0
+
+[sub_resource type="Animation" id="Animation_eta0n"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("mesh:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_18h5y"]
+resource_name = "select"
+length = 0.16667001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("mesh:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666669),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(0.75, 0.75), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rlg3c"]
+_data = {
+&"RESET": SubResource("Animation_eta0n"),
+&"select": SubResource("Animation_18h5y")
+}
+
+[node name="cursor" type="Node2D" groups=["cursor"]]
+script = ExtResource("1_18h5y")
+
+[node name="area" type="Area2D" parent="." groups=["cursor"]]
+collision_layer = 16
+collision_mask = 16
+
+[node name="collision" type="CollisionShape2D" parent="area"]
+shape = SubResource("CircleShape2D_18h5y")
+
+[node name="mesh" type="Node2D" parent="."]
+
+[node name="shape" type="Node2D" parent="mesh"]
+
+[node name="base" type="MeshInstance2D" parent="mesh/shape"]
+position = Vector2(8, 8)
+rotation = 1.5707964
+scale = Vector2(1.000567, 1.0000001)
+mesh = SubResource("CapsuleMesh_puqjs")
+
+[node name="corner" type="MeshInstance2D" parent="mesh/shape"]
+position = Vector2(4.002262, 4.000002)
+scale = Vector2(8.004536, 8.000001)
+mesh = SubResource("PrismMesh_18h5y")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="mesh"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -8.0
+offset_right = 24.0
+offset_bottom = 16.0
+bbcode_enabled = true
+text = "[font_size=8]p1"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="animPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_rlg3c")
+}

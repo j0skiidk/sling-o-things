@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://djc73ae6kjq0g"]
+
+[ext_resource type="Script" uid="uid://bvgneb0w64dld" path="res://assets/scripts/world.gd" id="1_yuetg"]
+[ext_resource type="PackedScene" uid="uid://q0kfnieqity2" path="res://assets/scenes/platform.tscn" id="2_qmdfo"]
+[ext_resource type="Script" uid="uid://chetebye31bxe" path="res://assets/scripts/plr_data_txt.gd" id="3_gc7y0"]
+
+[node name="world" type="Node2D" unique_id=1588875126]
+script = ExtResource("1_yuetg")
+
+[node name="platforms" type="Node" parent="." unique_id=1154442400]
+
+[node name="platform" parent="platforms" unique_id=1357777842 instance=ExtResource("2_qmdfo")]
+position = Vector2(0, 128)
+
+[node name="ColorRect" type="ColorRect" parent="platforms" unique_id=1756306974]
+offset_left = -288.0
+offset_top = 128.0
+offset_right = 288.0
+offset_bottom = 160.0
+
+[node name="cam2D" type="Camera2D" parent="." unique_id=633399455 groups=["camera"]]
+zoom = Vector2(2, 2)
+
+[node name="spawn" type="Marker2D" parent="." unique_id=88235565]
+position = Vector2(0, 64)
+
+[node name="plrDataTxt" type="RichTextLabel" parent="." unique_id=138278691]
+offset_left = -288.0
+offset_top = -160.0
+offset_right = -128.0
+offset_bottom = 160.0
+bbcode_enabled = true
+script = ExtResource("3_gc7y0")

@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://bqkbf70t8kv20"]
+
+[ext_resource type="Script" uid="uid://ooh62quo302f" path="res://assets/scripts/test_enemy.gd" id="1_nhhjo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uhp7l"]
+size = Vector2(16, 16)
+
+[sub_resource type="QuadMesh" id="QuadMesh_nhhjo"]
+size = Vector2(16, 16)
+
+[node name="testEnemy" type="Area2D" groups=["test_enemy"]]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_nhhjo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_uhp7l")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+mesh = SubResource("QuadMesh_nhhjo")

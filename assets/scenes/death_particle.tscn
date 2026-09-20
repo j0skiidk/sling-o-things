@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://du56r201pf5qr"]
+
+[ext_resource type="Texture2D" uid="uid://bqfro8atbcwbn" path="res://assets/sprites/dust.png" id="1_7e5d1"]
+[ext_resource type="Script" uid="uid://dqt1ss4b5fhc6" path="res://assets/scripts/death_particle.gd" id="1_n4sxs"]
+
+[node name="deathParticle" type="CPUParticles2D" unique_id=662990163]
+emitting = false
+amount = 50
+texture = ExtResource("1_7e5d1")
+lifetime = 3.0
+one_shot = true
+explosiveness = 0.85
+lifetime_randomness = 1.0
+local_coords = true
+spread = 25.0
+gravity = Vector2(0, -100)
+initial_velocity_min = 25.0
+initial_velocity_max = 200.0
+angular_velocity_min = -60.0
+angular_velocity_max = 60.0
+scale_amount_max = 4.0
+script = ExtResource("1_n4sxs")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

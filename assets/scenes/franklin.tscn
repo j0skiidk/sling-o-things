@@ -1,0 +1,58 @@
+[gd_scene load_steps=6 format=3 uid="uid://capbqprikrvbq"]
+
+[ext_resource type="Script" uid="uid://dvhf55rrna0a4" path="res://assets/scripts/franklin.gd" id="1_i2av7"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_i2av7"]
+friction = 0.1
+bounce = 0.75
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_05yvo"]
+radius = 12.0
+height = 24.0
+
+[sub_resource type="PrismMesh" id="PrismMesh_tdq2k"]
+size = Vector3(12, 12, -0.075)
+
+[sub_resource type="SphereMesh" id="SphereMesh_gt15m"]
+radius = 12.0
+height = 24.0
+
+[node name="franklin" type="RigidBody2D" groups=["enemy"]]
+collision_layer = 4
+collision_mask = 8
+physics_material_override = SubResource("PhysicsMaterial_i2av7")
+gravity_scale = 0.0
+lock_rotation = true
+script = ExtResource("1_i2av7")
+
+[node name="collision" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_05yvo")
+
+[node name="mesh" type="Node2D" parent="."]
+
+[node name="wingTR" type="MeshInstance2D" parent="mesh"]
+position = Vector2(12, -1.0000001)
+rotation = 1.3089969
+scale = Vector2(0.99999994, 0.99999994)
+mesh = SubResource("PrismMesh_tdq2k")
+
+[node name="wingTR2" type="MeshInstance2D" parent="mesh"]
+position = Vector2(-12, -1.0000001)
+rotation = -1.3089969
+scale = Vector2(0.99999994, 0.99999994)
+mesh = SubResource("PrismMesh_tdq2k")
+
+[node name="body" type="MeshInstance2D" parent="mesh"]
+modulate = Color(0.848167, 0.3635336, 0.3653047, 1)
+mesh = SubResource("SphereMesh_gt15m")
+
+[node name="hoverTimer" type="Timer" parent="."]
+
+[node name="diveTimer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[node name="moveCast" type="RayCast2D" parent="."]
+collision_mask = 8
+
+[connection signal="timeout" from="diveTimer" to="." method="_on_dive_timer_timeout"]

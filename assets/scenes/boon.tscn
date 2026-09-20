@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://ca7xxyubiid2d"]
+
+[ext_resource type="Script" uid="uid://bte45lg8x2cda" path="res://assets/scripts/boon.gd" id="1_0tbpn"]
+[ext_resource type="FontFile" uid="uid://bbb62o6pkx8ix" path="res://assets/fonts/LowresPixel-Regular.otf" id="2_pcjug"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6xs2h"]
+size = Vector2(64, 64)
+
+[sub_resource type="QuadMesh" id="QuadMesh_be5n7"]
+size = Vector2(64, 64)
+
+[node name="boon" type="Area2D" unique_id=2038533986 groups=["boon"]]
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("1_0tbpn")
+
+[node name="collision" type="CollisionShape2D" parent="." unique_id=1078054583]
+shape = SubResource("RectangleShape2D_6xs2h")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1380984075]
+mesh = SubResource("QuadMesh_be5n7")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MeshInstance2D" unique_id=2105414615]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -16.0
+offset_right = 32.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("2_pcjug")
+bbcode_enabled = true
+text = "[font_size=12][b][wave]play?[/wave]"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1

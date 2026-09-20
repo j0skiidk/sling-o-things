@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://conuqynqrde4o"]
+
+[ext_resource type="Texture2D" uid="uid://bqfro8atbcwbn" path="res://assets/sprites/dust.png" id="1_c6t5y"]
+[ext_resource type="Script" uid="uid://bolc7l2odp6hf" path="res://assets/scripts/hit_particle.gd" id="2_lo3g3"]
+
+[node name="hitParticle" type="CPUParticles2D" unique_id=950418802]
+emitting = false
+amount = 10
+texture = ExtResource("1_c6t5y")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.85
+local_coords = true
+gravity = Vector2(0, 0)
+initial_velocity_min = 25.0
+initial_velocity_max = 100.0
+angular_velocity_min = -180.0
+angular_velocity_max = 180.0
+linear_accel_min = -50.0
+linear_accel_max = -50.0
+damping_min = 1.0
+damping_max = 1.0
+angle_max = 360.0
+scale_amount_min = 0.25
+scale_amount_max = 2.0
+script = ExtResource("2_lo3g3")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

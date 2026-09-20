@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://nq1oqv0vtsbg"]
+
+[ext_resource type="Script" uid="uid://8oshpkukm8yo" path="res://assets/scripts/player.gd" id="1_rwm0n"]
+[ext_resource type="Texture2D" uid="uid://davjalm3ar76s" path="res://assets/sprites/dot_line.png" id="4_0hrit"]
+[ext_resource type="Texture2D" uid="uid://cg5gdp351o3ju" path="res://assets/sprites/5x5_x.png" id="5_o5c66"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ysycn"]
+radius = 8.0
+height = 24.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_rwm0n"]
+radius = 8.0
+height = 24.0
+
+[node name="player" type="CharacterBody2D" unique_id=1219909041 groups=["player"]]
+process_mode = 3
+collision_mask = 8
+script = ExtResource("1_rwm0n")
+
+[node name="ui" type="Node2D" parent="." unique_id=265818293]
+
+[node name="name" type="RichTextLabel" parent="ui" unique_id=1461042253]
+offset_left = -20.0
+offset_top = -24.0
+offset_right = 20.0
+offset_bottom = -12.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+bbcode_enabled = true
+text = "[font_size=8]name"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="percent" type="RichTextLabel" parent="ui" unique_id=1265353907]
+offset_left = -27.0
+offset_top = -37.0
+offset_right = 27.0
+offset_bottom = -20.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+bbcode_enabled = true
+text = "[font_size=12][b]67%"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="aimNode" type="Node2D" parent="." unique_id=1340152493]
+visible = false
+
+[node name="aimCast" type="RayCast2D" parent="aimNode" unique_id=1942722209]
+target_position = Vector2(32, 0)
+
+[node name="line" type="Line2D" parent="aimNode" unique_id=2113605882]
+texture_repeat = 2
+points = PackedVector2Array(0, 0, 32, 0)
+width = 3.0
+default_color = Color(0.92156863, 0.92156863, 0.9254902, 1)
+texture = ExtResource("4_0hrit")
+texture_mode = 1
+joint_mode = 2
+
+[node name="x" type="Sprite2D" parent="aimNode" unique_id=405128466]
+modulate = Color(0.78352344, 0.7835234, 0.7835234, 1)
+position = Vector2(32, 0)
+texture = ExtResource("5_o5c66")
+
+[node name="collision" type="CollisionShape2D" parent="." unique_id=349769675]
+shape = SubResource("CapsuleShape2D_ysycn")
+
+[node name="ph_sprite" type="MeshInstance2D" parent="." unique_id=193259254]
+mesh = SubResource("CapsuleMesh_rwm0n")
+
+[node name="hold" type="Marker2D" parent="." unique_id=1535009891]
+position = Vector2(-6, 0)
+
+[node name="chargeTimer" type="Timer" parent="." unique_id=965630927]
+one_shot = true
+
+[node name="onScreenNotif2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=2060600659]
+rect = Rect2(-8, -12, 16, 24)

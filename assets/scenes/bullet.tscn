@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://docqjg5j2sm0m"]
+
+[ext_resource type="Script" uid="uid://bkkxovh6khk6q" path="res://assets/scripts/bullet.gd" id="1_bnlrb"]
+[ext_resource type="Texture2D" uid="uid://b5ru5aqm82l2o" path="res://assets/sprites/pellet.png" id="2_8hx1n"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8hx1n"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8hx1n"]
+radius = 4.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0t1ha"]
+radius = 6.0
+
+[node name="bullet" type="RigidBody2D" unique_id=367424409 groups=["bullet"]]
+collision_layer = 2
+collision_mask = 8
+physics_material_override = SubResource("PhysicsMaterial_8hx1n")
+lock_rotation = true
+script = ExtResource("1_bnlrb")
+
+[node name="collision" type="CollisionShape2D" parent="." unique_id=877112404]
+shape = SubResource("CircleShape2D_8hx1n")
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=2141508382]
+texture = ExtResource("2_8hx1n")
+
+[node name="lifetimeTimer" type="Timer" parent="." unique_id=1256428969]
+wait_time = 3.0
+one_shot = true
+
+[node name="fadeTimer" type="Timer" parent="." unique_id=2040877978]
+wait_time = 0.1
+one_shot = true
+
+[node name="hitBox" type="Area2D" parent="." unique_id=497672999]
+collision_layer = 2
+collision_mask = 13
+
+[node name="collision" type="CollisionShape2D" parent="hitBox" unique_id=469620014]
+shape = SubResource("CircleShape2D_0t1ha")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="lifetimeTimer" to="." method="_on_lifetime_timeout"]
+[connection signal="timeout" from="fadeTimer" to="." method="_on_fade_timer_timeout"]
+[connection signal="area_entered" from="hitBox" to="." method="on_hb_area_entered"]
+[connection signal="body_entered" from="hitBox" to="." method="on_hb_body_entered"]

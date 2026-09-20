@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cevs5son62eam"]
+
+[ext_resource type="Script" uid="uid://cpy4r0jgwbvy" path="res://assets/scripts/item_picker.gd" id="1_081j1"]
+[ext_resource type="PackedScene" uid="uid://ca7xxyubiid2d" path="res://assets/scenes/boon.tscn" id="2_6tvmn"]
+
+[node name="item_picker" type="Node2D" unique_id=1563692679]
+script = ExtResource("1_081j1")
+
+[node name="cam2D" type="Camera2D" parent="." unique_id=1149148097 groups=["camera"]]
+zoom = Vector2(2, 2)
+
+[node name="boon" parent="." unique_id=2038533986 instance=ExtResource("2_6tvmn")]
+position = Vector2(-128, 0)
+
+[node name="boon2" parent="." unique_id=1851291131 instance=ExtResource("2_6tvmn")]
+
+[node name="boon3" parent="." unique_id=2002096569 instance=ExtResource("2_6tvmn")]
+position = Vector2(128, 0)

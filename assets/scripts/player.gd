@@ -1,0 +1,284 @@
+extends CharacterBody2D
+class_name Player
+
+@export_category("Components")
+@export var profile = ""
+@export var dti = ""
+@export var plr_int = 0
+
+var dt : String
+var di : int
+
+const WALK_SPEED = 200.0
+const JUMP_HEIGHT = -300.0
+const GRAVITY = 15.0
+const WALK_DRAG = 0.15
+const IDLE_DRAG = 0.25
+
+var walk_check: float
+var jump_check: bool
+var aim_check: bool
+
+var dir = 1
+var move_drag = 0.15
+
+var dmg_per = 0
+
+var is_aiming = false
+var pull_dist = 16
+var vis_dist = 6
+var aim_drag = 0.5
+var aim_dist : float
+var aim_ang : float
+
+@onready var aim_node = $aimNode
+var vis_aim
+@onready var mrk_hold = $hold 
+var hold_off : Vector2
+var mrk_aim : Marker2D
+@onready var time_charge = $chargeTimer
+var chrg_mult : float
+@onready var ui_nam = $ui/name
+@onready var ui_per = $ui/percent
+@onready var scr_notif = $onScreenNotif2D
+var time_death : Timer
+
+var ss_pl = preload("res://assets/scenes/slingshot.tscn")
+var ss : Node2D
+
+var bu_pl = preload("res://assets/scenes/bullet.tscn")
+var bu : Node2D
+
+var dp_pl = preload("res://assets/scenes/death_particle.tscn")
+var dp : CPUParticles2D
+
+var scene : Node
+
+var stats
+var items = []
+
+signal on_death
+
+func _ready() -> void:
+	# get current scene
+	scene = get_tree().current_scene
+	
+	# live player
+	Game.live_player(dti)
+	
+	# set the device type + index
+	dt = dti.split("_")[0]
+	di = int(dti.split("_")[1])
+	# print("d: " + dti)
+	# print("t: " + dt)
+	# print("i: " + str(di))
+	
+	# stats
+	
+	# set aim visual aid nodes
+	vis_aim = {
+		"line" : aim_node.get_node("line"),
+		"cast" : aim_node.get_node("aimCast"),
+		"x" : aim_node.get_node("x")
+	}
+	
+	# make a slingshot
+	ss = ss_pl.instantiate()
+	add_child(ss)
+	
+	# signals
+	scr_notif.screen_exited.connect(screen_fallout)
+	scr_notif.screen_entered.connect(screen_return)
+
+func _physics_process(_delta: float) -> void:
+	## PAUSE
+	if Input.is_action_just_pressed("pause"):
+		get_tree().paused = !get_tree().paused
+	
+	stats = Game.players[dti]["stats"]["p"]
+	
+	## GRAVITY
+	if not is_on_floor():
+		velocity.y += GRAVITY * stats["grav_mult"]
+
+	## INPUTS
+	# controller
+	if dt == "joy":
+		walk_check = Input.get_joy_axis(di, JOY_AXIS_LEFT_X)
+		jump_check = Input.is_joy_button_pressed(di, Global.profile_list[profile]["joy_con"]["mjump"])
+		var joy_rax = Vector2(Input.get_joy_axis(di, JOY_AXIS_RIGHT_X), Input.get_joy_axis(di, JOY_AXIS_RIGHT_Y))
+		var joy_rdist = joy_rax.length()
+		aim_check = joy_rdist > 0.5 and joy_rdist * (pull_dist * 1.35) >= hold_off.length()
+	# keyboard
+	elif dt == "kb":
+		if Input.is_key_pressed(Global.profile_list[profile]["kb_con"]["mleft"]):
+			walk_check = -1.0
+		elif Input.is_key_pressed(Global.profile_list[profile]["kb_con"]["mright"]):
+			walk_check = 1.0
+		else:
+			walk_check = 0.0
+		jump_check = Input.is_key_pressed(Global.profile_list[profile]["kb_con"]["mjump"])
+		aim_check = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+
+	## MOVEMENT
+	# jumping
+	if jump_check and is_on_floor():
+		velocity.y = JUMP_HEIGHT
+ 	# walking
+	
+	if abs(walk_check) > 0.175: 
+		if abs(velocity.x) < WALK_SPEED * stats["run_mult"]:
+			velocity.x = lerpf(velocity.x, WALK_SPEED * sign(walk_check) * stats["run_mult"], move_drag)
+		else:
+			velocity.x = lerpf(velocity.x, WALK_SPEED * sign(walk_check) * stats["run_mult"], 0.05)
+		dir = sign(walk_check)
+	else:
+		if abs(velocity.x) < WALK_SPEED:
+			velocity.x = lerpf(velocity.x, 0.0, move_drag)
+		else:
+			velocity.x = lerpf(velocity.x, 0.0, 0.05)
+
+	## SLINGSHOT
+	# position
+	if ss:
+		ss.position = lerp(ss.position, hold_off, 0.1)
+	# aiming
+	if aim_check:
+		# make the visual aid visible
+		aim_node.visible = true
+		# create a bullet
+		if not bu:
+			bu = bu_pl.instantiate()
+			scene.add_child(bu)
+			bu.global_position = global_position - hold_off
+		# place bullet opposite of slingshot
+		bu.global_position = lerp(bu.global_position, global_position - hold_off, 0.9)
+		# start charge timer
+		if time_charge.is_stopped() and chrg_mult < 1.0: time_charge.start(stats["time_charge"])
+		# set charge %
+		
+		if (time_charge.wait_time - time_charge.time_left)/time_charge.wait_time > chrg_mult: 
+			chrg_mult = (time_charge.wait_time - time_charge.time_left)/time_charge.wait_time
+		# controller pull back
+		if dt == "joy":
+			if not is_aiming: is_aiming = true
+			if not mrk_aim:
+				mrk_aim = Marker2D.new()
+				add_child(mrk_aim)
+			var joy_ax = Vector2(Input.get_joy_axis(di, JOY_AXIS_RIGHT_X), Input.get_joy_axis(di, JOY_AXIS_RIGHT_Y))
+			hold_off = lerp(hold_off, -joy_ax * pull_dist, aim_drag)
+			if hold_off.length() > aim_dist: aim_dist = hold_off.length()
+			aim_ang = lerp(aim_ang, hold_off.angle(), aim_drag)
+		# keyboard pull back
+		elif dt == "kb":
+			if not mrk_aim:
+				mrk_aim = Marker2D.new()
+				add_child(mrk_aim)
+				mrk_aim.global_position = get_global_mouse_position()
+				if not is_aiming: is_aiming = true
+			else:
+				var dist = (mrk_aim.global_position - get_global_mouse_position())
+				if dist.length() < pull_dist:
+					hold_off = lerp(hold_off, dist, aim_drag)
+				else:
+					hold_off = lerp(hold_off, dist.normalized() * pull_dist, aim_drag)
+				aim_dist = hold_off.length()
+				aim_ang = hold_off.angle()
+		vis_aim["cast"].target_position = lerp(vis_aim["cast"].target_position, hold_off * 50, aim_drag)
+	else:
+		if mrk_aim:
+			mrk_aim.queue_free()
+			hold_off = Vector2(0,0)
+		if is_aiming and aim_dist > 4 and chrg_mult > 0.25:
+			shoot(aim_ang, aim_dist/pull_dist * chrg_mult)
+			aim_ang = 0.0
+			aim_dist = 0.0
+			is_aiming = false
+		else:
+			if bu:
+				bu.queue_free()
+		aim_node.visible = false
+		if not time_charge.is_stopped(): time_charge.stop()
+		chrg_mult = 0.0
+
+	# visual aid
+	if not vis_aim["cast"].is_colliding():
+		vis_aim["x"].position = hold_off * 3 * chrg_mult
+		vis_aim["line"].set_point_position(1, hold_off * 3 * chrg_mult)
+	else:
+		vis_aim["x"].position = hold_off * 3 * chrg_mult
+		vis_aim["line"].set_point_position(1, hold_off * 3 * chrg_mult)
+
+	## PLAYER UI
+	# set name
+	if profile == "default":
+		ui_nam.text = "[font_size=8]P" + str(plr_int + 1)
+	else:
+		ui_nam.text = "[font_size=8]" + profile
+	ui_nam.modulate = Global.plr_colors[plr_int]
+
+	#set damage%
+	var p_pf : String
+	if dmg_per < 25: 
+		ui_per.modulate = Color(1.0, 1.0, 1.0, 1.0)
+	elif dmg_per < 50: 
+		ui_per.modulate = Color(0.85, 0.425, 0.425, 1.0)
+		p_pf = "[i]"
+	elif dmg_per < 100: 
+		ui_per.modulate = Color(0.85, 0.213, 0.213, 1.0)
+		p_pf = "[wave]"
+	elif dmg_per < 150: 
+		ui_per.modulate = Color(0.5, 0.075, 0.075, 1.0)
+		p_pf = "[b][shake]"
+	else: 
+		ui_per.modulate = Color(0.35, 0.052, 0.052, 1.0)
+		p_pf = "[i][b][shake]"
+	ui_per.text = "[font_size=12]" + p_pf + str(dmg_per) + "%"
+
+	move_and_slide()
+
+func shoot(ang, dist):
+	bu.who = get_node(".")
+	bu.shoot(ang, dist)
+	bu = null
+
+func on_hurt(dmg, mult):
+	dmg_per += roundi(dmg * mult)
+
+func knockback(ang, spd):
+	var dir_vec = Vector2(cos(ang), sin(ang))
+	var mult = dmg_per * 10 * spd
+	velocity += dir_vec * mult / (stats["grav_mult"] * 2)
+
+func screen_fallout():
+	# print("P" + str(plr_int + 1) + ": \"im ded\"")
+	var time_death = Timer.new()
+	add_child(time_death)
+	time_death.name = "deathTimer"
+	time_death.wait_time = stats["time_death"]
+	time_death.one_shot = true
+	time_death.start()
+	time_death.timeout.connect(died)
+
+func screen_return():
+	for i in get_children():
+		if i is Timer and i.name == "deathTimer": 
+			i.paused = true
+			i.queue_free()
+			time_death = null
+			# print("timer stopped?")
+
+func died():
+	# print("im really ded")
+	
+	# make particles
+	dp = dp_pl.instantiate()
+	scene.add_child(dp)
+	dp.global_position = global_position
+	dp.splodey()
+
+	# kill player
+	Game.kill_player(dti)
+
+	# remove player
+	queue_free()
