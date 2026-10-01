@@ -42,8 +42,6 @@ func _process(_delta: float) -> void:
 		var joy_lax = Vector2(Input.get_joy_axis(di, JOY_AXIS_LEFT_X), Input.get_joy_axis(di, JOY_AXIS_LEFT_Y))
 		if joy_lax.length() > 0.5: move_check = lerp(move_check, joy_lax, 0.25)
 		else: move_check = lerp(move_check, Vector2(0.0, 0.0), 0.25)
-		acc_check = Input.is_joy_button_pressed(di, Global.profile_list["ui"]["joy"]["accept"])
-		back_check = Input.is_joy_button_pressed(di, Global.profile_list["ui"]["joy"]["back"])
 	elif dt == "kb":
 		if Input.is_key_pressed(KEY_W): move_check.y = lerp(move_check.y, -1.0, 0.5)
 		elif Input.is_key_pressed(KEY_S): move_check.y = lerp(move_check.y, 1.0, 0.5)
@@ -53,8 +51,10 @@ func _process(_delta: float) -> void:
 		elif Input.is_key_pressed(KEY_D):move_check.x = lerp(move_check.x, 1.0, 0.5)
 		else: move_check.x = lerp(move_check.x, 0.0, 0.25)
 		
-		acc_check = Input.is_key_pressed(Global.profile_list["ui"]["kb"]["accept"])
-		back_check = Input.is_key_pressed(Global.profile_list["ui"]["kb"]["back"])
+	if Global.profile_list["ui"][dt]["accept"] is not Array:
+		acc_check = Input.is_key_pressed(Global.profile_list["ui"][dt]["accept"])
+	if Global.profile_list["ui"][dt]["back"] is not Array:
+		back_check = Input.is_key_pressed(Global.profile_list["ui"][dt]["back"])
 
 	if (acc_check or back_check) and not cl:
 		if not cl:
@@ -83,3 +83,20 @@ func _process(_delta: float) -> void:
 		cl = false
 
 	position += move_check * spd
+
+func _input(event: InputEvent) -> void:
+	var k
+	var acc = Global.profile_list["ui"][dt]["accept"]
+	if (event is InputEventKey and dt == "kb") or (event is InputEventJoypadButton and dt == "joy"): 
+		if acc is Array:
+			if acc.has(event.keycode): 
+				k = event
+			elif acc.has(event.button_index): 
+				k = event
+		elif acc is JoyButton or acc is Key:
+			if acc == (event.keycode): 
+				k = event
+			elif acc == (event.button_index): 
+				k = event
+	
+	if k: acc_check = Input.is_key_pressed(event.keycode)
