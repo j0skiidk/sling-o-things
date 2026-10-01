@@ -25,11 +25,10 @@ var state = "menu"
 
 var boon_names = ["spd", "dmg", "hvy"]
 var boon_list = {
-	"spd" : {"stat": "run_mult", "type" : "p", "val": 0.1}, # +1 run
-	"dmg" : {"stat": "dmg", "type" : "p", "val": 0.5}, # +1 dmg
-	"hvy" : {"stat": "grav_mult", "type" : "p", "val": 0.25, "cntr" : "lgt"}, # +1 grav
-	"lgt" : {"stat": "grav_mult", "type" : "p", "val": -0.25, "cntr" : "hvy"}, # +1 grav
-	"sct" : {"stat": "time_charge", "type" : "p", "val": -0.1}, #shorter charge time
+	"spd" : {"stat": "run_mult", "val": 0.1}, # +1 run
+	"dmg" : {"stat": "dmg", "val": 0.5}, # +1 dmg
+	"hvy" : {"stat": "grav_mult", "val": 0.25}, # +1 grav
+	"lgt" : {"stat": "grav_mult", "val": -0.25} # +1 grav
 }
 
 var def_stats = {
@@ -116,5 +115,5 @@ func add_boon(dti, boon):
 		push_warning("bad boon: %s for %s" % [boon, dti])
 		return
 	var e = boon_list[boon]
-	players[dti]["stats"][e["type"]][e["stat"]] += e["val"]
+	players[dti]["stats"]["p"][e["stat"]] += e["val"]
 	players[dti]["boons"].append(boon)
