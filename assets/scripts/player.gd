@@ -9,7 +9,7 @@ class_name Player
 var dt : String
 var di : int
 
-const WALK_SPEED = 200.0
+const WALK_SPEED = 350.0
 const JUMP_HEIGHT = -300.0
 const GRAVITY = 15.0
 const WALK_DRAG = 0.15
@@ -25,11 +25,13 @@ var move_drag = 0.15
 var dmg_per = 0
 
 var is_aiming = false
-var pull_dist = 16
-var vis_dist = 6
+var pull_dist = 48
+var vis_dist = 32
 var aim_drag = 0.5
 var aim_dist : float
 var aim_ang : float
+
+var leg_rays = []
 
 @onready var aim_node = $aimNode
 var vis_aim
@@ -42,6 +44,9 @@ var chrg_mult : float
 @onready var ui_per = $ui/percent
 @onready var scr_notif = $onScreenNotif2D
 var time_death : Timer
+@onready var model = $model
+@onready var ray_legl = $model/legRays/leftRay
+@onready var ray_legr = $model/legRays/rightRay
 
 var ss_pl = preload("res://assets/scenes/slingshot.tscn")
 var ss : Node2D
@@ -85,6 +90,13 @@ func _ready() -> void:
 	# make a slingshot
 	ss = ss_pl.instantiate()
 	add_child(ss)
+	
+	# set color
+	if model:
+		var mat = ShaderMaterial.new()
+		mat.shader = preload("res://assets/shaders/player.gdshader").duplicate()
+		model.material = mat
+		model.material.set_shader_parameter("shift_amount", Global.plr_colors[plr_int].h * 360)
 	
 	# signals
 	scr_notif.screen_exited.connect(screen_fallout)
@@ -173,7 +185,7 @@ func _physics_process(_delta: float) -> void:
 		elif dt == "kb":
 			if not mrk_aim:
 				mrk_aim = Marker2D.new()
-				add_child(mrk_aim)
+				get_tree().current_scene.add_child(mrk_aim)
 				mrk_aim.global_position = get_global_mouse_position()
 				if not is_aiming: is_aiming = true
 			else:
@@ -234,6 +246,36 @@ func _physics_process(_delta: float) -> void:
 		ui_per.modulate = Color(0.35, 0.052, 0.052, 1.0)
 		p_pf = "[i][b][shake]"
 	ui_per.text = "[font_size=12]" + p_pf + str(dmg_per) + "%"
+
+	## ANIMATIONS
+	var face : Sprite2D = $model/face
+	var head : Sprite2D = $model/head
+	var body : Sprite2D = $model/body
+	var hat : Sprite2D = $model/hat
+	var leg_l : Sprite2D = $model/legL
+	var leg_r : Sprite2D = $model/legR
+	
+	hat.global_position = Vector2(head.global_position.x, lerp(hat.global_position.y, head.global_position.y - (velocity.y / WALK_SPEED * 2), 0.25))
+	if !is_aiming:
+		head.global_position = lerp(head.global_position, body.global_position + Vector2(0, -40) + (velocity / WALK_SPEED * 4 * Vector2(1, -1)), 0.25)
+		face.global_position = lerp(face.global_position, head.global_position + (velocity / WALK_SPEED * 4 * Vector2(1, -1)), 0.1)
+	else:
+		head.global_position = lerp(head.global_position,  body.global_position + Vector2(0, -40) + Vector2(4, 0).rotated(aim_ang), 0.5)
+		face.global_position = lerp(face.global_position, head.global_position  + Vector2(4, 0).rotated(aim_ang), 0.1)
+	
+	if leg_rays.size() == 0:
+		leg_rays.append(leg_l.global_position + Vector2(-50, 244))
+		leg_rays.append(leg_r.global_position + Vector2(50, 244))
+	else:
+		if abs(leg_l.global_position.x - leg_rays[0].x) > 32:
+			leg_rays[0] = leg_l.global_position + Vector2(0, 244)
+			print(leg_rays)
+		if abs(leg_r.global_position.x - leg_rays[1].x) > 32:
+			leg_rays[1] = leg_r.global_position + Vector2(0, 244)
+			print(leg_rays)
+	
+	leg_l.rotation = leg_l.global_position.angle_to(leg_rays[0])
+	leg_r.rotation = leg_r.global_position.angle_to(leg_rays[1])
 
 	move_and_slide()
 

@@ -10,19 +10,18 @@ script = ExtResource("1_yuetg")
 [node name="platforms" type="Node" parent="." unique_id=1154442400]
 
 [node name="platform" parent="platforms" unique_id=1357777842 instance=ExtResource("2_qmdfo")]
-position = Vector2(0, 128)
+position = Vector2(0, 296)
 
 [node name="ColorRect" type="ColorRect" parent="platforms" unique_id=1756306974]
-offset_left = -288.0
-offset_top = 128.0
-offset_right = 288.0
-offset_bottom = 160.0
+offset_left = -576.0
+offset_top = 296.0
+offset_right = 576.0
+offset_bottom = 328.0
 
 [node name="cam2D" type="Camera2D" parent="." unique_id=633399455 groups=["camera"]]
-zoom = Vector2(2, 2)
 
 [node name="spawn" type="Marker2D" parent="." unique_id=88235565]
-position = Vector2(0, 64)
+position = Vector2(0, 192)
 
 [node name="plrDataTxt" type="RichTextLabel" parent="." unique_id=138278691]
 offset_left = -288.0

@@ -2,15 +2,17 @@
 
 [ext_resource type="Script" uid="uid://8oshpkukm8yo" path="res://assets/scripts/player.gd" id="1_rwm0n"]
 [ext_resource type="Texture2D" uid="uid://davjalm3ar76s" path="res://assets/sprites/dot_line.png" id="4_0hrit"]
+[ext_resource type="Texture2D" uid="uid://31ur35knlmjv" path="res://assets/sprites/child-char.png" id="4_4wcc8"]
+[ext_resource type="Shader" uid="uid://cbbu5hnbtmkf3" path="res://assets/shaders/player.gdshader" id="4_8sknh"]
 [ext_resource type="Texture2D" uid="uid://cg5gdp351o3ju" path="res://assets/sprites/5x5_x.png" id="5_o5c66"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ysycn"]
-radius = 8.0
-height = 24.0
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4wcc8"]
+shader = ExtResource("4_8sknh")
+shader_parameter/shift_amount = 0.0
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_rwm0n"]
-radius = 8.0
-height = 24.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ysycn"]
+radius = 48.0
+height = 124.0
 
 [node name="player" type="CharacterBody2D" unique_id=1219909041 groups=["player"]]
 process_mode = 3
@@ -30,6 +32,7 @@ text = "[font_size=8]name"
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="percent" type="RichTextLabel" parent="ui" unique_id=1265353907]
 offset_left = -27.0
@@ -42,6 +45,7 @@ text = "[font_size=12][b]67%"
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="aimNode" type="Node2D" parent="." unique_id=1340152493]
 visible = false
@@ -52,7 +56,7 @@ target_position = Vector2(32, 0)
 [node name="line" type="Line2D" parent="aimNode" unique_id=2113605882]
 texture_repeat = 2
 points = PackedVector2Array(0, 0, 32, 0)
-width = 3.0
+width = 8.0
 default_color = Color(0.92156863, 0.92156863, 0.9254902, 1)
 texture = ExtResource("4_0hrit")
 texture_mode = 1
@@ -61,19 +65,78 @@ joint_mode = 2
 [node name="x" type="Sprite2D" parent="aimNode" unique_id=405128466]
 modulate = Color(0.78352344, 0.7835234, 0.7835234, 1)
 position = Vector2(32, 0)
+scale = Vector2(4, 4)
 texture = ExtResource("5_o5c66")
 
+[node name="model" type="Node2D" parent="." unique_id=629360741]
+material = SubResource("ShaderMaterial_4wcc8")
+scale = Vector2(0.25, 0.25)
+
+[node name="legR" type="Sprite2D" parent="model" unique_id=526341043]
+use_parent_material = true
+position = Vector2(100, 0)
+texture = ExtResource("4_4wcc8")
+offset = Vector2(28, 111)
+region_enabled = true
+region_rect = Rect2(256, 341, 256, 341)
+
+[node name="legL" type="Sprite2D" parent="model" unique_id=20100920]
+use_parent_material = true
+position = Vector2(-100, 0)
+texture = ExtResource("4_4wcc8")
+offset = Vector2(-29, 111)
+region_enabled = true
+region_rect = Rect2(0, 341, 256, 341)
+
+[node name="body" type="Sprite2D" parent="model" unique_id=93634939]
+use_parent_material = true
+texture = ExtResource("4_4wcc8")
+offset = Vector2(0, 12)
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 341)
+
+[node name="head" type="Sprite2D" parent="model" unique_id=1775281153]
+use_parent_material = true
+position = Vector2(0, -156)
+texture = ExtResource("4_4wcc8")
+offset = Vector2(0, -1)
+region_enabled = true
+region_rect = Rect2(0, 682, 512, 342)
+
+[node name="face" type="Sprite2D" parent="model" unique_id=468126578]
+use_parent_material = true
+position = Vector2(0, -157)
+texture = ExtResource("4_4wcc8")
+offset = Vector2(6, 20)
+region_enabled = true
+region_rect = Rect2(512, 682, 512, 342)
+
+[node name="hat" type="Sprite2D" parent="model" unique_id=1211028137]
+use_parent_material = true
+position = Vector2(0, -156)
+texture = ExtResource("4_4wcc8")
+offset = Vector2(-7, -105)
+region_enabled = true
+region_rect = Rect2(512, 0, 512, 341)
+
+[node name="legRays" type="Node2D" parent="model" unique_id=1498874929]
+
+[node name="leftRay" type="RayCast2D" parent="model/legRays" unique_id=2102287295]
+position = Vector2(100, 0)
+
+[node name="rightRay" type="RayCast2D" parent="model/legRays" unique_id=812001526]
+position = Vector2(-100, 0)
+
 [node name="collision" type="CollisionShape2D" parent="." unique_id=349769675]
+visible = false
 shape = SubResource("CapsuleShape2D_ysycn")
 
-[node name="ph_sprite" type="MeshInstance2D" parent="." unique_id=193259254]
-mesh = SubResource("CapsuleMesh_rwm0n")
+[node name="onScreenNotif2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=2060600659]
+visible = false
+rect = Rect2(-46, -65, 94, 127)
 
 [node name="hold" type="Marker2D" parent="." unique_id=1535009891]
 position = Vector2(-6, 0)
 
 [node name="chargeTimer" type="Timer" parent="." unique_id=965630927]
 one_shot = true
-
-[node name="onScreenNotif2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=2060600659]
-rect = Rect2(-8, -12, 16, 24)

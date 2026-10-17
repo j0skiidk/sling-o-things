@@ -24,6 +24,11 @@ config/icon="res://icon.svg"
 Global="*res://assets/scripts/global.gd"
 Game="*uid://bquj60viqew4v"
 
+[display]
+
+window/stretch/mode="viewport"
+window/stretch/aspect="expand"
+
 [global_group]
 
 add_cursor=""
@@ -81,3 +86,10 @@ pause={
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
+textures/stretch/mode="disabled"
+textures/stretch/aspect="keep"
+textures/stretch/scale_mode="integer"
+textures/size/borderless=false
+textures/bg_color=Color(0.14, 0.14, 0.14, 1)
+textures/use_filter=true
+textures/show_image=true

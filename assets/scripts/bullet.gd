@@ -1,6 +1,6 @@
 extends RigidBody2D
 
-var max_speed = 750
+var max_speed = 1500
 var rom : float
 
 @export var dmg = 1.0
@@ -43,7 +43,7 @@ func _physics_process(_delta: float) -> void:
 			if shot and linear_velocity.length()/100 > 1:
 				sprite.scale.x = linear_velocity.length()/100
 			else:
-				sprite.scale.x = 1
+				sprite.scale.x = 2
 			sprite.rotation = linear_velocity.angle()
 
 	## FUNCTIONALITY

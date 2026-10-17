@@ -8,10 +8,10 @@ friction = 0.0
 bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8hx1n"]
-radius = 4.0
+radius = 8.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0t1ha"]
-radius = 6.0
+radius = 8.0
 
 [node name="bullet" type="RigidBody2D" unique_id=367424409 groups=["bullet"]]
 collision_layer = 2
@@ -24,6 +24,8 @@ script = ExtResource("1_bnlrb")
 shape = SubResource("CircleShape2D_8hx1n")
 
 [node name="sprite" type="Sprite2D" parent="." unique_id=2141508382]
+position = Vector2(4.7683716e-07, 0)
+scale = Vector2(2, 2)
 texture = ExtResource("2_8hx1n")
 
 [node name="lifetimeTimer" type="Timer" parent="." unique_id=1256428969]
