@@ -14,7 +14,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="swing o' things"
+config/name="sling o' things"
 run/main_scene="uid://bwfiudne0j83e"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"

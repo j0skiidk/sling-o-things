@@ -31,8 +31,6 @@ var aim_drag = 0.5
 var aim_dist : float
 var aim_ang : float
 
-var leg_rays = []
-
 @onready var aim_node = $aimNode
 var vis_aim
 @onready var mrk_hold = $hold 
@@ -61,6 +59,8 @@ var scene : Node
 
 var stats
 var items = []
+
+var leg_states = {}
 
 signal on_death
 
@@ -97,6 +97,18 @@ func _ready() -> void:
 		mat.shader = preload("res://assets/shaders/player.gdshader").duplicate()
 		model.material = mat
 		model.material.set_shader_parameter("shift_amount", Global.plr_colors[plr_int].h * 360)
+	
+	# leg states
+	leg_states = {
+		"l": {
+			"is_planted": true,
+			"plant_pos": global_position + Vector2(-100, 32)
+		},
+		"r": {
+			"is_planted": true,
+			"plant_pos": global_position + Vector2(100, 32)
+		},
+	}
 	
 	# signals
 	scr_notif.screen_exited.connect(screen_fallout)
@@ -255,6 +267,7 @@ func _physics_process(_delta: float) -> void:
 	var leg_l : Sprite2D = $model/legL
 	var leg_r : Sprite2D = $model/legR
 	
+	# head
 	hat.global_position = Vector2(head.global_position.x, lerp(hat.global_position.y, head.global_position.y - (velocity.y / WALK_SPEED * 2), 0.25))
 	if !is_aiming:
 		head.global_position = lerp(head.global_position, body.global_position + Vector2(0, -40) + (velocity / WALK_SPEED * 4 * Vector2(1, -1)), 0.25)
@@ -263,19 +276,14 @@ func _physics_process(_delta: float) -> void:
 		head.global_position = lerp(head.global_position,  body.global_position + Vector2(0, -40) + Vector2(4, 0).rotated(aim_ang), 0.5)
 		face.global_position = lerp(face.global_position, head.global_position  + Vector2(4, 0).rotated(aim_ang), 0.1)
 	
-	if leg_rays.size() == 0:
-		leg_rays.append(leg_l.global_position + Vector2(-50, 244))
-		leg_rays.append(leg_r.global_position + Vector2(50, 244))
-	else:
-		if abs(leg_l.global_position.x - leg_rays[0].x) > 32:
-			leg_rays[0] = leg_l.global_position + Vector2(0, 244)
-			print(leg_rays)
-		if abs(leg_r.global_position.x - leg_rays[1].x) > 32:
-			leg_rays[1] = leg_r.global_position + Vector2(0, 244)
-			print(leg_rays)
+	#legs
 	
-	leg_l.rotation = leg_l.global_position.angle_to(leg_rays[0])
-	leg_r.rotation = leg_r.global_position.angle_to(leg_rays[1])
+	for i in leg_states:
+		if leg_states[i]["is_planted"]:
+			if i == "l":
+				leg_l.rotation = leg_l.global_position.angle_to_point(leg_states[i]["plant_pos"])
+			if i == "r":
+				leg_r.rotation = leg_r.global_position.angle_to_point(leg_states[i]["plant_pos"])
 
 	move_and_slide()
 
