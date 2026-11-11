@@ -91,6 +91,7 @@ func _ready() -> void:
 	# make a slingshot
 	ss = ss_pl.instantiate()
 	add_child(ss)
+	ss.plr_int = plr_int
 	
 	# set color
 	if model:
@@ -206,7 +207,7 @@ func _physics_process(_delta: float) -> void:
 				if dist.length() < pull_dist:
 					hold_off = lerp(hold_off, dist, aim_drag)
 				else:
-					hold_off = lerp(hold_off, Vector2.LEFT.rotated(dist.angle()) * pull_dist, aim_drag)
+					hold_off = lerp(hold_off, Vector2.RIGHT.rotated(dist.angle()) * pull_dist, aim_drag)
 				aim_dist = hold_off.length()
 				aim_ang = hold_off.angle()
 		vis_aim["cast"].target_position = lerp(vis_aim["cast"].target_position, hold_off * 50, aim_drag)
@@ -298,9 +299,9 @@ func _physics_process(_delta: float) -> void:
 	var face = $model/head/face
 	if face:
 		if is_aiming:
-			face.position = (Vector2.RIGHT.rotated(hold_off.angle()) * 2) + Vector2(0,6)
+			face.position = lerp(face.position, (Vector2.RIGHT.rotated(hold_off.angle()) * 2) + Vector2(0,6), 0.25)
 		else:
-			face.position = (Vector2.RIGHT.rotated(velocity.angle()) * 2) + Vector2(0,6)
+			face.position = lerp(face.position, (Vector2.RIGHT.rotated(velocity.angle()) * 2) + Vector2(0,6), 0.25)
 
 	# slingshot
 	if !is_aiming:

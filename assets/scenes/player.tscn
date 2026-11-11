@@ -598,6 +598,7 @@ vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="legR" type="Polygon2D" parent="model" unique_id=345646876]
+use_parent_material = true
 position = Vector2(4, 8)
 scale = Vector2(0.49999985, 0.5)
 offset = Vector2(-16, -16)
@@ -608,6 +609,7 @@ uv = PackedVector2Array(16, 32, 32, 32, 32, 48, 16, 48)
 bones = ["hip", PackedFloat32Array(0, 0, 0, 0), "hip/head", PackedFloat32Array(0, 0, 0, 0), "hip/legL", PackedFloat32Array(0, 0, 0, 0), "hip/legL/footL", PackedFloat32Array(0, 0, 0, 0), "hip/legR", PackedFloat32Array(0.5, 0.5, 0.5, 0.5), "hip/legR/footR", PackedFloat32Array(0, 0, 0.5, 0.5)]
 
 [node name="legL" type="Polygon2D" parent="model" unique_id=191906304]
+use_parent_material = true
 position = Vector2(-3.9999998, 8)
 scale = Vector2(0.4999998, 0.5)
 offset = Vector2(-16, -16)
@@ -618,6 +620,7 @@ uv = PackedVector2Array(0, 31.999996, 16, 31.999996, 16, 48, 0, 48)
 bones = ["hip", PackedFloat32Array(0, 0, 0, 0), "hip/head", PackedFloat32Array(0, 0, 0, 0), "hip/legL", PackedFloat32Array(0.5, 0.5, 0.5, 0.5), "hip/legL/footL", PackedFloat32Array(0, 0, 0.5, 0.5), "hip/legR", PackedFloat32Array(0, 0, 0, 0), "hip/legR/footR", PackedFloat32Array(0, 0, 0, 0)]
 
 [node name="body" type="Polygon2D" parent="model" unique_id=1628503530]
+use_parent_material = true
 offset = Vector2(-16, -16)
 texture = ExtResource("5_8sknh")
 skeleton = NodePath("../../skeleton")
@@ -626,6 +629,7 @@ uv = PackedVector2Array(0, 0, 31.999985, 0, 32.000008, 32, 0, 32)
 bones = ["hip", PackedFloat32Array(0.5, 0.5, 0.5, 0.5), "hip/head", PackedFloat32Array(0, 0, 0, 0), "hip/legL", PackedFloat32Array(0, 0, 0, 0), "hip/legL/footL", PackedFloat32Array(0, 0, 0, 0), "hip/legR", PackedFloat32Array(0, 0, 0, 0), "hip/legR/footR", PackedFloat32Array(0, 0, 0, 0)]
 
 [node name="head" type="Polygon2D" parent="model" unique_id=2142841908]
+use_parent_material = true
 position = Vector2(0, -12)
 scale = Vector2(0.5, 0.5)
 offset = Vector2(-16, -16)
@@ -636,6 +640,7 @@ uv = PackedVector2Array(32, 0, 48, 0, 48, 16, 32, 16)
 bones = ["hip", PackedFloat32Array(0, 0, 0, 0), "hip/head", PackedFloat32Array(0.5, 0.5, 0.5, 0.5), "hip/legL", PackedFloat32Array(0, 0, 0, 0), "hip/legL/footL", PackedFloat32Array(0, 0, 0, 0), "hip/legR", PackedFloat32Array(0, 0, 0, 0), "hip/legR/footR", PackedFloat32Array(0, 0, 0, 0)]
 
 [node name="face" type="Polygon2D" parent="model/head" unique_id=493763659]
+use_parent_material = true
 position = Vector2(0, 6)
 offset = Vector2(-16, -16)
 texture = ExtResource("5_8sknh")

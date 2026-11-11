@@ -20,6 +20,14 @@ func trigger(n: String):
 			print("killed cursor " + n)
 
 func new_boon():
-	var b = Game.boon_names[randi_range(0, Game.boon_list.size() - 1)]
+	var b
+	var boon_pick = randi_range(0, Game.boon_list.size() - 1)
+	var x = 0
+	for i in Game.boon_list:
+		if x == boon_pick:
+			b = i
+		x += 1
+		
+		
 	# print(b)
 	type = b

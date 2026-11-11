@@ -1,1 +1,12 @@
 extends Node2D
+
+@onready var spr = $sprite
+
+var plr_int : int
+
+func _ready() -> void:
+	if spr:
+		var mat = ShaderMaterial.new()
+		mat.shader = preload("res://assets/shaders/player.gdshader").duplicate()
+		spr.material = mat
+		spr.material.set_shader_parameter("shift_amount", Global.plr_colors[plr_int].h * 360)
