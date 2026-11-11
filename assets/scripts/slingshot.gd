@@ -5,7 +5,7 @@ extends Node2D
 var plr_int : int
 
 func _ready() -> void:
-	if spr:
+	if spr and plr_int:
 		var mat = ShaderMaterial.new()
 		mat.shader = preload("res://assets/shaders/player.gdshader").duplicate()
 		spr.material = mat

@@ -2,12 +2,18 @@
 
 [ext_resource type="Script" uid="uid://c3uo2uysjktno" path="res://assets/scripts/slingshot.gd" id="1_tb5j5"]
 [ext_resource type="Texture2D" uid="uid://83fgpgv8gfh8" path="res://assets/sprites/pxl-plr.png" id="2_tb5j5"]
+[ext_resource type="Shader" uid="uid://cbbu5hnbtmkf3" path="res://assets/shaders/player.gdshader" id="2_whprs"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vxioa"]
+shader = ExtResource("2_whprs")
+shader_parameter/shift_amount = 0.0
 
 [node name="slingshot" type="Node2D" unique_id=1357506567]
 z_index = 2
 script = ExtResource("1_tb5j5")
 
 [node name="sprite" type="Sprite2D" parent="." unique_id=909851667]
+material = SubResource("ShaderMaterial_vxioa")
 position = Vector2(0, 12)
 scale = Vector2(3, 3)
 texture = ExtResource("2_tb5j5")

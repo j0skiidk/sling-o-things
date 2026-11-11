@@ -72,7 +72,7 @@ func _process(_delta: float) -> void:
 							btn.trigger(btn.function)
 						elif btn.is_in_group("boon"):
 							btn.trigger(dti)
-							print(dti + " used boon")
+							# print(dti + " used boon")
 			
 			# animation
 			anim_p.stop()

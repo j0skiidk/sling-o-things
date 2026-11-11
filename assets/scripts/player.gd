@@ -63,6 +63,8 @@ var items = []
 
 var leg_states = {}
 
+var in_arena = true
+
 signal on_death
 
 func _ready() -> void:
@@ -90,8 +92,8 @@ func _ready() -> void:
 	
 	# make a slingshot
 	ss = ss_pl.instantiate()
-	add_child(ss)
 	ss.plr_int = plr_int
+	add_child(ss)
 	
 	# set color
 	if model:
@@ -113,8 +115,6 @@ func _ready() -> void:
 	}
 	
 	# signals
-	scr_notif.screen_exited.connect(screen_fallout)
-	scr_notif.screen_entered.connect(screen_return)
 
 func _physics_process(_delta: float) -> void:
 	## PAUSE
@@ -154,15 +154,21 @@ func _physics_process(_delta: float) -> void:
 	
 	if abs(walk_check) > 0.175: 
 		if abs(velocity.x) < WALK_SPEED * stats["run_mult"]:
-			velocity.x = lerpf(velocity.x, WALK_SPEED * sign(walk_check) * stats["run_mult"], move_drag)
+			if is_on_floor():
+				velocity.x = lerpf(velocity.x, WALK_SPEED * sign(walk_check) * stats["run_mult"], move_drag)
+			else:
+				velocity.x = lerpf(velocity.x, WALK_SPEED * sign(walk_check) * stats["run_mult"], 0.05)
 		else:
-			velocity.x = lerpf(velocity.x, WALK_SPEED * sign(walk_check) * stats["run_mult"], 0.05)
+			velocity.x = lerpf(velocity.x, WALK_SPEED * sign(walk_check) * stats["run_mult"], 0.025)
 		dir = sign(walk_check)
 	else:
 		if abs(velocity.x) < WALK_SPEED:
-			velocity.x = lerpf(velocity.x, 0.0, move_drag)
+			if is_on_floor():
+				velocity.x = lerpf(velocity.x, 0.0, move_drag)
+			else:
+				velocity.x = lerpf(velocity.x, 0.0, 0.05)
 		else:
-			velocity.x = lerpf(velocity.x, 0.0, 0.05)
+			velocity.x = lerpf(velocity.x, 0.0, 0.025)
 
 	## SLINGSHOT
 	# position
@@ -217,6 +223,7 @@ func _physics_process(_delta: float) -> void:
 			hold_off = Vector2(0,0)
 		if is_aiming and aim_dist > 4 and chrg_mult > 0.25:
 			shoot(aim_ang, aim_dist/pull_dist * chrg_mult)
+			velocity += Vector2.LEFT.rotated(aim_ang) * aim_dist/pull_dist * chrg_mult * Game.players[dti]["stats"]["p"]["recoil"] * 100
 			aim_ang = 0.0
 			aim_dist = 0.0
 			is_aiming = false
@@ -234,6 +241,15 @@ func _physics_process(_delta: float) -> void:
 	else:
 		vis_aim["x"].position = hold_off * 3 * chrg_mult
 		vis_aim["line"].set_point_position(1, hold_off * 3 * chrg_mult)
+
+	## ARENA
+	# print(in_arena)
+	if in_arena and time_death != null:
+		arena_return()
+		# print("player " + dti + " has retured to the arena")
+	elif !in_arena and time_death == null:
+		arena_fallout()
+		# print("player " + dti + " is outside the arena")
 
 	## PLAYER UI
 	# set name
@@ -322,7 +338,7 @@ func knockback(ang, spd):
 	var mult = dmg_per * 10 * spd
 	velocity += dir_vec * mult / (stats["grav_mult"] * 2)
 
-func screen_fallout():
+func arena_fallout():
 	# print("P" + str(plr_int + 1) + ": \"im ded\"")
 	time_death = Timer.new()
 	add_child(time_death)
@@ -332,7 +348,7 @@ func screen_fallout():
 	time_death.start()
 	time_death.timeout.connect(died)
 
-func screen_return():
+func arena_return():
 	for i in get_children():
 		if i is Timer and i.name == "deathTimer": 
 			i.paused = true
@@ -342,15 +358,10 @@ func screen_return():
 
 func died():
 	# print("im really ded")
-	
-	# make particles
-	dp = dp_pl.instantiate()
-	scene.add_child(dp)
-	dp.global_position = global_position
-	dp.splodey()
 
 	# kill player
 	Game.kill_player(dti)
-
-	# remove player
-	queue_free()
+	
+	set_collision_layer_value(1, false) # make it so you can't get hitad
+	modulate = Color("afafafc8") # dim the player so they know their done
+	ui_per.visible = false # hide the % bc it doesn't matter anymore

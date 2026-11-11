@@ -23,12 +23,12 @@ var plrs_dead = []
 var timer_end : Timer
 var state = "menu"
 
-var boon_names = ["spd", "dmg", "hvy"]
 var boon_list = {
-	"spd" : {"stat": "run_mult", "val": 0.1}, # +1 run
-	"dmg" : {"stat": "dmg", "val": 0.5}, # +1 dmg
-	"hvy" : {"stat": "grav_mult", "val": 0.25}, # +1 grav
-	"lgt" : {"stat": "grav_mult", "val": -0.25} # +1 grav
+	"spd" : {"type": "p", "stat": "run_mult", "val": 0.25}, # +1 run
+	"dmg" : {"type": "p", "stat": "dmg", "val": 0.5}, # +1 dmg
+	"hvy" : {"type": "p", "stat": "grav_mult", "val": 0.25, "conf": "lgt", "max": 3}, # -1 grav
+	"lgt" : {"type": "p", "stat": "grav_mult", "val": -0.25, "conf": "hvy", "max": 3}, # +1 grav
+	"rcl" : {"type": "p", "stat": "recoil", "val": 0.5} # +1 recoil
 }
 
 var def_stats = {
@@ -38,7 +38,8 @@ var def_stats = {
 		"jump_mult" = 1,
 		"grav_mult" = 1,
 		"time_charge" = 0.5,
-		"time_death" = 2.0,
+		"time_death" = 1.0,
+		"recoil" = 2.5,
 	},
 	"b" : {
 		"gravity" = true,
@@ -53,15 +54,22 @@ var scene
 
 func _process(delta: float) -> void:
 	if plrs_alive.size() <= 1 and plrs_dead.size() > 0 and state == "playing":
-		get_tree().change_scene_to_file("res://assets/scenes/item_picker.tscn")
+		end_round()
 	
 	scene = get_tree().current_scene
 	
 	if plrs_dead.size() == 0 and state == "picking":
-		get_tree().change_scene_to_file("res://assets/scenes/world.tscn")
+		new_scene("match")
 
 func end_round():
-	pass
+	state = "ending"
+	timer_end = Timer.new()
+	scene.add_child(timer_end)
+	timer_end.name = "endTimer"
+	timer_end.one_shot = true
+	timer_end.wait_time = 3
+	timer_end.start()
+	timer_end.timeout.connect(new_scene.bind("picker"))
 	
 	# print("a: " + str(plrs_alive))
 	# print("c: " + str(c_plrs))
@@ -115,5 +123,22 @@ func add_boon(dti, boon):
 		push_warning("bad boon: %s for %s" % [boon, dti])
 		return
 	var e = boon_list[boon]
-	players[dti]["stats"]["p"][e["stat"]] += e["val"]
+	if e.has("conf"):
+		# print(boon + " has conflict (" + e["conf"] + ")")
+		for i in players[dti]["boons"]:
+			if i == e["conf"]:
+				if e["val"] is int or e["val"] is float:
+					players[dti]["stats"][boon_list[e["conf"]]["type"]][boon_list[e["conf"]]["stat"]] -= boon_list[e["conf"]]["val"]
+				players[dti]["boons"].erase(i)
+				print(players[dti]["boons"])
+				return
+	if e["val"] is int or e["val"] is float:
+		players[dti]["stats"][e["type"]][e["stat"]] += e["val"]
 	players[dti]["boons"].append(boon)
+	print(players[dti]["boons"])
+
+func new_scene(n: String):
+	if n == "match":
+		get_tree().change_scene_to_file("res://assets/scenes/world.tscn")
+	elif n == "picker":
+		get_tree().change_scene_to_file("res://assets/scenes/item_picker.tscn")
