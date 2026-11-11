@@ -26,7 +26,7 @@ var dir : float
 
 var hp = 3.0
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	## MOVEMENT
 	# search for target
 	var players = get_tree().get_nodes_in_group("player")

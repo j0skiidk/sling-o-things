@@ -55,6 +55,6 @@ func _physics_process(_delta: float) -> void:
 	
 	move_and_slide()
 
-func on_hit(dmg, who):
+func on_hit(dmg, _who):
 	if dmg: hp -= dmg
 	if hit_off: velocity = Vector2(velocity.x * -.5, -100)

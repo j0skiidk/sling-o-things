@@ -19,7 +19,7 @@ func _ready() -> void:
 	for i in Global.devices:
 		Global.new_player(i)
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	var e = get_tree().get_nodes_in_group("enemy")
 	if not e and spawnE:
 		spawn_enemy()

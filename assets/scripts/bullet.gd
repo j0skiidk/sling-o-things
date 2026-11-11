@@ -43,7 +43,7 @@ func _physics_process(_delta: float) -> void:
 			if shot and linear_velocity.length()/100 > 1:
 				sprite.scale.x = linear_velocity.length()/100
 			else:
-				sprite.scale.x = 2
+				sprite.scale.x = 3
 			sprite.rotation = linear_velocity.angle()
 
 	## FUNCTIONALITY

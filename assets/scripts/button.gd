@@ -3,7 +3,7 @@ extends Area2D
 @export var function : String
 @export var txt : String
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if txt: $MeshInstance2D/RichTextLabel.text = txt
 
 func trigger(n: String):

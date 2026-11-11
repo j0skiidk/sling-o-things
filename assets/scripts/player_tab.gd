@@ -10,7 +10,7 @@ var length
 
 func _ready() -> void:
 	if cam:
-		var bl = Vector2(cam.get_target_position().x - 288, cam.get_target_position().y + 162)
+		# var bl = Vector2(cam.get_target_position().x - 288, cam.get_target_position().y + 162)
 		global_position = Vector2(-cam_length/2.0, 162.0)
 
 func _physics_process(_delta: float) -> void:

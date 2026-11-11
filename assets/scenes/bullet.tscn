@@ -11,9 +11,10 @@ bounce = 1.0
 radius = 8.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0t1ha"]
-radius = 8.0
+radius = 16.0
 
 [node name="bullet" type="RigidBody2D" unique_id=367424409 groups=["bullet"]]
+z_index = 2
 collision_layer = 2
 collision_mask = 8
 physics_material_override = SubResource("PhysicsMaterial_8hx1n")
@@ -25,7 +26,7 @@ shape = SubResource("CircleShape2D_8hx1n")
 
 [node name="sprite" type="Sprite2D" parent="." unique_id=2141508382]
 position = Vector2(4.7683716e-07, 0)
-scale = Vector2(2, 2)
+scale = Vector2(3, 3)
 texture = ExtResource("2_8hx1n")
 
 [node name="lifetimeTimer" type="Timer" parent="." unique_id=1256428969]

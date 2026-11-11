@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://cb5rpmvuq345d"]
 
 [ext_resource type="Script" uid="uid://c3uo2uysjktno" path="res://assets/scripts/slingshot.gd" id="1_tb5j5"]
-[ext_resource type="Texture2D" uid="uid://31ur35knlmjv" path="res://assets/sprites/child-char.png" id="2_tb5j5"]
+[ext_resource type="Texture2D" uid="uid://83fgpgv8gfh8" path="res://assets/sprites/pxl-plr.png" id="2_tb5j5"]
 
 [node name="slingshot" type="Node2D" unique_id=1357506567]
+z_index = 2
 script = ExtResource("1_tb5j5")
 
 [node name="sprite" type="Sprite2D" parent="." unique_id=909851667]
-position = Vector2(0, 23)
-scale = Vector2(0.25, 0.25)
+position = Vector2(0, 12)
+scale = Vector2(3, 3)
 texture = ExtResource("2_tb5j5")
 region_enabled = true
-region_rect = Rect2(512, 341, 512, 341)
+region_rect = Rect2(32, 32, 16, 16)

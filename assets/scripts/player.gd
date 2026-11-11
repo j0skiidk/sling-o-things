@@ -35,16 +35,17 @@ var aim_ang : float
 var vis_aim
 @onready var mrk_hold = $hold 
 var hold_off : Vector2
+var turn_off : Vector2
 var mrk_aim : Marker2D
 @onready var time_charge = $chargeTimer
 var chrg_mult : float
-@onready var ui_nam = $ui/name
-@onready var ui_per = $ui/percent
+@onready var ui_nam = $model/ui/name
+@onready var ui_per = $model/ui/percent
 @onready var scr_notif = $onScreenNotif2D
 var time_death : Timer
 @onready var model = $model
-@onready var ray_legl = $model/legRays/leftRay
-@onready var ray_legr = $model/legRays/rightRay
+@onready var anim_plr : AnimationPlayer = $animPlayer
+@onready var animTree : AnimationTree = $animTree
 
 var ss_pl = preload("res://assets/scenes/slingshot.tscn")
 var ss : Node2D
@@ -165,7 +166,7 @@ func _physics_process(_delta: float) -> void:
 	## SLINGSHOT
 	# position
 	if ss:
-		ss.position = lerp(ss.position, hold_off, 0.1)
+		ss.position = lerp(ss.position, hold_off, 0.5)
 	# aiming
 	if aim_check:
 		# make the visual aid visible
@@ -190,7 +191,7 @@ func _physics_process(_delta: float) -> void:
 				mrk_aim = Marker2D.new()
 				add_child(mrk_aim)
 			var joy_ax = Vector2(Input.get_joy_axis(di, JOY_AXIS_RIGHT_X), Input.get_joy_axis(di, JOY_AXIS_RIGHT_Y))
-			hold_off = lerp(hold_off, -joy_ax * pull_dist, aim_drag)
+			hold_off = lerp(hold_off, Vector2.LEFT.rotated(joy_ax.angle()) * pull_dist, aim_drag)
 			if hold_off.length() > aim_dist: aim_dist = hold_off.length()
 			aim_ang = lerp(aim_ang, hold_off.angle(), aim_drag)
 		# keyboard pull back
@@ -205,7 +206,7 @@ func _physics_process(_delta: float) -> void:
 				if dist.length() < pull_dist:
 					hold_off = lerp(hold_off, dist, aim_drag)
 				else:
-					hold_off = lerp(hold_off, dist.normalized() * pull_dist, aim_drag)
+					hold_off = lerp(hold_off, Vector2.LEFT.rotated(dist.angle()) * pull_dist, aim_drag)
 				aim_dist = hold_off.length()
 				aim_ang = hold_off.angle()
 		vis_aim["cast"].target_position = lerp(vis_aim["cast"].target_position, hold_off * 50, aim_drag)
@@ -260,30 +261,50 @@ func _physics_process(_delta: float) -> void:
 	ui_per.text = "[font_size=12]" + p_pf + str(dmg_per) + "%"
 
 	## ANIMATIONS
-	var face : Sprite2D = $model/face
-	var head : Sprite2D = $model/head
-	var body : Sprite2D = $model/body
-	var hat : Sprite2D = $model/hat
-	var leg_l : Sprite2D = $model/legL
-	var leg_r : Sprite2D = $model/legR
-	
-	# head
-	hat.global_position = Vector2(head.global_position.x, lerp(hat.global_position.y, head.global_position.y - (velocity.y / WALK_SPEED * 2), 0.25))
+	# blend tree
+	if animTree:
+		var run_blend = animTree["parameters/run_blend/blend_amount"]
+		var run_dir = animTree["parameters/run_dir/blend_position"]
+		var jump_dir = animTree["parameters/jump_blend/jump_dir/blend_position"]
+		var anim_speed = animTree["parameters/anim_speed/scale"]
+		var is_jumping = false
+		var jump_blend = animTree["parameters/jump_blend/blend_position"]
+		
+		if is_on_floor():
+			animTree.set("parameters/jump_shot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
+			if is_jumping:
+				is_jumping = false
+			
+			if abs(walk_check) >= .1: 
+				animTree.set("parameters/run_blend/blend_amount", lerp(run_blend, 1.0, .25))
+				animTree.set("parameters/anim_speed/scale", 1.5)
+			else:
+				animTree.set("parameters/run_blend/blend_amount", lerp(run_blend, 0.0, .25))
+				animTree.set("parameters/anim_speed/scale", 1.0)
+		else:
+			if !is_jumping:
+				animTree.set("parameters/jump_blend/blend_position", 0.0)
+				animTree.set("parameters/jump_shot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+				is_jumping = true
+		
+		if is_jumping:
+			animTree.set("parameters/jump_blend/jump_dir/blend_position", lerp(jump_dir, walk_check, 0.5))
+			animTree.set("parameters/jump_blend/blend_position", lerp(jump_blend, velocity.normalized().y, .25))
+		
+		if run_blend >= .1:
+			animTree.set("parameters/run_dir/blend_position", lerp(run_dir, walk_check, 0.5))
+
+	# face
+	var face = $model/head/face
+	if face:
+		if is_aiming:
+			face.position = (Vector2.RIGHT.rotated(hold_off.angle()) * 2) + Vector2(0,6)
+		else:
+			face.position = (Vector2.RIGHT.rotated(velocity.angle()) * 2) + Vector2(0,6)
+
+	# slingshot
 	if !is_aiming:
-		head.global_position = lerp(head.global_position, body.global_position + Vector2(0, -40) + (velocity / WALK_SPEED * 4 * Vector2(1, -1)), 0.25)
-		face.global_position = lerp(face.global_position, head.global_position + (velocity / WALK_SPEED * 4 * Vector2(1, -1)), 0.1)
-	else:
-		head.global_position = lerp(head.global_position,  body.global_position + Vector2(0, -40) + Vector2(4, 0).rotated(aim_ang), 0.5)
-		face.global_position = lerp(face.global_position, head.global_position  + Vector2(4, 0).rotated(aim_ang), 0.1)
-	
-	#legs
-	
-	for i in leg_states:
-		if leg_states[i]["is_planted"]:
-			if i == "l":
-				leg_l.rotation = leg_l.global_position.angle_to_point(leg_states[i]["plant_pos"])
-			if i == "r":
-				leg_r.rotation = leg_r.global_position.angle_to_point(leg_states[i]["plant_pos"])
+		hold_off.x = lerp(hold_off.x, walk_check * 24, 0.15)
 
 	move_and_slide()
 
@@ -302,7 +323,7 @@ func knockback(ang, spd):
 
 func screen_fallout():
 	# print("P" + str(plr_int + 1) + ": \"im ded\"")
-	var time_death = Timer.new()
+	time_death = Timer.new()
 	add_child(time_death)
 	time_death.name = "deathTimer"
 	time_death.wait_time = stats["time_death"]
