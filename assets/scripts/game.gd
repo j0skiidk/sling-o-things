@@ -28,7 +28,7 @@ var boon_list = {
 	"dmg" : {"type": "p", "stat": "dmg", "val": 0.5}, # +1 dmg
 	"hvy" : {"type": "p", "stat": "grav_mult", "val": 0.25, "conf": "lgt", "max": 3}, # -1 grav
 	"lgt" : {"type": "p", "stat": "grav_mult", "val": -0.25, "conf": "hvy", "max": 3}, # +1 grav
-	"rcl" : {"type": "p", "stat": "recoil", "val": 0.5} # +1 recoil
+	"rcl" : {"type": "p", "stat": "recoil", "val": 1.0} # +1 recoil
 }
 
 var def_stats = {
@@ -39,7 +39,7 @@ var def_stats = {
 		"grav_mult" = 1,
 		"time_charge" = 0.5,
 		"time_death" = 1.0,
-		"recoil" = 2.5,
+		"recoil" = 1.0,
 	},
 	"b" : {
 		"gravity" = true,
@@ -47,6 +47,10 @@ var def_stats = {
 			"is_bouncy" = true,
 			"amt" = -1
 		}
+	},
+	"a" : {
+		"l" = "none",
+		"r" = "none"
 	}
 }
 

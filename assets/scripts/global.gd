@@ -15,12 +15,18 @@ var profile_list = {
 		"kb_con" : {
 			"mjump" : KEY_SPACE, 
 			"mleft" : KEY_A, 
-			"mright" : KEY_D
+			"mright" : KEY_D,
+			"mab1" : KEY_Q,
+			"mab2" : KEY_E,
+			"mabswtich" : KEY_F,
 			},
 		"joy_con" : {
 			"mjump" : JOY_BUTTON_A, 
 			"mleft" : JOY_AXIS_LEFT_X, 
-			"mright" : JOY_AXIS_RIGHT_X
+			"mright" : JOY_AXIS_RIGHT_X,
+			"mab1" : JOY_AXIS_TRIGGER_LEFT,
+			"mab2" : JOY_AXIS_TRIGGER_RIGHT,
+			"mabswtich" : JOY_BUTTON_Y,
 			}
 	},
 	"ui" : {
