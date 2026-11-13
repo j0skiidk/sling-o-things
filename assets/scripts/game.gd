@@ -13,7 +13,8 @@ var players = {}
 				# "b" = { # bullet stats
 					# "bouncy" = true
 					# ...
-				# }
+				# },
+				# "a" = ["left", "right"], # abilities
 			# }
 		# }
 	# }
@@ -24,11 +25,13 @@ var timer_end : Timer
 var state = "menu"
 
 var boon_list = {
-	"spd" : {"type": "p", "stat": "run_mult", "val": 0.25}, # +1 run
-	"dmg" : {"type": "p", "stat": "dmg", "val": 0.5}, # +1 dmg
-	"hvy" : {"type": "p", "stat": "grav_mult", "val": 0.25, "conf": "lgt", "max": 3}, # -1 grav
-	"lgt" : {"type": "p", "stat": "grav_mult", "val": -0.25, "conf": "hvy", "max": 3}, # +1 grav
-	"rcl" : {"type": "p", "stat": "recoil", "val": 1.0} # +1 recoil
+	"p-spd" : {"type": "p", "stat": "run_mult", "val": 0.25}, # +1 run
+	"p-dmg" : {"type": "p", "stat": "dmg", "val": 0.5}, # +1 dmg
+	"p-hvy" : {"type": "p", "stat": "grav_mult", "val": 0.25, "conf": ["p-lgt"], "max": 3}, # -1 grav
+	"p-lgt" : {"type": "p", "stat": "grav_mult", "val": -0.25, "conf": ["p-hvy"], "max": 3}, # +1 grav
+	"p-rcl" : {"type": "p", "stat": "recoil", "val": 1.0}, # +1 recoil
+	"b-grv" : {"type" : "b", "stat" : "gravity", "val" : false, "conf" : ["b-grv"]}, # *(-1) bullet gravity
+	"a-kck" : {"type" : "a", "stat" : "list", "val" : "kick", "max" : 1}
 }
 
 var def_stats = {
@@ -49,8 +52,7 @@ var def_stats = {
 		}
 	},
 	"a" : {
-		"l" = "none",
-		"r" = "none"
+		"list" : [],
 	}
 }
 
@@ -123,23 +125,48 @@ func kill_player(dti: String):
 		plrs_alive.erase(dti)
 
 func add_boon(dti, boon):
+	# make sure the boon and player exist
 	if !players.has(dti) or !boon_list.has(boon):
 		push_warning("bad boon: %s for %s" % [boon, dti])
 		return
-	var e = boon_list[boon]
+	
+	var e = boon_list[boon] # specific boon directory 
+	var p_stat = players[dti]["stats"][e["type"]][e["stat"]] # player stat address based on boon
+	print("player " + dti + " just got boon \"" + boon + "\". " + e["stat"] + " = " + str(p_stat))
+	
+	# check for boon conflicts
 	if e.has("conf"):
 		# print(boon + " has conflict (" + e["conf"] + ")")
 		for i in players[dti]["boons"]:
-			if i == e["conf"]:
+			if e["conf"].has(i):
 				if e["val"] is int or e["val"] is float:
-					players[dti]["stats"][boon_list[e["conf"]]["type"]][boon_list[e["conf"]]["stat"]] -= boon_list[e["conf"]]["val"]
+					players[dti]["stats"][e["type"]][e["stat"]] -= boon_list[i]["val"]
+				elif e["val"] is bool:
+					if e["val"] == false:
+						players[dti]["stats"][e["type"]][e["stat"]] = !players[dti]["stats"][e["type"]][e["stat"]]
+						# print(boon + " is now " + str(p_stat))
 				players[dti]["boons"].erase(i)
 				print(players[dti]["boons"])
+				print("player " + dti + " [" + e["stat"] + "] = " + str(p_stat))
 				return
+	
+	# check what type of boon is being added + change the value
 	if e["val"] is int or e["val"] is float:
+		# p_stat += e["val"]
 		players[dti]["stats"][e["type"]][e["stat"]] += e["val"]
+	elif e["val"] is bool:
+		if e["val"] == false:
+			players[dti]["stats"][e["type"]][e["stat"]] = !players[dti]["stats"][e["type"]][e["stat"]]
+		else:
+			players[dti]["stats"][e["type"]][e["stat"]] = true
+	elif e["val"] is Array:
+		for i in e["val"]:
+			players[dti]["stats"][e["type"]][e["stat"]].append(i)
+	
+	# add the boon
 	players[dti]["boons"].append(boon)
-	print(players[dti]["boons"])
+	# print(players[dti]["boons"])
+	print("player " + dti + " [" + e["stat"] + "] = " + str(p_stat))
 
 func new_scene(n: String):
 	if n == "match":

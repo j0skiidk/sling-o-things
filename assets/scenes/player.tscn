@@ -112,6 +112,42 @@ tracks/7/keys = {
 "update": 1,
 "values": [0]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../skeleton/hip/legR:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../skeleton/hip/legL:rotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../skeleton/hip/head:rotation")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
 
 [sub_resource type="Animation" id="Animation_tc801"]
 resource_name = "fall"
@@ -310,6 +346,110 @@ tracks/2/keys = {
 "values": [Vector2(-32, 64), Vector2(-38, 64), Vector2(-32, 64)]
 }
 
+[sub_resource type="Animation" id="Animation_c6vv5"]
+resource_name = "kickL"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../skeleton/hip/legL:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 0.5, 1, 1),
+"update": 0,
+"values": [Vector2(-18, 0), Vector2(-32, -12), Vector2(-18, 8), Vector2(-18, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../skeleton/hip/legL:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 0.5, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.4363323129985824, 1.5707963267948966, 1.0471975511965976, -0.08726646259971647, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../skeleton/hip/head:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.13333334, 0.23333333, 0.5),
+"transitions": PackedFloat32Array(0.5, -2, 1),
+"update": 0,
+"values": [Vector2(0, -24), Vector2(8, -24), Vector2(0, -24)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../skeleton/hip/head:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.13333334, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.08726646259971647, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_nh07x"]
+resource_name = "kickR"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../skeleton/hip/legR:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.6),
+"transitions": PackedFloat32Array(2, 0.5, 1, 1),
+"update": 0,
+"values": [Vector2(18, 0), Vector2(48, -12), Vector2(18, 8), Vector2(18, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../skeleton/hip/legR:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 0.5, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.4363323129985824, -1.5707963267948966, -1.0471975511965976, 0.08726646259971647, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../skeleton/hip/head:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.13333334, 0.23333333, 0.5),
+"transitions": PackedFloat32Array(0.5, -2, 1),
+"update": 0,
+"values": [Vector2(0, -24), Vector2(-8, -24), Vector2(0, -24)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../skeleton/hip/head:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.13333334, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.08726646259971647, 0.0]
+}
+
 [sub_resource type="Animation" id="Animation_o5c66"]
 resource_name = "runL"
 loop_mode = 1
@@ -469,9 +609,35 @@ _data = {
 &"idle": SubResource("Animation_0hrit"),
 &"jumpL": SubResource("Animation_60g6h"),
 &"jumpR": SubResource("Animation_hrrj1"),
+&"kickL": SubResource("Animation_c6vv5"),
+&"kickR": SubResource("Animation_nh07x"),
 &"runL": SubResource("Animation_o5c66"),
 &"runR": SubResource("Animation_0gfpk")
 }
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_60g6h"]
+animation = &"kickL"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_c6vv5"]
+animation = &"kickR"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_nh07x"]
+blend_mode = 1
+blend_point_0/node = SubResource("AnimationNodeAnimation_60g6h")
+blend_point_0/pos = -1.0
+blend_point_0/name = &"kickL"
+blend_point_1/node = SubResource("AnimationNodeAnimation_c6vv5")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"kickR"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_1dmvh"]
+min_space = 0.0
+snap = 1.0
+blend_point_0/node = SubResource("AnimationNodeBlendSpace1D_nh07x")
+blend_point_0/pos = 1.0
+blend_point_0/name = &"kick_blend"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_ratp2"]
 
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_0gfpk"]
 
@@ -523,21 +689,25 @@ blend_point_1/pos = 1.0
 blend_point_1/name = &"runR"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_8sknh"]
-graph_offset = Vector2(-377.15924, 263.92102)
-nodes/output/position = Vector2(1000, 540)
+graph_offset = Vector2(-412.639, 304.61734)
+nodes/output/position = Vector2(860, 540)
 nodes/idle/node = SubResource("AnimationNodeAnimation_8sknh")
-nodes/idle/position = Vector2(-160, 560)
+nodes/idle/position = Vector2(-300, 520)
 nodes/anim_speed/node = SubResource("AnimationNodeTimeScale_0gfpk")
-nodes/anim_speed/position = Vector2(800, 540)
+nodes/anim_speed/position = Vector2(700, 540)
 nodes/run_dir/node = SubResource("AnimationNodeBlendSpace1D_tc801")
-nodes/run_dir/position = Vector2(-180, 760)
+nodes/run_dir/position = Vector2(-320, 720)
 nodes/run_blend/node = SubResource("AnimationNodeBlend2_8sknh")
-nodes/run_blend/position = Vector2(100, 560)
+nodes/run_blend/position = Vector2(-140, 540)
 nodes/jump_shot/node = SubResource("AnimationNodeOneShot_c6vv5")
-nodes/jump_shot/position = Vector2(640, 540)
+nodes/jump_shot/position = Vector2(200, 540)
 nodes/jump_blend/node = SubResource("AnimationNodeBlendSpace1D_c6vv5")
-nodes/jump_blend/position = Vector2(380, 700)
-node_connections = [&"output", 0, &"anim_speed", &"anim_speed", 0, &"jump_shot", &"run_blend", 0, &"idle", &"run_blend", 1, &"run_dir", &"jump_shot", 0, &"run_blend", &"jump_shot", 1, &"jump_blend"]
+nodes/jump_blend/position = Vector2(20, 720)
+nodes/ability_shot/node = SubResource("AnimationNodeOneShot_ratp2")
+nodes/ability_shot/position = Vector2(540, 540)
+nodes/ability_blend/node = SubResource("AnimationNodeBlendSpace1D_1dmvh")
+nodes/ability_blend/position = Vector2(360, 720)
+node_connections = [&"output", 0, &"anim_speed", &"anim_speed", 0, &"ability_shot", &"run_blend", 0, &"idle", &"run_blend", 1, &"run_dir", &"jump_shot", 0, &"run_blend", &"jump_shot", 1, &"jump_blend", &"ability_shot", 0, &"jump_shot", &"ability_shot", 1, &"ability_blend"]
 
 [node name="player" type="CharacterBody2D" unique_id=1219909041 groups=["player"]]
 process_mode = 3
@@ -649,38 +819,33 @@ polygon = PackedVector2Array(0, 0, 31.999985, 0, 32, 32, 0, 32)
 uv = PackedVector2Array(32, 16, 48, 16, 48, 32, 32, 32)
 bones = ["hip", PackedFloat32Array(0, 0, 0, 0), "hip/head", PackedFloat32Array(0.5, 0.5, 0.5, 0.5), "hip/legL", PackedFloat32Array(0, 0, 0, 0), "hip/legL/footL", PackedFloat32Array(0, 0, 0, 0), "hip/legR", PackedFloat32Array(0, 0, 0, 0), "hip/legR/footR", PackedFloat32Array(0, 0, 0, 0)]
 
-[node name="skeleton" type="Skeleton2D" parent="." unique_id=2008999689]
-
-[node name="hip" type="Bone2D" parent="skeleton" unique_id=376419589]
-rest = Transform2D(1, 0, 0, 1, 0, 0)
-
-[node name="head" type="Bone2D" parent="skeleton/hip" unique_id=503133457]
-position = Vector2(0, -24)
-rotation = -1.5707964
-rest = Transform2D(-4.371139e-08, -1, 1, -4.371139e-08, 0, -24)
-
-[node name="legL" type="Bone2D" parent="skeleton/hip" unique_id=1342230319]
-position = Vector2(-18, 0)
-rest = Transform2D(1, 0, 0, 1, -18, 0)
-
-[node name="footL" type="Bone2D" parent="skeleton/hip/legL" unique_id=98226756]
-position = Vector2(16, 48)
-rotation = 3.1415925
-rest = Transform2D(-1, 1.509958e-07, -1.509958e-07, -1, 16, 44)
-
-[node name="legR" type="Bone2D" parent="skeleton/hip" unique_id=2091568213]
-position = Vector2(18, 0)
-rest = Transform2D(1, 0, 0, 1, 18, 0)
-
-[node name="footR" type="Bone2D" parent="skeleton/hip/legR" unique_id=935459979]
-position = Vector2(-16, 48)
-rest = Transform2D(1, 0, 0, 1, -16, 44)
-
 [node name="collision" type="CollisionShape2D" parent="." unique_id=349769675]
 shape = SubResource("CapsuleShape2D_ysycn")
 
-[node name="onScreenNotif2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=2060600659]
-rect = Rect2(-36, -60, 72, 108)
+[node name="skeleton" type="Skeleton2D" parent="." unique_id=2008999689]
+
+[node name="hip" type="Bone2D" parent="skeleton" unique_id=376419589]
+rest = Transform2D(1, 0, 0, 1, 0, 3.9934387)
+
+[node name="head" type="Bone2D" parent="skeleton/hip" unique_id=503133457]
+position = Vector2(0, -24)
+rest = Transform2D(1, 0, 0, 1, 0, -20.034645)
+
+[node name="legL" type="Bone2D" parent="skeleton/hip" unique_id=1342230319]
+position = Vector2(-18, 0)
+rest = Transform2D(1, 0, 0, 1, -21.928421, 0)
+
+[node name="footL" type="Bone2D" parent="skeleton/hip/legL" unique_id=98226756]
+position = Vector2(16, 48)
+rest = Transform2D(1, 0, 0, 1, 16, 44.162003)
+
+[node name="legR" type="Bone2D" parent="skeleton/hip" unique_id=2091568213]
+position = Vector2(18, 0)
+rest = Transform2D(1, 0, 0, 1, 21.928421, 0)
+
+[node name="footR" type="Bone2D" parent="skeleton/hip/legR" unique_id=935459979]
+position = Vector2(-16, 48)
+rest = Transform2D(1, 0, 0, 1, -16, 44.162003)
 
 [node name="hold" type="Marker2D" parent="." unique_id=1535009891]
 position = Vector2(-6, 0)
@@ -704,3 +869,8 @@ parameters/jump_shot/internal_active = false
 parameters/jump_shot/request = 0
 parameters/jump_blend/blend_position = 0.0
 parameters/jump_blend/jump_dir/blend_position = 0.0
+parameters/ability_shot/active = false
+parameters/ability_shot/internal_active = false
+parameters/ability_shot/request = 0
+parameters/ability_blend/blend_position = 0.0
+parameters/ability_blend/kick_blend/blend_position = 0.0

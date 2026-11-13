@@ -6,7 +6,7 @@ func _ready() -> void:
 	Game.state = "picking"
 	for i in Game.plrs_dead:
 		Global.new_cursor(i)
-		print("game added cursor \"" + i + "\"")
+		# print("game added cursor \"" + i + "\"")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
