@@ -41,7 +41,6 @@ var mrk_aim : Marker2D
 var chrg_mult : float
 @onready var ui_nam = $model/ui/name
 @onready var ui_per = $model/ui/percent
-@onready var scr_notif = $onScreenNotif2D
 var time_death : Timer
 @onready var model = $model
 @onready var anim_plr : AnimationPlayer = $animPlayer

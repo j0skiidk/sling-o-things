@@ -35,7 +35,7 @@ tracks/1/path = NodePath("../skeleton/hip/legR/footR:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.033333335),
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(-16, 48)]
@@ -146,7 +146,7 @@ tracks/10/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.0]
+"values": [-1.5707963267948966]
 }
 
 [sub_resource type="Animation" id="Animation_tc801"]
@@ -288,7 +288,7 @@ tracks/1/path = NodePath("../skeleton/hip/legL/footL:position")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(-1.4901161e-08, 0.4, 1),
+"times": PackedFloat32Array(0, 0.40000004, 1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(32, 64), Vector2(38, 64), Vector2(32, 64)]
@@ -395,7 +395,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0.13333334, 0.3, 0.6),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0.0, 0.08726646259971647, 0.0]
+"values": [-1.5707963267948966, -1.4835298641951802, -1.5707963267948966]
 }
 
 [sub_resource type="Animation" id="Animation_nh07x"]
@@ -447,7 +447,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0.13333334, 0.3, 0.6),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0.0, -0.08726646259971647, 0.0]
+"values": [-1.5707963267948966, -1.6580627893946132, -1.5707963267948966]
 }
 
 [sub_resource type="Animation" id="Animation_o5c66"]
@@ -828,6 +828,7 @@ rest = Transform2D(1, 0, 0, 1, 0, 0)
 
 [node name="head" type="Bone2D" parent="skeleton/hip" unique_id=503133457]
 position = Vector2(0, -24)
+rotation = -1.5707964
 rest = Transform2D(0.017452383, -0.9998477, 0.9998477, 0.017452383, 0, -24)
 
 [node name="legL" type="Bone2D" parent="skeleton/hip" unique_id=1342230319]
@@ -858,7 +859,6 @@ root_node = NodePath("../animTree")
 libraries/ = SubResource("AnimationLibrary_0hrit")
 
 [node name="animTree" type="AnimationTree" parent="." unique_id=2081246149]
-active = false
 root_node = NodePath(".")
 tree_root = SubResource("AnimationNodeBlendTree_8sknh")
 anim_player = NodePath("../animPlayer")

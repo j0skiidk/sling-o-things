@@ -5,7 +5,7 @@ extends Area2D
 func _ready() -> void:
 	pass
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var col = get_overlapping_bodies()
 	
 	for i : Player in Game.get_players():

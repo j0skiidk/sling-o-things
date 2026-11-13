@@ -31,7 +31,7 @@ var boon_list = {
 	"p-lgt" : {"type": "p", "stat": "grav_mult", "val": -0.25, "conf": ["p-hvy"], "max": 3}, # +1 grav
 	"p-rcl" : {"type": "p", "stat": "recoil", "val": 1.0}, # +1 recoil
 	"b-grv" : {"type" : "b", "stat" : "gravity", "val" : false, "conf" : ["b-grv"]}, # *(-1) bullet gravity
-	"a-kck" : {"type" : "a", "stat" : "list", "val" : "kick", "max" : 1}
+	"a-kck" : {"type" : "a", "stat" : "list", "val" : [], "max" : 1}
 }
 
 var def_stats = {
@@ -58,7 +58,7 @@ var def_stats = {
 
 var scene
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if plrs_alive.size() <= 1 and plrs_dead.size() > 0 and state == "playing":
 		end_round()
 	
