@@ -45,6 +45,7 @@ var time_death : Timer
 @onready var model = $model
 @onready var anim_plr : AnimationPlayer = $animPlayer
 @onready var animTree : AnimationTree = $animTree
+var cam : Camera2D
 
 var ss_pl = preload("res://assets/scenes/slingshot.tscn")
 var ss : Node2D
@@ -86,7 +87,9 @@ func _ready() -> void:
 	vis_aim = {
 		"line" : aim_node.get_node("line"),
 		"cast" : aim_node.get_node("aimCast"),
-		"x" : aim_node.get_node("x")
+		"x" : aim_node.get_node("x"),
+		"mline" : null,
+		"mx" : null,
 	}
 	
 	# make a slingshot
@@ -113,7 +116,10 @@ func _ready() -> void:
 		},
 	}
 	
-	# signals
+	# canvas layer
+	for i in scene.get_children():
+		if i is Cam2D:
+			cam = i
 
 func _physics_process(_delta: float) -> void:
 	## PAUSE
@@ -182,10 +188,11 @@ func _physics_process(_delta: float) -> void:
 			bu = bu_pl.instantiate()
 			scene.add_child(bu)
 			bu.global_position = global_position - hold_off
+			bu.who = get_node(".")
 		# place bullet opposite of slingshot
 		bu.global_position = lerp(bu.global_position, global_position - hold_off, 0.9)
 		# start charge timer
-		if time_charge.is_stopped() and chrg_mult < 1.0: time_charge.start(stats["time_charge"])
+		if time_charge.is_stopped() and chrg_mult < 1.0: time_charge.start(Game.players[dti]["stats"]["b"]["time_charge"])
 		# set charge %
 		
 		if (time_charge.wait_time - time_charge.time_left)/time_charge.wait_time > chrg_mult: 
@@ -204,11 +211,19 @@ func _physics_process(_delta: float) -> void:
 		elif dt == "kb":
 			if not mrk_aim:
 				mrk_aim = Marker2D.new()
-				get_tree().current_scene.add_child(mrk_aim)
+				cam.add_child(mrk_aim)
 				mrk_aim.global_position = get_global_mouse_position()
+				vis_aim["mx"] = vis_aim["x"].duplicate()
+				vis_aim["mline"] = vis_aim["line"].duplicate()
+				scene.add_child(vis_aim["mx"])
+				scene.add_child(vis_aim["mline"])
+				vis_aim["mx"].global_position = mrk_aim.global_position
+				vis_aim["mline"].set_point_position(0, mrk_aim.global_position)
+				vis_aim["mx"].modulate = Global.plr_colors[plr_int]
+				vis_aim["mline"].modulate = Global.plr_colors[plr_int]
 				if not is_aiming: is_aiming = true
 			else:
-				var dist = (mrk_aim.global_position - get_global_mouse_position())
+				var dist = (mrk_aim.global_position - get_global_mouse_position())/5
 				if dist.length() < pull_dist:
 					hold_off = lerp(hold_off, dist, aim_drag)
 				else:
@@ -219,8 +234,9 @@ func _physics_process(_delta: float) -> void:
 	else:
 		if mrk_aim:
 			mrk_aim.queue_free()
+			mrk_aim = null
 			hold_off = Vector2(0,0)
-		if is_aiming and aim_dist > 4 and chrg_mult > 0.25:
+		if is_aiming and aim_dist > 32 and chrg_mult > 0.85:
 			shoot(aim_ang, aim_dist/pull_dist * chrg_mult)
 			velocity += Vector2.LEFT.rotated(aim_ang) * aim_dist/pull_dist * chrg_mult * Game.players[dti]["stats"]["p"]["recoil"] * 100
 			aim_ang = 0.0
@@ -240,6 +256,23 @@ func _physics_process(_delta: float) -> void:
 	else:
 		vis_aim["x"].position = hold_off * 3 * chrg_mult
 		vis_aim["line"].set_point_position(1, hold_off * 3 * chrg_mult)
+	
+	if chrg_mult > 0.85 and aim_dist > 32:
+		vis_aim["x"].modulate = Global.plr_colors[plr_int]
+		vis_aim["line"].modulate = Global.plr_colors[plr_int]
+	else:
+		vis_aim["x"].modulate = Color("ffffffff")
+		vis_aim["line"].modulate = Color("ffffffff")
+
+	if dt == "kb":
+		if aim_check:
+			if mrk_aim: 
+				vis_aim["mx"].global_position = mrk_aim.global_position
+				vis_aim["mline"].set_point_position(0, mrk_aim.global_position)
+			vis_aim["mline"].set_point_position(1, get_global_mouse_position())
+		else:
+			if vis_aim["mx"] != null: vis_aim["mx"].queue_free()
+			if vis_aim["mline"] != null: vis_aim["mline"].queue_free()
 
 	## ARENA
 	# print(in_arena)
@@ -325,16 +358,40 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 func shoot(ang, dist):
-	bu.who = get_node(".")
-	bu.shoot(ang, dist)
-	bu = null
+	var b_att = Game.players[dti]["stats"]["b"]
+	var amt = b_att["amt"]
+	var spd = b_att["spread"]
+
+	if amt <= 1:
+		var b = bu
+		bu = null
+		b.global_position = global_position + hold_off
+		
+		var s = deg_to_rad(randf_range(-spd, spd))
+		b.shoot(ang + s, dist)
+	else:
+		var bu_array = []
+		bu_array.append(bu)
+		bu = null
+		for i in range(amt - 1):
+			var b = bu_pl.instantiate()
+			scene.add_child(b)
+			b.global_position = global_position - hold_off
+			b.who = get_node(".")
+			bu_array.append(b) 
+		for i in range(bu_array.size()):
+			bu_array[i].global_position = global_position + hold_off
+			
+			var s = deg_to_rad(randf_range(-spd, spd))
+			var off = deg_to_rad(-(10 * (amt - 1))/2 + (10 * i))
+			bu_array[i].shoot(ang + off + s, dist)
 
 func on_hurt(dmg, mult):
 	dmg_per += roundi(dmg * mult)
 
 func knockback(ang, spd):
 	var dir_vec = Vector2(cos(ang), sin(ang))
-	var mult = dmg_per * 10 * spd
+	var mult = dmg_per * 20 * spd
 	velocity += dir_vec * mult / (stats["grav_mult"] * 2)
 
 func arena_fallout():
@@ -357,10 +414,9 @@ func arena_return():
 
 func died():
 	# print("im really ded")
-
-	# kill player
-	Game.kill_player(dti)
-	
-	set_collision_layer_value(1, false) # make it so you can't get hitad
-	modulate = Color("afafafc8") # dim the player so they know their done
-	ui_per.visible = false # hide the % bc it doesn't matter anymore
+	if (Game.plrs_alive.size() > 1 and Game.players.size() > 1) or Game.players.size() == 1: # make sure you're not the last player
+		Game.kill_player(dti) # kill player
+		
+		set_collision_layer_value(1, false) # make it so you can't get hitad
+		modulate = Color("afafafc8") # dim the player so they know their done
+		ui_per.visible = false # hide the % bc it doesn't matter anymore
