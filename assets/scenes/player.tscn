@@ -1,13 +1,13 @@
-[gd_scene format=3 uid="uid://nq1oqv0vtsbg"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://8oshpkukm8yo" path="res://assets/scripts/player.gd" id="1_rwm0n"]
-[ext_resource type="Texture2D" uid="uid://davjalm3ar76s" path="res://assets/sprites/dot_line.png" id="4_0hrit"]
-[ext_resource type="Shader" uid="uid://cbbu5hnbtmkf3" path="res://assets/shaders/player.gdshader" id="4_8sknh"]
-[ext_resource type="Texture2D" uid="uid://83fgpgv8gfh8" path="res://assets/sprites/pxl-plr.png" id="5_8sknh"]
-[ext_resource type="Texture2D" uid="uid://cg5gdp351o3ju" path="res://assets/sprites/5x5_x.png" id="5_o5c66"]
+[ext_resource type="Script" uid="uid://8oshpkukm8yo" path="res://assets/scripts/player.gd" id="1_7awg7"]
+[ext_resource type="Texture2D" uid="uid://davjalm3ar76s" path="res://assets/sprites/dot_line.png" id="2_tn2te"]
+[ext_resource type="Texture2D" uid="uid://cg5gdp351o3ju" path="res://assets/sprites/5x5_x.png" id="3_7877b"]
+[ext_resource type="Shader" uid="uid://cbbu5hnbtmkf3" path="res://assets/shaders/player.gdshader" id="4_ol7sc"]
+[ext_resource type="Texture2D" uid="uid://83fgpgv8gfh8" path="res://assets/sprites/pxl-plr.png" id="5_rjnqf"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4wcc8"]
-shader = ExtResource("4_8sknh")
+shader = ExtResource("4_ol7sc")
 shader_parameter/shift_amount = 0.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ysycn"]
@@ -711,7 +711,7 @@ node_connections = [&"output", 0, &"anim_speed", &"anim_speed", 0, &"ability_sho
 [node name="player" type="CharacterBody2D" unique_id=1219909041 groups=["player"]]
 process_mode = 3
 collision_mask = 8
-script = ExtResource("1_rwm0n")
+script = ExtResource("1_7awg7")
 
 [node name="aimNode" type="Node2D" parent="." unique_id=1340152493]
 visible = false
@@ -724,7 +724,7 @@ texture_repeat = 2
 points = PackedVector2Array(0, 0, 32, 0)
 width = 8.0
 default_color = Color(0.92156863, 0.92156863, 0.9254902, 1)
-texture = ExtResource("4_0hrit")
+texture = ExtResource("2_tn2te")
 texture_mode = 1
 joint_mode = 2
 
@@ -732,7 +732,7 @@ joint_mode = 2
 modulate = Color(0.78352344, 0.7835234, 0.7835234, 1)
 position = Vector2(32, 0)
 scale = Vector2(4, 4)
-texture = ExtResource("5_o5c66")
+texture = ExtResource("3_7877b")
 
 [node name="model" type="Node2D" parent="." unique_id=629360741]
 material = SubResource("ShaderMaterial_4wcc8")
@@ -771,7 +771,7 @@ use_parent_material = true
 position = Vector2(4, 8)
 scale = Vector2(0.49999985, 0.5)
 offset = Vector2(-16, -16)
-texture = ExtResource("5_8sknh")
+texture = ExtResource("5_rjnqf")
 skeleton = NodePath("../../skeleton")
 polygon = PackedVector2Array(0, 0, 31.999985, 0, 32.000008, 32, 0, 32)
 uv = PackedVector2Array(16, 32, 32, 32, 32, 48, 16, 48)
@@ -782,7 +782,7 @@ use_parent_material = true
 position = Vector2(-3.9999998, 8)
 scale = Vector2(0.4999998, 0.5)
 offset = Vector2(-16, -16)
-texture = ExtResource("5_8sknh")
+texture = ExtResource("5_rjnqf")
 skeleton = NodePath("../../skeleton")
 polygon = PackedVector2Array(0, 0, 31.999985, 0, 32.000008, 32, 0, 32)
 uv = PackedVector2Array(0, 31.999996, 16, 31.999996, 16, 48, 0, 48)
@@ -791,7 +791,7 @@ bones = ["hip", PackedFloat32Array(0, 0, 0, 0), "hip/head", PackedFloat32Array(0
 [node name="body" type="Polygon2D" parent="model" unique_id=1628503530]
 use_parent_material = true
 offset = Vector2(-16, -16)
-texture = ExtResource("5_8sknh")
+texture = ExtResource("5_rjnqf")
 skeleton = NodePath("../../skeleton")
 polygon = PackedVector2Array(0, 0, 31.999985, 0, 32.000008, 32, 0, 32)
 uv = PackedVector2Array(0, 0, 31.999985, 0, 32.000008, 32, 0, 32)
@@ -802,7 +802,7 @@ use_parent_material = true
 position = Vector2(0, -12)
 scale = Vector2(0.5, 0.5)
 offset = Vector2(-16, -16)
-texture = ExtResource("5_8sknh")
+texture = ExtResource("5_rjnqf")
 skeleton = NodePath("../../skeleton")
 polygon = PackedVector2Array(0, 0, 31.999985, 0, 32, 32, 0, 32)
 uv = PackedVector2Array(32, 0, 48, 0, 48, 16, 32, 16)
@@ -812,7 +812,7 @@ bones = ["hip", PackedFloat32Array(0, 0, 0, 0), "hip/head", PackedFloat32Array(0
 use_parent_material = true
 position = Vector2(0, 6)
 offset = Vector2(-16, -16)
-texture = ExtResource("5_8sknh")
+texture = ExtResource("5_rjnqf")
 skeleton = NodePath("../../../skeleton")
 polygon = PackedVector2Array(0, 0, 31.999985, 0, 32, 32, 0, 32)
 uv = PackedVector2Array(32, 16, 48, 16, 48, 32, 32, 32)

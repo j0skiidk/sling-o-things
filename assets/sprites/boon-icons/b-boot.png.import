@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cjlo7q3bqbklv"
-path="res://.godot/imported/tm-floor.png-de504e9f2785057f19be0bff3c01616e.ctex"
+uid="uid://bojsrq4itswch"
+path="res://.godot/imported/b-boot.png-59c487c6f4a4db2670180f576e891a22.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/tm-floor.png"
-dest_files=["res://.godot/imported/tm-floor.png-de504e9f2785057f19be0bff3c01616e.ctex"]
+source_file="res://assets/sprites/boon-icons/b-boot.png"
+dest_files=["res://.godot/imported/b-boot.png-59c487c6f4a4db2670180f576e891a22.ctex"]
 
 [params]
 

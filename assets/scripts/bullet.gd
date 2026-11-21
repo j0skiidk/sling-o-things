@@ -1,5 +1,4 @@
 extends RigidBody2D
-class_name Bullet
 
 var max_speed = 1500
 var rom : float
@@ -11,7 +10,7 @@ var rom : float
 @onready var sprite = $sprite
 @onready var hit_box = $hitBox
 
-var who : Player
+var who
 var shot = false
 var has_hit = false
 
@@ -19,7 +18,6 @@ var stats
 var att
 
 var dust_pl = preload("res://assets/scenes/hit_particle.tscn")
-var bu_pl = preload("res://assets/scenes/bullet.tscn")
 
 var grav : bool
 var is_bouncy : bool
@@ -30,22 +28,22 @@ var scaling = true
 func _ready() -> void:
 	continuous_cd = RigidBody2D.CCD_MODE_CAST_RAY
 	freeze = true
+	
+	if who: stats = Game.players[who.dti]["stats"]["b"]
 
 func _physics_process(_delta: float) -> void:
-	if who:
-		if Game.plrs_dead.has(who.dti):
-			set_collision_layer_value(2, false)
-			modulate = Color("afafafc8")
-
 	if not freeze:
 		if not (hit_box.has_overlapping_areas() or hit_box.has_overlapping_bodies()):
 			shot = true
 			time_fade.stop()
-
+	
 	## ANIMATION
 	if scaling:
 		if sprite:
-			sprite.scale.x = max(3, linear_velocity.length()/100)
+			if shot and linear_velocity.length()/100 > 1:
+				sprite.scale.x = linear_velocity.length()/100
+			else:
+				sprite.scale.x = 3
 			sprite.rotation = linear_velocity.angle()
 
 	## FUNCTIONALITY
@@ -100,14 +98,14 @@ func on_hb_body_entered(body: Node2D) -> void:
 	# make sure the bullet is shot
 	if shot:
 		# check for enemies
-		if body.is_in_group("enemy") and Game.plrs_alive.has(who.dti):
+		if body.is_in_group("enemy"):
 			# hit enemy
 			# print(body.name + " was hit by player '" + who.dti + "'")
 			body.hit_off = (global_position - body.global_position).normalized()
 			body.on_hit(dmg, who)
 			destroy()
 		# check for enemies
-		elif body.is_in_group("player") and body != who and Game.plrs_alive.has(body.dti) and Game.plrs_alive.has(who.dti):
+		elif body.is_in_group("player") and body != who and Game.plrs_alive.has(body.dti):
 			# hit player
 			print(body.dti + " was hit by player '" + who.dti + "'")
 			body.on_hurt(dmg, 1.0 + snapped((linear_velocity.length() / max_speed), 0.1))
