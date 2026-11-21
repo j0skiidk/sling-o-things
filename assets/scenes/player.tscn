@@ -1,10 +1,15 @@
-[gd_scene format=3 uid="uid://nq1oqv0vtsbg"]
+[gd_scene format=3 uid="uid://ceo8vy3eqssqy"]
 
 [ext_resource type="Script" uid="uid://8oshpkukm8yo" path="res://assets/scripts/player.gd" id="1_rwm0n"]
 [ext_resource type="Texture2D" uid="uid://davjalm3ar76s" path="res://assets/sprites/dot_line.png" id="4_0hrit"]
 [ext_resource type="Shader" uid="uid://cbbu5hnbtmkf3" path="res://assets/shaders/player.gdshader" id="4_8sknh"]
 [ext_resource type="Texture2D" uid="uid://83fgpgv8gfh8" path="res://assets/sprites/pxl-plr.png" id="5_8sknh"]
+[ext_resource type="FontFile" uid="uid://cc2vxvg174uc1" path="res://assets/fonts/lowrespixel-reg.tres" id="5_60g6h"]
 [ext_resource type="Texture2D" uid="uid://cg5gdp351o3ju" path="res://assets/sprites/5x5_x.png" id="5_o5c66"]
+[ext_resource type="FontVariation" uid="uid://e7ihdoviuhka" path="res://assets/fonts/lowrespixel-b.tres" id="6_hrrj1"]
+[ext_resource type="FontVariation" uid="uid://bxo6f530s8uwu" path="res://assets/fonts/lowrespixel-bi.tres" id="7_c6vv5"]
+[ext_resource type="FontVariation" uid="uid://cjklnvejyqacu" path="res://assets/fonts/lowrespixel-i.tres" id="8_nh07x"]
+[ext_resource type="FontFile" uid="uid://bbb62o6pkx8ix" path="res://assets/fonts/LowresPixel-Regular.otf" id="9_00pic"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4wcc8"]
 shader = ExtResource("4_8sknh")
@@ -709,8 +714,9 @@ nodes/ability_blend/position = Vector2(360, 720)
 node_connections = [&"output", 0, &"anim_speed", &"anim_speed", 0, &"ability_shot", &"run_blend", 0, &"idle", &"run_blend", 1, &"run_dir", &"jump_shot", 0, &"run_blend", &"jump_shot", 1, &"jump_blend", &"ability_shot", 0, &"jump_shot", &"ability_shot", 1, &"ability_blend"]
 
 [node name="player" type="CharacterBody2D" unique_id=1219909041 groups=["player"]]
-process_mode = 3
+process_mode = 1
 collision_mask = 8
+floor_stop_on_slope = false
 script = ExtResource("1_rwm0n")
 
 [node name="aimNode" type="Node2D" parent="." unique_id=1340152493]
@@ -741,30 +747,57 @@ scale = Vector2(3, 3)
 [node name="ui" type="Node2D" parent="model" unique_id=265818293]
 
 [node name="name" type="RichTextLabel" parent="model/ui" unique_id=1461042253]
-offset_left = -20.0
-offset_top = -33.0
-offset_right = 20.0
-offset_bottom = -21.0
+use_parent_material = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -50.0
+offset_right = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
 pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/normal_font = ExtResource("5_60g6h")
+theme_override_fonts/bold_font = ExtResource("6_hrrj1")
+theme_override_fonts/bold_italics_font = ExtResource("7_c6vv5")
+theme_override_fonts/italics_font = ExtResource("8_nh07x")
+theme_override_fonts/mono_font = ExtResource("9_00pic")
 bbcode_enabled = true
-text = "[font_size=8]name"
+text = "[font_size=24][outline_color=black][outline_size=6]name"
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
 
 [node name="percent" type="RichTextLabel" parent="model/ui" unique_id=1265353907]
-offset_left = -27.0
-offset_top = -46.0
-offset_right = 27.0
-offset_bottom = -29.0
+texture_filter = 3
+use_parent_material = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -60.0
+offset_right = 100.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
 pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/normal_font = ExtResource("5_60g6h")
+theme_override_fonts/bold_font = ExtResource("6_hrrj1")
+theme_override_fonts/bold_italics_font = ExtResource("7_c6vv5")
+theme_override_fonts/italics_font = ExtResource("8_nh07x")
+theme_override_fonts/mono_font = ExtResource("5_60g6h")
 bbcode_enabled = true
-text = "[font_size=12][b]67%"
+text = "[font_size=48
+][b]67%"
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
 
 [node name="legR" type="Polygon2D" parent="model" unique_id=345646876]
 use_parent_material = true

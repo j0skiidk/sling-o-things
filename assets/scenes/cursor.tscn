@@ -1,9 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://2t4ufj6gu7ul"]
+[gd_scene format=3 uid="uid://2t4ufj6gu7ul"]
 
 [ext_resource type="Script" uid="uid://dsu8v2spge7en" path="res://assets/scripts/cursor.gd" id="1_18h5y"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_18h5y"]
-radius = 4.0
+radius = 8.0
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_puqjs"]
 radius = 8.0
@@ -24,7 +24,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(1, 1)]
+"values": [Vector2(3, 3)]
 }
 
 [sub_resource type="Animation" id="Animation_18h5y"]
@@ -40,7 +40,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.16666669),
 "transitions": PackedFloat32Array(0.5, 1),
 "update": 0,
-"values": [Vector2(0.75, 0.75), Vector2(1, 1)]
+"values": [Vector2(2.75, 2.75), Vector2(3, 3)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_rlg3c"]
@@ -49,32 +49,36 @@ _data = {
 &"select": SubResource("Animation_18h5y")
 }
 
-[node name="cursor" type="Node2D" groups=["cursor"]]
+[node name="cursor" type="Node2D" unique_id=860335857 groups=["cursor"]]
+process_mode = 3
 script = ExtResource("1_18h5y")
 
-[node name="area" type="Area2D" parent="." groups=["cursor"]]
+[node name="area" type="Area2D" parent="." unique_id=1728294742 groups=["cursor"]]
+process_mode = 3
 collision_layer = 16
 collision_mask = 16
 
-[node name="collision" type="CollisionShape2D" parent="area"]
+[node name="collision" type="CollisionShape2D" parent="area" unique_id=461155653]
 shape = SubResource("CircleShape2D_18h5y")
 
-[node name="mesh" type="Node2D" parent="."]
+[node name="mesh" type="Node2D" parent="." unique_id=722118616]
+z_index = 5
+scale = Vector2(3, 3)
 
-[node name="shape" type="Node2D" parent="mesh"]
+[node name="shape" type="Node2D" parent="mesh" unique_id=1855148245]
 
-[node name="base" type="MeshInstance2D" parent="mesh/shape"]
+[node name="base" type="MeshInstance2D" parent="mesh/shape" unique_id=1614150390]
 position = Vector2(8, 8)
 rotation = 1.5707964
 scale = Vector2(1.000567, 1.0000001)
 mesh = SubResource("CapsuleMesh_puqjs")
 
-[node name="corner" type="MeshInstance2D" parent="mesh/shape"]
+[node name="corner" type="MeshInstance2D" parent="mesh/shape" unique_id=1318133631]
 position = Vector2(4.002262, 4.000002)
 scale = Vector2(8.004536, 8.000001)
 mesh = SubResource("PrismMesh_18h5y")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="mesh"]
+[node name="RichTextLabel" type="RichTextLabel" parent="mesh" unique_id=1896752876]
 modulate = Color(0, 0, 0, 1)
 offset_left = -8.0
 offset_right = 24.0
@@ -86,7 +90,9 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="animPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_rlg3c")
-}
+[node name="animPlayer" type="AnimationPlayer" parent="." unique_id=835430540]
+libraries/ = SubResource("AnimationLibrary_rlg3c")
+
+[node name="clickDelay" type="Timer" parent="." unique_id=490467394]
+one_shot = true
+autostart = true

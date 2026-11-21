@@ -22,11 +22,17 @@ func trigger(dti: String):
 			return
 	Game.add_boon(dti, n)
 	new_boon()
-	Game.plrs_dead.erase(dti)
+	var curs : Cursor
 	for i in get_tree().current_scene.get_children():
 		if i is Cursor:
-			if i.dti == dti: i.queue_free()
-			# print("killed cursor " + n)
+			curs = i
+	
+	if curs.b_picks > 1:
+		curs.b_picks -= 1
+	else:
+		Game.plrs_dead.erase(dti)
+		curs.queue_free()
+		# print("killed cursor " + n)
 
 func new_boon():
 	var b

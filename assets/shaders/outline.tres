@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cqkyfmp7d77j1"]
+
+[ext_resource type="Shader" uid="uid://bimhuw3xkty7n" path="res://assets/shaders/outline.gdshader" id="1_ier5p"]
+
+[resource]
+shader = ExtResource("1_ier5p")
+shader_parameter/color = Color(0, 0, 0, 1)
+shader_parameter/width = 3.0000001425
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = false
+shader_parameter/number_of_images = Vector2(1, 1)

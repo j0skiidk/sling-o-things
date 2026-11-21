@@ -23,6 +23,12 @@ var plrs_alive = []
 var plrs_dead = []
 var timer_end : Timer
 var state = "menu"
+var is_paused = false
+var paused_by : String
+var pause_delay : Timer
+var pm_pl = preload("res://assets/scenes/pause_menu.tscn")
+var pm
+var cur
 
 var boon_list = {
 	"p-spd" : { # +1 run
@@ -56,7 +62,7 @@ var boon_list = {
 		"type": "b",
 		"stats": {
 			"amt": {"val": 1, "op": "+"},
-			"time_charge": {"val": 1.25, "op": "*"},},
+			"time_charge": {"val": 1.125, "op": "*"},},
 		},
 	"b-spr" : { # *.5 bullet spread
 		"type": "b",
@@ -67,12 +73,13 @@ var boon_list = {
 
 var def_stats = {
 	"p" : {
-		"dmg" = 1,
+		"dmg" = 2,
 		"run_mult" = 1,
 		"jump_mult" = 1,
 		"grav_mult" = 1,
 		"time_death" = 1.0,
 		"recoil" = 1.0,
+		"picks" = 3,
 	},
 	"b" : {
 		"gravity" = true,
@@ -81,7 +88,7 @@ var def_stats = {
 			"amt" = -1
 		},
 		"amt" = 1,
-		"spread" = 15,
+		"spread" = 20,
 		"time_charge" = 0.5,
 	},
 }
@@ -89,10 +96,17 @@ var def_stats = {
 var scene
 
 func _process(_delta: float) -> void:
+	scene = get_tree().current_scene
+	
+	if !pause_delay:
+		pause_delay = Timer.new()
+		pause_delay.wait_time = 1
+		pause_delay.one_shot = true
+		pause_delay.process_mode = Node.PROCESS_MODE_ALWAYS
+		scene.add_child(pause_delay)
+	
 	if plrs_alive.size() <= 1 and plrs_dead.size() > 0 and state == "playing":
 		end_round()
-	
-	scene = get_tree().current_scene
 	
 	if plrs_dead.size() == 0 and state == "picking":
 		new_scene("match")
@@ -127,6 +141,20 @@ func get_cursors():
 	
 	return c_list
 
+func find_player(dti: String):
+	for i : Player in get_players():
+		if i.dti == dti:
+			return i
+	print("no player " + dti + " was found.")
+	return false
+
+func find_cursor(dti: String):
+	for i : Cursor in get_cursors():
+		if i.dti == dti:
+			return i
+	print("no cursor " + dti + " was found.")
+	return false
+
 func add_player(dti : String):
 	if !players.has(dti):
 		players[dti] = {
@@ -136,7 +164,7 @@ func add_player(dti : String):
 			boons = [],
 		}
 
-func remove_player(dti : String):
+func remove_player(_dti : String):
 	pass
 
 func reset_living():
@@ -212,3 +240,54 @@ func new_scene(n: String):
 		get_tree().change_scene_to_file("res://assets/scenes/world.tscn")
 	elif n == "picker":
 		get_tree().change_scene_to_file("res://assets/scenes/item_picker.tscn")
+
+func pause(dti: String):
+	var canv : CanvasLayer
+	for i in scene.get_children():
+		if i.is_in_group("canvas"):
+			canv = i
+	
+	if pause_delay.is_stopped():
+		pause_delay.start()
+		is_paused = true
+		paused_by = dti
+		Global.new_cursor(dti)
+		cur = find_cursor(dti)
+		cur.global_position = get_viewport().get_visible_rect().size/2
+		cur.reparent(canv, false)
+		pm = pm_pl.instantiate()
+		canv.add_child(pm)
+		get_tree().paused = true
+
+func unpause(dti: String):
+	if pause_delay.is_stopped():
+		if paused_by == dti:
+			pause_delay.start()
+			is_paused = false
+			if cur:
+				cur.queue_free()
+			if pm:
+				pm.bye_bye()
+			get_tree().paused = false
+			paused_by = ""
+
+func tog_pause(dti: String):
+	if pause_delay.is_stopped():
+		if !is_paused:
+			pause_delay.start()
+			is_paused = true
+			paused_by = dti
+			get_tree().paused = true
+			Global.new_cursor(dti)
+			
+			for i in get_tree().current_scene.get_children():
+				if i is Cam2D:
+					find_cursor(dti).global_position = i.global_position
+		else:
+			if paused_by == dti:
+				pause_delay.start()
+				is_paused = false
+				if find_cursor(dti):
+					find_cursor(dti).queue_free()
+				get_tree().paused = false
+				paused_by = ""

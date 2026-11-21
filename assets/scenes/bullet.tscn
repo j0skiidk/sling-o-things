@@ -40,6 +40,7 @@ one_shot = true
 [node name="hitBox" type="Area2D" parent="." unique_id=497672999]
 collision_layer = 2
 collision_mask = 13
+collision_priority = 1.1
 
 [node name="collision" type="CollisionShape2D" parent="hitBox" unique_id=469620014]
 shape = SubResource("CircleShape2D_0t1ha")

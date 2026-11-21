@@ -1,6 +1,7 @@
 extends Node2D
 class_name Cursor
 
+@onready var cl_time = $clickDelay
 var anim_p : AnimationPlayer
 
 var profile : String
@@ -12,17 +13,32 @@ var plr_int : int
 var move_check : Vector2
 var acc_check : bool
 var back_check : bool
-var cl = false
+var cl = false 
 
-var spd = 2
+var spd = 300
+var b_picks
 
 func _ready() -> void:
 	anim_p = $animPlayer
 	
 	dt = dti.split("_")[0]
 	di = int(dti.split("_")[1])
+	
+	if Game.state == "picking":
+		b_picks = Game.players[dti]["stats"]["p"]["picks"]
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	print($area.monitoring, " ", $area.collision_mask, " ", $area.get_overlapping_areas().size())
+	
+	## PAUSE
+	if cl_time.is_stopped():
+		if dt == "joy":
+			if Input.is_joy_button_pressed(di, Global.profile_list["ui"]["joy"]["pause"]):
+				Game.unpause(dti)
+		elif dt == "kb":
+			if Input.is_key_pressed(Global.profile_list["ui"]["kb"]["pause"]):
+				Game.unpause(dti)
+	
 	## TEXT
 	$mesh/RichTextLabel.text = "[font_size=8][b]" + "p" + str(plr_int + 1)
 	
@@ -53,10 +69,10 @@ func _process(_delta: float) -> void:
 		elif Input.is_key_pressed(KEY_D):move_check.x = lerp(move_check.x, 1.0, 0.5)
 		else: move_check.x = lerp(move_check.x, 0.0, 0.25)
 		
-		acc_check = Input.is_key_pressed(Global.profile_list["ui"]["kb"]["accept"])
-		back_check = Input.is_key_pressed(Global.profile_list["ui"]["kb"]["back"])
+		acc_check = Input.is_key_pressed(Global.profile_list["ui"]["kb"]["accept"]) # accept button pressed
+		back_check = Input.is_key_pressed(Global.profile_list["ui"]["kb"]["back"]) # back button pressed
 
-	if (acc_check or back_check) and not cl:
+	if (acc_check or back_check) and not cl and cl_time.is_stopped():
 		if not cl:
 			cl = true
 		if acc_check:
@@ -64,6 +80,7 @@ func _process(_delta: float) -> void:
 			var btn : Area2D
 			var touching : Array
 			touching = $area.get_overlapping_areas()
+			print(touching)
 			for i in touching.size():
 				if touching[i] is Area2D:
 					btn = touching[i]
@@ -82,4 +99,4 @@ func _process(_delta: float) -> void:
 	elif not (acc_check or back_check):
 		cl = false
 
-	position += move_check * spd
+	position += move_check * spd * delta

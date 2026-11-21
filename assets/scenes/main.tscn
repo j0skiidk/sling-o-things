@@ -5,7 +5,7 @@
 [node name="menu" type="Node2D" unique_id=1210275422 groups=["add_cursor", "add_tab"]]
 
 [node name="cam2D" type="Camera2D" parent="." unique_id=887029011 groups=["camera"]]
-zoom = Vector2(2, 2)
 
 [node name="button" parent="." unique_id=288817247 instance=ExtResource("1_mr7gh")]
+scale = Vector2(3, 3)
 function = "start"

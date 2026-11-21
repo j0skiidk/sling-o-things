@@ -65,8 +65,6 @@ var leg_states = {}
 
 var in_arena = true
 
-signal on_death
-
 func _ready() -> void:
 	# get current scene
 	scene = get_tree().current_scene
@@ -123,8 +121,12 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	## PAUSE
-	if Input.is_action_just_pressed("pause"):
-		get_tree().paused = !get_tree().paused
+	if dt == "joy":
+		if Input.is_joy_button_pressed(di, Global.profile_list["ui"]["joy"]["pause"]):
+			Game.pause(dti)
+	elif dt == "kb":
+		if Input.is_key_pressed(Global.profile_list["ui"]["kb"]["pause"]):
+			Game.pause(dti)
 	
 	stats = Game.players[dti]["stats"]["p"]
 	
@@ -238,7 +240,7 @@ func _physics_process(_delta: float) -> void:
 			hold_off = Vector2(0,0)
 		if is_aiming and aim_dist > 32 and chrg_mult > 0.85:
 			shoot(aim_ang, aim_dist/pull_dist * chrg_mult)
-			velocity += Vector2.LEFT.rotated(aim_ang) * aim_dist/pull_dist * chrg_mult * Game.players[dti]["stats"]["p"]["recoil"] * 100
+			velocity += Vector2.LEFT.rotated(aim_ang) * aim_dist/pull_dist * chrg_mult * Game.players[dti]["stats"]["p"]["recoil"] * Game.players[dti]["stats"]["b"]["amt"] * 50
 			aim_ang = 0.0
 			aim_dist = 0.0
 			is_aiming = false
@@ -284,30 +286,29 @@ func _physics_process(_delta: float) -> void:
 		# print("player " + dti + " is outside the arena")
 
 	## PLAYER UI
-	# set name
+	var plr_col = Global.plr_colors[plr_int]
+	var plr_cold = plr_col.lerp(Color("000000ff"), 0.75)
+	var n_pf = "[b][font_size=24][color=\"" + plr_col.to_html() + "\"][outline_color=\"" + plr_cold.to_html() + "\"][outline_size=6]"
+	
+	# set name(
 	if profile == "default":
-		ui_nam.text = "[font_size=8]P" + str(plr_int + 1)
+		ui_nam.text = n_pf + "P" + str(plr_int + 1)
 	else:
-		ui_nam.text = "[font_size=8]" + profile
-	ui_nam.modulate = Global.plr_colors[plr_int]
+		ui_nam.text = n_pf + profile
 
 	#set damage%
 	var p_pf : String
 	if dmg_per < 25: 
-		ui_per.modulate = Color(1.0, 1.0, 1.0, 1.0)
+		p_pf = "[color=\"ffffffff\"][outline_color=\"black\"][outline_size=6]"
 	elif dmg_per < 50: 
-		ui_per.modulate = Color(0.85, 0.425, 0.425, 1.0)
-		p_pf = "[i]"
+		p_pf = "[i][color=\"d96c6cff\"][outline_color=\"d93636ff\"][outline_size=6]"
 	elif dmg_per < 100: 
-		ui_per.modulate = Color(0.85, 0.213, 0.213, 1.0)
-		p_pf = "[wave]"
+		p_pf = "[wave][color=\"d93636ff\"][outline_color=\"801313ff\"][outline_size=6]"
 	elif dmg_per < 150: 
-		ui_per.modulate = Color(0.5, 0.075, 0.075, 1.0)
-		p_pf = "[b][shake]"
+		p_pf = "[b][shake][color=\"801313ff\"][outline_color=\"ffffffff\"][outline_size=16]"
 	else: 
-		ui_per.modulate = Color(0.35, 0.052, 0.052, 1.0)
-		p_pf = "[i][b][shake]"
-	ui_per.text = "[font_size=12]" + p_pf + str(dmg_per) + "%"
+		p_pf = "[i][b][shake][wave][color=\"590d0dff\"][outline_color=\"ffffffff\"][outline_size=16]"
+	ui_per.text = "[font_size=48]" + p_pf + str(dmg_per) + "%"
 
 	## ANIMATIONS
 	# blend tree
@@ -315,7 +316,6 @@ func _physics_process(_delta: float) -> void:
 		var run_blend = animTree["parameters/run_blend/blend_amount"]
 		var run_dir = animTree["parameters/run_dir/blend_position"]
 		var jump_dir = animTree["parameters/jump_blend/jump_dir/blend_position"]
-		var anim_speed = animTree["parameters/anim_speed/scale"]
 		var is_jumping = false
 		var jump_blend = animTree["parameters/jump_blend/blend_position"]
 		
@@ -360,14 +360,14 @@ func _physics_process(_delta: float) -> void:
 func shoot(ang, dist):
 	var b_att = Game.players[dti]["stats"]["b"]
 	var amt = b_att["amt"]
-	var spd = b_att["spread"]
+	var spr = b_att["spread"]
 
 	if amt <= 1:
 		var b = bu
 		bu = null
 		b.global_position = global_position + hold_off
 		
-		var s = deg_to_rad(randf_range(-spd, spd))
+		var s = deg_to_rad(randf_range(-spr, spr))
 		b.shoot(ang + s, dist)
 	else:
 		var bu_array = []
@@ -382,16 +382,16 @@ func shoot(ang, dist):
 		for i in range(bu_array.size()):
 			bu_array[i].global_position = global_position + hold_off
 			
-			var s = deg_to_rad(randf_range(-spd, spd))
-			var off = deg_to_rad(-(10 * (amt - 1))/2 + (10 * i))
+			var s = deg_to_rad(randf_range(-spr, spr))
+			var off = deg_to_rad(-(spr * (amt - 1))/2 + (spr * i))
 			bu_array[i].shoot(ang + off + s, dist)
 
-func on_hurt(dmg, mult):
-	dmg_per += roundi(dmg * mult)
+func on_hurt(dmg):
+	dmg_per += roundi(dmg)
 
 func knockback(ang, spd):
 	var dir_vec = Vector2(cos(ang), sin(ang))
-	var mult = dmg_per * 20 * spd
+	var mult = dmg_per * 10 * spd
 	velocity += dir_vec * mult / (stats["grav_mult"] * 2)
 
 func arena_fallout():

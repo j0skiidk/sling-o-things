@@ -26,8 +26,8 @@ func _process(_delta: float) -> void:
 			global_position = lerp(global_position, avg_pos + Vector2(0, -32), 0.1)
 	
 	if plrs.size() > 0:
-		var all : Vector2
-		var alv : Vector2
+		var all := Vector2.ZERO
+		var alv := Vector2.ZERO
 		for i : Player in plrs:
 			all += i.global_position
 			if Game.plrs_alive.has(i.dti):

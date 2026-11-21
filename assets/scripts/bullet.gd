@@ -110,7 +110,7 @@ func on_hb_body_entered(body: Node2D) -> void:
 		elif body.is_in_group("player") and body != who and Game.plrs_alive.has(body.dti) and Game.plrs_alive.has(who.dti):
 			# hit player
 			print(body.dti + " was hit by player '" + who.dti + "'")
-			body.on_hurt(dmg, 1.0 + snapped((linear_velocity.length() / max_speed), 0.1))
+			body.on_hurt(ceilf(dmg / float(att["amt"])))
 			body.knockback(rom, snapped((linear_velocity.length() / max_speed), 0.1))
 			destroy()
 		# check for any floors or walls

@@ -1,0 +1,7 @@
+[gd_resource type="FontVariation" format=3 uid="uid://cjklnvejyqacu"]
+
+[ext_resource type="FontFile" uid="uid://bbb62o6pkx8ix" path="res://assets/fonts/LowresPixel-Regular.otf" id="1_xwdju"]
+
+[resource]
+base_font = ExtResource("1_xwdju")
+variation_transform = Transform2D(1, 0.25, 0, 1, 0, 0)

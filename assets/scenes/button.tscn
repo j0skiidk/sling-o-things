@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://yqgcgfegg1io"]
 
 [ext_resource type="Script" uid="uid://dcgkfpbq2lbc3" path="res://assets/scripts/button.gd" id="1_v0b7e"]
+[ext_resource type="FontFile" uid="uid://cc2vxvg174uc1" path="res://assets/fonts/lowrespixel-reg.tres" id="2_es5he"]
 [ext_resource type="FontFile" uid="uid://bbb62o6pkx8ix" path="res://assets/fonts/LowresPixel-Regular.otf" id="2_odqew"]
+[ext_resource type="FontVariation" uid="uid://e7ihdoviuhka" path="res://assets/fonts/lowrespixel-b.tres" id="3_47nsy"]
+[ext_resource type="FontVariation" uid="uid://bxo6f530s8uwu" path="res://assets/fonts/lowrespixel-bi.tres" id="4_d46lp"]
+[ext_resource type="FontVariation" uid="uid://cjklnvejyqacu" path="res://assets/fonts/lowrespixel-i.tres" id="5_w1344"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_unl2x"]
 size = Vector2(64, 32)
@@ -10,11 +14,14 @@ size = Vector2(64, 32)
 size = Vector2(64, 32)
 
 [node name="button" type="Area2D" unique_id=682567178 groups=["button"]]
+process_mode = 3
 collision_layer = 16
 collision_mask = 16
 script = ExtResource("1_v0b7e")
 
 [node name="collision" type="CollisionShape2D" parent="." unique_id=782728490]
+process_mode = 3
+top_level = true
 shape = SubResource("RectangleShape2D_unl2x")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=357284675]
@@ -34,7 +41,11 @@ offset_right = 32.0
 offset_bottom = 16.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/normal_font = ExtResource("2_odqew")
+theme_override_fonts/normal_font = ExtResource("2_es5he")
+theme_override_fonts/bold_font = ExtResource("3_47nsy")
+theme_override_fonts/bold_italics_font = ExtResource("4_d46lp")
+theme_override_fonts/italics_font = ExtResource("5_w1344")
+theme_override_fonts/mono_font = ExtResource("2_odqew")
 bbcode_enabled = true
 text = "[font_size=12][b][wave]play?[/wave]"
 fit_content = true

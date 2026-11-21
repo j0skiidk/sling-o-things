@@ -1,35 +1,111 @@
 [gd_scene format=3 uid="uid://dajmw6gaq8cy4"]
 
 [ext_resource type="PackedScene" uid="uid://yqgcgfegg1io" path="res://assets/scenes/button.tscn" id="1_hdmo1"]
+[ext_resource type="Script" uid="uid://nke0t56w5k50" path="res://assets/scripts/pause_menu.gd" id="1_uo1om"]
 
-[node name="pauseMenu" type="Control" unique_id=980818370]
+[sub_resource type="Animation" id="Animation_yf6nb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(384, 132)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Panel:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_yaadq"]
+resource_name = "appear"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6, 1),
+"transitions": PackedFloat32Array(0.5, -2, 1),
+"update": 0,
+"values": [Vector2(384, -384), Vector2(384, 196), Vector2(384, 132)]
+}
+
+[sub_resource type="Animation" id="Animation_p3xyv"]
+resource_name = "disappear"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_qf"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vl0uo"]
+_data = {
+&"RESET": SubResource("Animation_yf6nb"),
+&"appear": SubResource("Animation_yaadq"),
+&"disappear": SubResource("Animation_p3xyv")
+}
+
+[node name="pauseMenu" type="Node2D" unique_id=1526556506]
 process_mode = 3
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+script = ExtResource("1_uo1om")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=943529069]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2033708078]
+libraries/ = SubResource("AnimationLibrary_vl0uo")
+autoplay = &"appear"
 
 [node name="Panel" type="Panel" parent="." unique_id=1033323380]
-layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -192.0
-offset_top = -192.0
-offset_right = 192.0
-offset_bottom = 192.0
+offset_left = 384.0
+offset_top = 132.0
+offset_right = 767.99994
+offset_bottom = 515.9999
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
-[node name="button" parent="Panel" unique_id=682567178 instance=ExtResource("1_hdmo1")]
-position = Vector2(192, 92)
+[node name="button" parent="." unique_id=682567178 instance=ExtResource("1_hdmo1")]
+position = Vector2(576, 324)
+scale = Vector2(2, 2)
+function = "unpause"
+txt = "resume"
