@@ -1,6 +1,9 @@
 extends Area2D
 
 @export var n : String
+var spr : Sprite2D
+var b_int = 0
+var time = 0.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -8,7 +11,17 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	get_node("MeshInstance2D/RichTextLabel").text = "[font_size=12][b][wave]" + n
+	time += delta
+	$mesh/label.text = "[font_size=12][b][wave]" + n
+	
+	if spr:
+		spr.global_position = global_position + Vector2(0, get_sine(3, 10))
+		spr.rotation_degrees = get_sine(2, 10)
+		$mesh.visible = false
+		$mesh/label.visible = false
+	else:
+		$mesh.visible = true
+		$mesh/label.visible = true
 
 func trigger(dti: String):
 	var e = Game.boon_list[n]
@@ -42,7 +55,15 @@ func new_boon():
 		if x == boon_pick:
 			b = i
 		x += 1
-		
-		
+	
+	if spr: spr.queue_free()
+	if Game.boon_list[b].has("img"):
+		spr = Sprite2D.new()
+		spr.texture = load(Game.boon_list[b]["img"])
+		add_child(spr)
+		spr.scale = Vector2(6, 6)
 	# print(b)
 	n = b
+
+func get_sine(f := 1.0, a := 1.0):
+	return sin(time * f) * a

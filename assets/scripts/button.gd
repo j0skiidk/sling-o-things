@@ -4,7 +4,7 @@ extends Area2D
 @export var txt : String
 
 func _process(_delta: float) -> void:
-	print(name, " ", monitorable, " ", collision_layer, " ", $collision.disabled, " ", $collision.shape)
+	# print(name, " ", monitorable, " ", collision_layer, " ", $collision.disabled, " ", $collision.shape)
 	
 	if txt: $MeshInstance2D/RichTextLabel.text = txt
 	# $collision.global_position = global_position

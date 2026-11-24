@@ -30,44 +30,73 @@ var pm_pl = preload("res://assets/scenes/pause_menu.tscn")
 var pm
 var cur
 
+var b_picks = 3
+var b_amt = 3
+
 var boon_list = {
 	"p-spd" : { # +1 run
-		"type": "p", 
-		"stats": {"run_mult": {"val": 0.25, "op": "+"},},
+		"name" : "winged boots",
+		"stats": {"run_mult": {"type": "p", "val": 1/0.85, "op": "*"},},
+		"img" : "res://assets/sprites/boon-icons/b_boot.png",
 		},
 	"p-dmg" : { # +1 dmg
-		"type": "p", 
-		"stats": {"dmg": {"val": 0.5, "op": "+"},},
+		"name" : "spikes??",
+		"stats": {"dmg": {"type": "p", "val": 0.5, "op": "+"},},
+		"img" : "res://assets/sprites/boon-icons/b_spikes.png",
 		}, 
 	"p-hvy" : { # /.75 grav
-		"type": "p", 
-		"stats": {"grav_mult": {"val": 1/0.75, "op": "*"},}, 
+		"name" : "weights",
+		"stats": {"grav_mult": {"type": "p", "val": 1/0.75, "op": "*"},}, 
+		"img" : "res://assets/sprites/boon-icons/b_weight.png",
 		"conf": ["p-lgt"],
 		}, 
 	"p-lgt" : { # *.75 grav
-		"type": "p", 
-		"stats": {"grav_mult": {"val": 0.75, "op": "*"},}, 
+		"name" : "moon chunk",
+		"stats": {"grav_mult": {"type": "p", "val": 0.75, "op": "*"},}, 
+		"img" : "res://assets/sprites/boon-icons/b_moon-chunk.png",
 		"conf": ["p-hvy"],
 		},
 	"p-rcl" : { # +1 recoil
-		"type": "p", 
-		"stats": {"recoil": {"val": 1.0, "op": "+"},},
+		"name" : "spring",
+		"stats": {"recoil": {"type": "p", "val": 1.0, "op": "+"},},
+		"img" : "res://assets/sprites/boon-icons/b_spring.png",
+		},
+	"p-tnk" : { # +1 bullet amount
+		"name" : "anchor-less arms",
+		"stats": {
+			"size": {"type": "p", "val": 1/0.85, "op": "*"},
+			"dmg": {"type": "p", "val": 0.5, "op": "+"},
+			"run_mult": {"type": "p", "val": 0.8, "op": "*"},},
+		"img" : "res://assets/sprites/boon-icons/b_tank-bob.png",
+		"conf": ["p-bby"],
+		},
+	"p-bby" : { # +1 bullet amount
+		"name" : "mama's milk",
+		"stats": {
+			"size": {"type": "p", "val": 0.85, "op": "*"},
+			"run_mult": {"type": "p", "val": 1/0.8, "op": "*"},},
+		"img" : "res://assets/sprites/boon-icons/b_baby-bottle.png",
+		"conf": ["p-tnk"],
 		},
 	"b-grv" : { # ! (tog) bullet gravity
-		"type": "b", 
-		"stats": {"gravity": {"val": false},}, 
-		"conf": ["b-grv"]
+		"name" : "newton's bruised apple?",
+		"stats": {"gravity": {"type": "b", "val": false},}, 
+		"conf": ["b-grv"],
+		"img" : "res://assets/sprites/boon-icons/b_apple.png",
 		},
 	"b-amt" : { # +1 bullet amount
-		"type": "b",
+		"name" : "split shot",
 		"stats": {
-			"amt": {"val": 1, "op": "+"},
-			"time_charge": {"val": 1.125, "op": "*"},},
+			"amt": {"type": "b", "val": 1, "op": "+"},
+			"dmg": {"type": "p", "val": 0.5, "op": "+"},
+			},
+		"img" : "res://assets/sprites/boon-icons/b_shot-split.png",
 		},
 	"b-spr" : { # *.5 bullet spread
-		"type": "b",
+		"name" : "laser pointere",
 		"stats": {
-			"spread": {"val": .5, "op": "*"},},
+			"spread": {"type": "b", "val": .5, "op": "*"},},
+		"img" : "res://assets/sprites/boon-icons/b_laser.png",
 		},
 }
 
@@ -79,7 +108,7 @@ var def_stats = {
 		"grav_mult" = 1,
 		"time_death" = 1.0,
 		"recoil" = 1.0,
-		"picks" = 3,
+		"size" = 1.0,
 	},
 	"b" : {
 		"gravity" = true,
@@ -192,7 +221,8 @@ func add_boon(dti, boon):
 	# print("player " + dti + " just got boon \"" + boon + "\". " + e["stat"] + " = " + str(p_stat))
 	
 	for i in e["stats"]:
-		var p_stats = players[dti]["stats"][e["type"]][i] # player stat address based on boon
+		var type = e["stats"][i]["type"]
+		var p_stats = players[dti]["stats"][type][i] # player stat address based on boon
 		# check for boon conflicts
 		if e.has("conf"):
 			# print(boon + " has conflict (" + e["conf"] + ")")
@@ -200,36 +230,36 @@ func add_boon(dti, boon):
 				if e["conf"].has(j):
 					if e["stats"][i]["val"] is int or e["stats"][i]["val"] is float:
 						if e["stats"][i]["op"] == "+":
-							players[dti]["stats"][e["type"]][i] -= boon_list[j]["stats"][i]["val"]
+							players[dti]["stats"][type][i] -= boon_list[j]["stats"][i]["val"]
 						if e["stats"][i]["op"] == "*":
-							players[dti]["stats"][e["type"]][i] /= boon_list[j]["stats"][i]["val"]
+							players[dti]["stats"][type][i] /= snappedf(boon_list[j]["stats"][i]["val"], 0.01)
 					elif e["stats"][i]["val"] is bool:
 						if e["stats"][i]["val"] == false:
-							players[dti]["stats"][e["type"]][i] = !players[dti]["stats"][e["type"]][i]
+							players[dti]["stats"][type][i] = !players[dti]["stats"][type][i]
 							print(boon + " is now " + str(p_stats))
 					players[dti]["boons"].erase(i)
 					# print(players[dti]["boons"])
-					print("player " + dti + " [" + i + "] = " + str(players[dti]["stats"][e["type"]][i]) + " <- (" + str(p_stats) + ")")
+					print("player " + dti + " [" + i + "] = " + str(players[dti]["stats"][type][i]) + " <- (" + str(p_stats) + ")")
 					return
 		
 		# check what type of boon is being added + change the value
 		if e["stats"][i]["val"] is int or e["stats"][i]["val"] is float:
 			# p_stat += e["val"]
 			if e["stats"][i]["op"] == "+":
-				players[dti]["stats"][e["type"]][i] += e["stats"][i]["val"]
+				players[dti]["stats"][type][i] += e["stats"][i]["val"]
 			elif e["stats"][i]["op"] == "*":
-				players[dti]["stats"][e["type"]][i] *= e["stats"][i]["val"]
+				players[dti]["stats"][type][i] *= snappedf(e["stats"][i]["val"], 0.01)
 			elif e["stats"][i]["op"] == "=":
-				players[dti]["stats"][e["type"]][i] = e["stats"][i]["val"]
+				players[dti]["stats"][type][i] = e["stats"][i]["val"]
 		elif e["stats"][i]["val"] is bool:
 			if e["stats"][i]["val"] == false:
-				players[dti]["stats"][e["type"]][i] = !players[dti]["stats"][e["type"]][i]
+				players[dti]["stats"][type][i] = !players[dti]["stats"][type][i]
 			else:
-				players[dti]["stats"][e["type"]][i] = true
+				players[dti]["stats"][type][i] = true
 		elif e["val"] is Array:
 			for j in e["stats"][i]["val"]:
-				players[dti]["stats"][e["type"]][i].append(j)
-		print("player " + dti + " [" + i + "] = " + str(players[dti]["stats"][e["type"]][i]) + " <- (" + str(p_stats) + ")")
+				players[dti]["stats"][type][i].append(j)
+		print("player " + dti + " [" + i + "] = " + str(players[dti]["stats"][type][i]) + " <- (" + str(p_stats) + ")")
 	
 	# add the boon
 	players[dti]["boons"].append(boon)

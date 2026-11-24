@@ -130,6 +130,9 @@ func _physics_process(_delta: float) -> void:
 	
 	stats = Game.players[dti]["stats"]["p"]
 	
+	if stats["size"] != 1.0:
+		scale = Vector2(stats["size"], stats["size"])
+	
 	## GRAVITY
 	if not is_on_floor():
 		velocity.y += GRAVITY * stats["grav_mult"]

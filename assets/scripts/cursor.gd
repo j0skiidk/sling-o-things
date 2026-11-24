@@ -25,10 +25,10 @@ func _ready() -> void:
 	di = int(dti.split("_")[1])
 	
 	if Game.state == "picking":
-		b_picks = Game.players[dti]["stats"]["p"]["picks"]
+		b_picks = Game.b_picks
 
 func _process(delta: float) -> void:
-	print($area.monitoring, " ", $area.collision_mask, " ", $area.get_overlapping_areas().size())
+	# print($area.monitoring, " ", $area.collision_mask, " ", $area.get_overlapping_areas().size())
 	
 	## PAUSE
 	if cl_time.is_stopped():
@@ -80,7 +80,7 @@ func _process(delta: float) -> void:
 			var btn : Area2D
 			var touching : Array
 			touching = $area.get_overlapping_areas()
-			print(touching)
+			# print(touching)
 			for i in touching.size():
 				if touching[i] is Area2D:
 					btn = touching[i]

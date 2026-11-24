@@ -21,11 +21,11 @@ script = ExtResource("1_0tbpn")
 [node name="collision" type="CollisionShape2D" parent="." unique_id=1078054583]
 shape = SubResource("RectangleShape2D_6xs2h")
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1380984075]
+[node name="mesh" type="MeshInstance2D" parent="." unique_id=1380984075]
 scale = Vector2(2, 2)
 mesh = SubResource("QuadMesh_be5n7")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="MeshInstance2D" unique_id=2105414615]
+[node name="label" type="RichTextLabel" parent="mesh" unique_id=2105414615]
 modulate = Color(0, 0, 0, 1)
 texture_filter = 1
 anchors_preset = 8
