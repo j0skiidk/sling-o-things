@@ -11,11 +11,20 @@ var e_spawns = {
 	"f" : [Vector2(-280.0, -152.0), Vector2(280.0, 112.0)]
 }
 
+var bgs = [
+	preload("res://assets/scenes/backgrounds/backyard.tscn"), 
+	preload("res://assets/scenes/backgrounds/test_chamber_d.tscn"), 
+	preload("res://assets/scenes/backgrounds/test_chamber_l.tscn"),
+	]
+
 var alive_plrs = []
 var dead_plrs = []
 
 func _ready() -> void:
 	Game.state = "playing"
+	var bg = bgs[randi_range(0, bgs.size() - 1)].instantiate()
+	add_child(bg)
+	bg.z_index = -1
 	for i in Global.devices:
 		Global.new_player(i)
 

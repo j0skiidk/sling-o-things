@@ -104,7 +104,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.5, 0.8, 3.0000002, 3.5000002),
 "transitions": PackedFloat32Array(0.5, -2, 1, 2, -2),
 "update": 0,
-"values": [Vector2(700, 0), Vector2(-64, 0), Vector2(0, 0), Vector2(0, 0), Vector2(-700, 0)]
+"values": [Vector2(750, 0), Vector2(-64, 0), Vector2(0, 0), Vector2(0, 0), Vector2(-750, 0)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false

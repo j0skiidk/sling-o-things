@@ -2,14 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bvgneb0w64dld" path="res://assets/scripts/world.gd" id="1_yuetg"]
 [ext_resource type="PackedScene" uid="uid://q0kfnieqity2" path="res://assets/scenes/platform.tscn" id="2_qmdfo"]
-[ext_resource type="PackedScene" uid="uid://dvlb08qoduvvl" path="res://assets/scenes/backyard.tscn" id="2_vu0c7"]
 [ext_resource type="Script" uid="uid://chetebye31bxe" path="res://assets/scripts/plr_data_txt.gd" id="3_gc7y0"]
 [ext_resource type="PackedScene" uid="uid://cmoekdiwp0qb6" path="res://assets/scenes/cam_2d.tscn" id="4_bd1kc"]
 
 [node name="world" type="Node2D" unique_id=1588875126]
 script = ExtResource("1_yuetg")
-
-[node name="backyard" parent="." unique_id=581918811 instance=ExtResource("2_vu0c7")]
+enemy_types = null
 
 [node name="platforms" type="Node" parent="." unique_id=1154442400]
 
