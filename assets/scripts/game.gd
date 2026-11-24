@@ -126,7 +126,7 @@ var def_stats = {
 			"amt" = -1
 		},
 		"amt" = 1,
-		"spread" = 20,
+		"spread" = 15,
 		"time_charge" = 0.5,
 	},
 }

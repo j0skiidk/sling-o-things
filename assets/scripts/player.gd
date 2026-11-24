@@ -10,7 +10,7 @@ var dt : String
 var di : int
 
 const WALK_SPEED = 350.0
-const JUMP_HEIGHT = -300.0
+const JUMP_HEIGHT = -400.0
 const GRAVITY = 15.0
 const WALK_DRAG = 0.15
 const IDLE_DRAG = 0.25

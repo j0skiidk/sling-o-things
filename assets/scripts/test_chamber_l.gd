@@ -3,7 +3,7 @@ extends Node2D
 var hue = 0
 
 func _process(delta: float) -> void:
-	hue += 0.25
+	hue += 0.05
 	if hue > 360: hue = 0
 	
 	var mat = ShaderMaterial.new()

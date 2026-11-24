@@ -157,7 +157,7 @@ script = ExtResource("1_081j1")
 [node name="bgPLX" type="Parallax2D" parent="." unique_id=1253722025]
 repeat_size = Vector2(256, 256)
 autoscroll = Vector2(32, 12)
-repeat_times = 6
+repeat_times = 8
 
 [node name="bg" type="Sprite2D" parent="bgPLX" unique_id=1689182221]
 position = Vector2(576, 324)

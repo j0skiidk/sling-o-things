@@ -1,7 +1,7 @@
 extends RigidBody2D
 class_name Bullet
 
-var max_speed = 1500
+var max_speed = 1250
 var rom : float
 
 @export var dmg = 1.0
