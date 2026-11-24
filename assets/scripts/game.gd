@@ -21,6 +21,7 @@ var players = {}
 
 var plrs_alive = []
 var plrs_dead = []
+var winner : String
 var timer_end : Timer
 var state = "menu"
 var is_paused = false
@@ -36,11 +37,13 @@ var b_amt = 3
 var boon_list = {
 	"p-spd" : { # +1 run
 		"name" : "winged boots",
+		"desc": "\"wanna see me run to that mountain and back? wanna see me do it again?\"",
 		"stats": {"run_mult": {"type": "p", "val": 1/0.85, "op": "*"},},
 		"img" : "res://assets/sprites/boon-icons/b_boot.png",
 		},
 	"p-dmg" : { # +1 dmg
 		"name" : "spikes??",
+		"desc": "who even put these here?",
 		"stats": {"dmg": {"type": "p", "val": 0.5, "op": "+"},},
 		"img" : "res://assets/sprites/boon-icons/b_spikes.png",
 		}, 
@@ -52,17 +55,20 @@ var boon_list = {
 		}, 
 	"p-lgt" : { # *.75 grav
 		"name" : "moon chunk",
+		"desc": "we're going to steal... THE MOOOOON!!",
 		"stats": {"grav_mult": {"type": "p", "val": 0.75, "op": "*"},}, 
 		"img" : "res://assets/sprites/boon-icons/b_moon-chunk.png",
 		"conf": ["p-hvy"],
 		},
 	"p-rcl" : { # +1 recoil
 		"name" : "spring",
+		"desc": "give your slingshot an extra kick!",
 		"stats": {"recoil": {"type": "p", "val": 1.0, "op": "+"},},
 		"img" : "res://assets/sprites/boon-icons/b_spring.png",
 		},
 	"p-tnk" : { # +1 bullet amount
 		"name" : "anchor-less arms",
+		"desc": "who gave this sponge muscles? and why is it sweaty??",
 		"stats": {
 			"size": {"type": "p", "val": 1/0.85, "op": "*"},
 			"dmg": {"type": "p", "val": 0.5, "op": "+"},
@@ -72,6 +78,7 @@ var boon_list = {
 		},
 	"p-bby" : { # +1 bullet amount
 		"name" : "mama's milk",
+		"desc": "mmm... mommy milkies~ :3",
 		"stats": {
 			"size": {"type": "p", "val": 0.85, "op": "*"},
 			"run_mult": {"type": "p", "val": 1/0.8, "op": "*"},},
@@ -80,6 +87,7 @@ var boon_list = {
 		},
 	"b-grv" : { # ! (tog) bullet gravity
 		"name" : "newton's bruised apple?",
+		"desc": "wait... wasn't this supposed to fall down?",
 		"stats": {"gravity": {"type": "b", "val": false},}, 
 		"conf": ["b-grv"],
 		"img" : "res://assets/sprites/boon-icons/b_apple.png",
@@ -93,7 +101,8 @@ var boon_list = {
 		"img" : "res://assets/sprites/boon-icons/b_shot-split.png",
 		},
 	"b-spr" : { # *.5 bullet spread
-		"name" : "laser pointere",
+		"name" : "laser pointer",
+		"desc": "so i haveth this laser pointere...",
 		"stats": {
 			"spread": {"type": "b", "val": .5, "op": "*"},},
 		"img" : "res://assets/sprites/boon-icons/b_laser.png",
@@ -135,6 +144,14 @@ func _process(_delta: float) -> void:
 		scene.add_child(pause_delay)
 	
 	if plrs_alive.size() <= 1 and plrs_dead.size() > 0 and state == "playing":
+		if players.size() > 1:
+			for i : Player in get_players():
+				if plrs_alive.has(i.dti):
+					winner = i.dti
+		else:
+			for i : Player in get_players():
+				if plrs_dead.has(i.dti):
+					winner = i.dti
 		end_round()
 	
 	if plrs_dead.size() == 0 and state == "picking":
@@ -232,7 +249,7 @@ func add_boon(dti, boon):
 						if e["stats"][i]["op"] == "+":
 							players[dti]["stats"][type][i] -= boon_list[j]["stats"][i]["val"]
 						if e["stats"][i]["op"] == "*":
-							players[dti]["stats"][type][i] /= snappedf(boon_list[j]["stats"][i]["val"], 0.01)
+							players[dti]["stats"][type][i] *= 1/snappedf(boon_list[j]["stats"][i]["val"], 0.01)
 					elif e["stats"][i]["val"] is bool:
 						if e["stats"][i]["val"] == false:
 							players[dti]["stats"][type][i] = !players[dti]["stats"][type][i]

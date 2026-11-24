@@ -3,11 +3,22 @@ extends Area2D
 @export var function : String
 @export var txt : String
 
+func _ready() -> void:
+	var col = $collision
+	var new_col = CollisionShape2D.new()
+	var sh = RectangleShape2D.new()
+	sh.size = $MeshInstance2D.mesh.size
+	new_col.shape = sh
+	
+	col.queue_free()
+	add_child(new_col)
+
 func _process(_delta: float) -> void:
 	# print(name, " ", monitorable, " ", collision_layer, " ", $collision.disabled, " ", $collision.shape)
 	
 	if txt: $MeshInstance2D/RichTextLabel.text = txt
-	# $collision.global_position = global_position
+	
+	# print(get_overlapping_areas())
 
 func trigger(n: String):
 	if n == "start":

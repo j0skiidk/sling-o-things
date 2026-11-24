@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://2t4ufj6gu7ul"]
 
 [ext_resource type="Script" uid="uid://dsu8v2spge7en" path="res://assets/scripts/cursor.gd" id="1_18h5y"]
+[ext_resource type="Theme" uid="uid://r7uxcf87xv3s" path="res://assets/fonts/main-theme.tres" id="2_eta0n"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_18h5y"]
 radius = 8.0
@@ -83,6 +84,7 @@ modulate = Color(0, 0, 0, 1)
 offset_left = -8.0
 offset_right = 24.0
 offset_bottom = 16.0
+theme = ExtResource("2_eta0n")
 bbcode_enabled = true
 text = "[font_size=8]p1"
 fit_content = true

@@ -1,11 +1,7 @@
 [gd_scene format=3 uid="uid://ca7xxyubiid2d"]
 
 [ext_resource type="Script" uid="uid://bte45lg8x2cda" path="res://assets/scripts/boon.gd" id="1_0tbpn"]
-[ext_resource type="FontFile" uid="uid://bbb62o6pkx8ix" path="res://assets/fonts/LowresPixel-Regular.otf" id="2_pcjug"]
-[ext_resource type="FontVariation" uid="uid://e7ihdoviuhka" path="res://assets/fonts/lowrespixel-b.tres" id="3_mqxwv"]
-[ext_resource type="FontVariation" uid="uid://bxo6f530s8uwu" path="res://assets/fonts/lowrespixel-bi.tres" id="4_exf3c"]
-[ext_resource type="FontVariation" uid="uid://cjklnvejyqacu" path="res://assets/fonts/lowrespixel-i.tres" id="5_m5vt2"]
-[ext_resource type="FontFile" uid="uid://cc2vxvg174uc1" path="res://assets/fonts/lowrespixel-reg.tres" id="6_a4uea"]
+[ext_resource type="Theme" uid="uid://r7uxcf87xv3s" path="res://assets/fonts/main-theme.tres" id="2_0tbpn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6xs2h"]
 size = Vector2(128, 128)
@@ -13,7 +9,7 @@ size = Vector2(128, 128)
 [sub_resource type="QuadMesh" id="QuadMesh_be5n7"]
 size = Vector2(64, 64)
 
-[node name="boon" type="Area2D" unique_id=2038533986 groups=["boon"]]
+[node name="boon" type="Area2D" unique_id=2038533986 groups=["boon", "can_tt"]]
 collision_layer = 16
 collision_mask = 16
 script = ExtResource("1_0tbpn")
@@ -39,11 +35,7 @@ offset_right = 32.0
 offset_bottom = 16.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/normal_font = ExtResource("2_pcjug")
-theme_override_fonts/bold_font = ExtResource("3_mqxwv")
-theme_override_fonts/bold_italics_font = ExtResource("4_exf3c")
-theme_override_fonts/italics_font = ExtResource("5_m5vt2")
-theme_override_fonts/mono_font = ExtResource("6_a4uea")
+theme = ExtResource("2_0tbpn")
 bbcode_enabled = true
 text = "[font_size=12][b][wave]play?[/wave]"
 fit_content = true

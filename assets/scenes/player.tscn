@@ -3,13 +3,9 @@
 [ext_resource type="Script" uid="uid://8oshpkukm8yo" path="res://assets/scripts/player.gd" id="1_rwm0n"]
 [ext_resource type="Texture2D" uid="uid://davjalm3ar76s" path="res://assets/sprites/dot_line.png" id="4_0hrit"]
 [ext_resource type="Shader" uid="uid://cbbu5hnbtmkf3" path="res://assets/shaders/player.gdshader" id="4_8sknh"]
+[ext_resource type="Theme" uid="uid://r7uxcf87xv3s" path="res://assets/fonts/main-theme.tres" id="5_0gfpk"]
 [ext_resource type="Texture2D" uid="uid://83fgpgv8gfh8" path="res://assets/sprites/pxl-plr.png" id="5_8sknh"]
-[ext_resource type="FontFile" uid="uid://cc2vxvg174uc1" path="res://assets/fonts/lowrespixel-reg.tres" id="5_60g6h"]
 [ext_resource type="Texture2D" uid="uid://cg5gdp351o3ju" path="res://assets/sprites/5x5_x.png" id="5_o5c66"]
-[ext_resource type="FontVariation" uid="uid://e7ihdoviuhka" path="res://assets/fonts/lowrespixel-b.tres" id="6_hrrj1"]
-[ext_resource type="FontVariation" uid="uid://bxo6f530s8uwu" path="res://assets/fonts/lowrespixel-bi.tres" id="7_c6vv5"]
-[ext_resource type="FontVariation" uid="uid://cjklnvejyqacu" path="res://assets/fonts/lowrespixel-i.tres" id="8_nh07x"]
-[ext_resource type="FontFile" uid="uid://bbb62o6pkx8ix" path="res://assets/fonts/LowresPixel-Regular.otf" id="9_00pic"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4wcc8"]
 shader = ExtResource("4_8sknh")
@@ -760,11 +756,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.25, 0.25)
 pivot_offset_ratio = Vector2(0.5, 0.5)
-theme_override_fonts/normal_font = ExtResource("5_60g6h")
-theme_override_fonts/bold_font = ExtResource("6_hrrj1")
-theme_override_fonts/bold_italics_font = ExtResource("7_c6vv5")
-theme_override_fonts/italics_font = ExtResource("8_nh07x")
-theme_override_fonts/mono_font = ExtResource("9_00pic")
+theme = ExtResource("5_0gfpk")
 bbcode_enabled = true
 text = "[font_size=24][outline_color=black][outline_size=6]name"
 fit_content = true
@@ -787,11 +779,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.25, 0.25)
 pivot_offset_ratio = Vector2(0.5, 0.5)
-theme_override_fonts/normal_font = ExtResource("5_60g6h")
-theme_override_fonts/bold_font = ExtResource("6_hrrj1")
-theme_override_fonts/bold_italics_font = ExtResource("7_c6vv5")
-theme_override_fonts/italics_font = ExtResource("8_nh07x")
-theme_override_fonts/mono_font = ExtResource("5_60g6h")
+theme = ExtResource("5_0gfpk")
 bbcode_enabled = true
 text = "[font_size=48
 ][b]67%"

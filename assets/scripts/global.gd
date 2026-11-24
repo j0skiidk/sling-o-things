@@ -63,8 +63,6 @@ var enemy_types = {
 	"f" : preload("res://assets/scenes/franklin.tscn")
 }
 
-var pickups = ["pwr", "0g", "bou", "rr"]
-
 @onready var scene = get_tree().current_scene
 
 func _input(event: InputEvent) -> void:

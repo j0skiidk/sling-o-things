@@ -1,0 +1,13 @@
+[gd_resource type="Theme" format=3 uid="uid://r7uxcf87xv3s"]
+
+[ext_resource type="FontVariation" uid="uid://e7ihdoviuhka" path="res://assets/fonts/lowrespixel-b.tres" id="1_vpggq"]
+[ext_resource type="FontVariation" uid="uid://bxo6f530s8uwu" path="res://assets/fonts/lowrespixel-bi.tres" id="2_qhcjk"]
+[ext_resource type="FontVariation" uid="uid://cjklnvejyqacu" path="res://assets/fonts/lowrespixel-i.tres" id="3_e16ha"]
+[ext_resource type="FontFile" uid="uid://cc2vxvg174uc1" path="res://assets/fonts/lowrespixel-reg.tres" id="4_tod1g"]
+
+[resource]
+default_font = ExtResource("4_tod1g")
+default_font_size = 12
+RichTextLabel/fonts/bold_font = ExtResource("1_vpggq")
+RichTextLabel/fonts/bold_italics_font = ExtResource("2_qhcjk")
+RichTextLabel/fonts/italics_font = ExtResource("3_e16ha")

@@ -1,14 +1,33 @@
 extends Node2D
 
+var b_pl = preload("res://assets/scenes/boon.tscn")
+var boons = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Game.state = "picking"
+	
+	var bgs = [load("res://assets/sprites/bg_doodles.png"), load("res://assets/sprites/bg_stripes.png")]
+	$bgPLX/bg.texture = bgs[randi_range(0, bgs.size() - 1)]
+	
+	var p = 0
+	for i in Game.players:
+		if i == Game.winner:
+			$bgPLX/bg.modulate = Global.plr_colors[p]
+		p += 1
+	
 	for i in Game.plrs_dead:
 		Global.new_cursor(i)
 		# print("game added cursor \"" + i + "\"")
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+func make_boons():
+	var amt = Game.b_amt
+	
+	for i in range(amt):
+		var b : Boon = b_pl.instantiate()
+		b.b_int = i
+		add_child(b)

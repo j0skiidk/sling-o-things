@@ -15,7 +15,7 @@ var acc_check : bool
 var back_check : bool
 var cl = false 
 
-var spd = 300
+var spd = 500
 var b_picks
 
 func _ready() -> void:

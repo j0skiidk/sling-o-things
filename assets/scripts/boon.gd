@@ -1,9 +1,13 @@
 extends Area2D
+class_name Boon
 
 @export var n : String
 var spr : Sprite2D
 var b_int = 0
 var time = 0.0
+var tt_pl = preload("res://assets/scenes/tooltip.tscn")
+var tt : Control
+var is_touching = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -15,13 +19,40 @@ func _process(delta: float) -> void:
 	$mesh/label.text = "[font_size=12][b][wave]" + n
 	
 	if spr:
-		spr.global_position = global_position + Vector2(0, get_sine(3, 10))
-		spr.rotation_degrees = get_sine(2, 10)
+		spr.global_position = global_position + Vector2(0, get_sine(3 + (b_int * 0.5), 10))
+		spr.rotation_degrees = get_sine(2 + (b_int * 0.5), 10)
 		$mesh.visible = false
 		$mesh/label.visible = false
 	else:
 		$mesh.visible = true
 		$mesh/label.visible = true
+	
+	if b_int: global_position.x = lerp(global_position.x, -1000.0 + (2000.0 / Game.b_amt) * b_int, 0.35)
+	
+	is_touching = false
+	for i in get_overlapping_areas():
+		if i.get_node("..") is Cursor:
+			is_touching = true
+	
+	if is_touching and !tt:
+		tt = tt_pl.instantiate()
+		
+		get_tree().current_scene.add_child(tt)
+		tt.global_position = global_position
+		
+		if tt:
+			var e = Game.boon_list[n]
+			print(e)
+			if Game.boon_list[n].has("name"): tt.t_txt = Game.boon_list[n]["name"]
+			if Game.boon_list[n].has("desc"): tt.d_txt = Game.boon_list[n]["desc"]
+			tt.st = e["stats"]
+	elif !is_touching and tt:
+		tt.modulate.a = lerp(tt.modulate.a, 0.0, 0.1)
+		if tt.modulate.a < 1:
+			tt.queue_free()
+	
+	if tt:
+		tt.global_position.y = lerp(tt.global_position.y, global_position.y + 88, 0.35)
 
 func trigger(dti: String):
 	var e = Game.boon_list[n]
@@ -56,12 +87,17 @@ func new_boon():
 			b = i
 		x += 1
 	
+	if tt: tt.queue_free()
 	if spr: spr.queue_free()
 	if Game.boon_list[b].has("img"):
 		spr = Sprite2D.new()
 		spr.texture = load(Game.boon_list[b]["img"])
 		add_child(spr)
 		spr.scale = Vector2(6, 6)
+		
+		var mat = ShaderMaterial.new()
+		mat.shader = load("res://assets/shaders/outline.gdshader").duplicate()
+		spr.material = mat
 	# print(b)
 	n = b
 

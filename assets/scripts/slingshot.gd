@@ -7,6 +7,6 @@ var plr_int : int
 func _ready() -> void:
 	if spr and plr_int:
 		var mat = ShaderMaterial.new()
-		mat.shader = preload("res://assets/shaders/player.gdshader").duplicate()
+		mat.shader = load("res://assets/shaders/player.gdshader").duplicate()
 		spr.material = mat
 		spr.material.set_shader_parameter("shift_amount", Global.plr_colors[plr_int].h * 360)

@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://dwsolpl0l6xu5"]
+
+[ext_resource type="Script" uid="uid://d08uaujguet2" path="res://assets/scripts/tooltip.gd" id="1_tt15m"]
+[ext_resource type="Theme" uid="uid://r7uxcf87xv3s" path="res://assets/fonts/main-theme.tres" id="2_ybbht"]
+
+[node name="tooltip" type="Control" unique_id=1602610953]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -96.0
+offset_right = 96.0
+offset_bottom = 256.0
+grow_horizontal = 2
+script = ExtResource("1_tt15m")
+
+[node name="panel" type="Panel" parent="." unique_id=481457148]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -96.0
+offset_right = -96.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="vBox" type="VBoxContainer" parent="." unique_id=3087302]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -96.0
+offset_right = -96.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="title" type="RichTextLabel" parent="vBox" unique_id=1494160199]
+layout_mode = 2
+theme = ExtResource("2_ybbht")
+bbcode_enabled = true
+text = "[b]title
+"
+fit_content = true
+
+[node name="desc" type="RichTextLabel" parent="vBox" unique_id=1191704278]
+layout_mode = 2
+theme = ExtResource("2_ybbht")
+bbcode_enabled = true
+text = "desc
+"
+fit_content = true
+
+[node name="stats" type="RichTextLabel" parent="vBox" unique_id=1584073086]
+layout_mode = 2
+theme = ExtResource("2_ybbht")
+bbcode_enabled = true
+text = "stats"
+fit_content = true

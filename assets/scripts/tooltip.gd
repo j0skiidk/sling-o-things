@@ -1,0 +1,76 @@
+extends Control
+
+@onready var title = $vBox/title
+@export var t_txt : String
+var t_pf = "[b][font_size=24]"
+@onready var desc = $vBox/desc
+@export var d_txt : String
+var d_pf = "[i][color=\"a6a6a6ff\"][font_size=16]"
+@onready var stats = $vBox/stats
+@export var st = []
+
+func _process(_delta: float) -> void:
+	var gray = Color("a6a6a6ff")
+	if t_txt:
+		title.text = t_pf + t_txt
+	else:
+		title.text = ""
+
+	if d_txt:
+		desc.text = d_pf + d_txt
+	else:
+		desc.text = ""
+
+	if st:
+		var renames = {
+			"dmg" = "damage",
+			"run_mult" = "speed",
+			"jump_mult" = "jump height",
+			"grav_mult" = "player gravity",
+			"time_death" = "idfk",
+			"recoil" = "recoil",
+			"size" = "size",
+			"gravity" = "ball gravity",
+			"amt" = "balls",
+			"spread" = "spread",
+			"time_charge" = "charge time",
+		}
+
+		var att = []
+		var val = []
+		var pos = Color("238c4fff")
+		var neg = Color("d12f40ff")
+		var eq = Color("4971ceff")
+		# print(st)
+		for i in st:
+			att.append(renames[i])
+			var v = st[i]["val"]
+			if v is int or v is float:
+				var op = st[i]["op"]
+				if op == "+":
+					if v > 0:
+						val.append("  [font_size=20][color=\"" + pos.to_html() + "\"][b]+[/b][/color][/font_size]")
+					else:
+						val.append("  [font_size=20][color=\"" + neg.to_html() + "\"][b]—[/b][/color][/font_size]")
+				elif op == "*":
+					if v >= 1:
+						val.append("  [font_size=20][color=\"" + pos.to_html() + "\"][b]+[/b][/color][/font_size]")
+					else:
+						val.append("  [font_size=20][color=\"" + neg.to_html() + "\"][b]—[/b][/color][/font_size]")
+				elif op == "=":
+					val.append("  [font_size=20][color=\"" + eq.to_html() + "\"][b]= " + str(v) + "[/b][/color][/font_size]")
+			elif v is bool:
+				if v == false:
+					val.append("  [font_size=20][color=\"" + neg.to_html() + "\"][b]![/b][/color][/font_size]")
+				else:
+					val.append("  [font_size=20][color=\"" + pos.to_html() + "\"][b]+[/b][/color[/font_size]]")
+
+		# print(att)
+		# print(val)
+
+		var txt = ""
+		for i in range(st.size()):
+			if i > 0: txt += "\n"
+			txt += "[font_size=18]" + att[i] + "[/font_size]" + val[i]
+
+		stats.text = txt

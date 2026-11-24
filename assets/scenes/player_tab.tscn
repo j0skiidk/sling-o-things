@@ -2,10 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bphh0u811ki1y" path="res://assets/scripts/player_tab.gd" id="1_4bttq"]
 [ext_resource type="Texture2D" uid="uid://c6ask7rab4p61" path="res://assets/sprites/plr_tab.png" id="1_r38ls"]
-[ext_resource type="FontFile" uid="uid://cc2vxvg174uc1" path="res://assets/fonts/lowrespixel-reg.tres" id="3_kox5p"]
-[ext_resource type="FontVariation" uid="uid://e7ihdoviuhka" path="res://assets/fonts/lowrespixel-b.tres" id="4_5m4xg"]
-[ext_resource type="FontVariation" uid="uid://bxo6f530s8uwu" path="res://assets/fonts/lowrespixel-bi.tres" id="5_0ygyk"]
-[ext_resource type="FontVariation" uid="uid://cjklnvejyqacu" path="res://assets/fonts/lowrespixel-i.tres" id="6_k1d2i"]
+[ext_resource type="Theme" uid="uid://r7uxcf87xv3s" path="res://assets/fonts/main-theme.tres" id="3_hsvcj"]
 
 [sub_resource type="Animation" id="Animation_hsvcj"]
 length = 0.001
@@ -66,11 +63,7 @@ modulate = Color(0, 0, 0, 1)
 layout_mode = 0
 offset_right = 96.0
 offset_bottom = 32.0
-theme_override_fonts/normal_font = ExtResource("3_kox5p")
-theme_override_fonts/bold_font = ExtResource("4_5m4xg")
-theme_override_fonts/bold_italics_font = ExtResource("5_0ygyk")
-theme_override_fonts/italics_font = ExtResource("6_k1d2i")
-theme_override_fonts/mono_font = ExtResource("3_kox5p")
+theme = ExtResource("3_hsvcj")
 bbcode_enabled = true
 text = "[font_size=24][b]   what"
 fit_content = true
