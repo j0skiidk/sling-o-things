@@ -1,7 +1,8 @@
 [gd_resource type="FontVariation" format=3 uid="uid://e7ihdoviuhka"]
 
-[ext_resource type="FontVariation" uid="uid://bxo6f530s8uwu" path="res://assets/fonts/lowrespixel-bi.tres" id="1_7cxjm"]
+[ext_resource type="FontFile" uid="uid://cc2vxvg174uc1" path="res://assets/fonts/lowrespixel-reg.tres" id="1_7cxjm"]
 
 [resource]
 base_font = ExtResource("1_7cxjm")
 variation_embolden = 1.0
+spacing_glyph = 2

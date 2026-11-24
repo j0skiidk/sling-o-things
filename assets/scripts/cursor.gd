@@ -26,6 +26,8 @@ func _ready() -> void:
 	
 	if Game.state == "picking":
 		b_picks = Game.b_picks
+	
+	print($area.can_process(), " ", $area/collision.can_process())
 
 func _process(delta: float) -> void:
 	# print($area.monitoring, " ", $area.collision_mask, " ", $area.get_overlapping_areas().size())
@@ -76,19 +78,25 @@ func _process(delta: float) -> void:
 		if not cl:
 			cl = true
 		if acc_check:
-			# button check
-			var btn : Area2D
-			var touching : Array
-			touching = $area.get_overlapping_areas()
-			# print(touching)
-			for i in touching.size():
-				if touching[i] is Area2D:
-					btn = touching[i]
-					if btn:
-						if btn.is_in_group("button"):
-							btn.trigger(btn.function)
-						elif btn.is_in_group("boon"):
-							btn.trigger(dti)
+			var hovered: Area2D = null
+			for b in get_tree().get_nodes_in_group("button"):
+				var shape: CollisionShape2D
+				for i in b.get_children():
+					if i is CollisionShape2D:
+						shape = i
+						break
+				if shape == null:
+					continue
+				var rect := shape.shape.get_rect()
+				var local_pos: Vector2 = shape.global_transform.affine_inverse() * $area.global_position
+				if rect.has_point(local_pos):
+					hovered = b
+					break
+			if hovered:
+				if !hovered.is_in_group("boon"):
+					hovered.trigger(hovered.function)
+				else:
+					hovered.trigger(dti)
 							# print(dti + " used boon")
 			
 			# animation

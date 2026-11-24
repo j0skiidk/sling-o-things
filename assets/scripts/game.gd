@@ -138,10 +138,10 @@ func _process(_delta: float) -> void:
 	
 	if !pause_delay:
 		pause_delay = Timer.new()
+		scene.add_child(pause_delay)
 		pause_delay.wait_time = 1
 		pause_delay.one_shot = true
 		pause_delay.process_mode = Node.PROCESS_MODE_ALWAYS
-		scene.add_child(pause_delay)
 	
 	if plrs_alive.size() <= 1 and plrs_dead.size() > 0 and state == "playing":
 		if players.size() > 1:
@@ -289,21 +289,24 @@ func new_scene(n: String):
 		get_tree().change_scene_to_file("res://assets/scenes/item_picker.tscn")
 
 func pause(dti: String):
-	var canv : CanvasLayer
+	var c : CanvasLayer
 	for i in scene.get_children():
-		if i.is_in_group("canvas"):
-			canv = i
+		if i is CanvasLayer:
+			c = i
 	
 	if pause_delay.is_stopped():
 		pause_delay.start()
 		is_paused = true
 		paused_by = dti
-		Global.new_cursor(dti)
-		cur = find_cursor(dti)
+		cur = Global.cu_pl.instantiate()
 		cur.global_position = get_viewport().get_visible_rect().size/2
-		cur.reparent(canv, false)
+		cur.dti = dti
+		cur.profile = Global.devices[dti]["profile"]
+		cur.plr_int = Global.devices[dti]["plr_int"]
+		c.add_child(cur)
 		pm = pm_pl.instantiate()
-		canv.add_child(pm)
+		c.add_child(pm)
+		pm.global_position = get_viewport().get_visible_rect().size/2
 		get_tree().paused = true
 
 func unpause(dti: String):

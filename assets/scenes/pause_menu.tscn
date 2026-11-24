@@ -43,7 +43,6 @@ libraries/ = SubResource("AnimationLibrary_vl0uo")
 autoplay = &"appear"
 
 [node name="resume" parent="." unique_id=682567178 instance=ExtResource("1_hdmo1")]
-position = Vector2(576, 324)
 scale = Vector2(2, 2)
 function = "unpause"
 txt = "unpause"

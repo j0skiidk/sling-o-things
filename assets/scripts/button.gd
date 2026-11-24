@@ -21,7 +21,8 @@ func _process(_delta: float) -> void:
 	# print(get_overlapping_areas())
 
 func trigger(n: String):
-	if n == "start":
+	if n == "test": print("hello world")
+	elif n == "start":
 		var kids = get_tree().current_scene.get_children()
 		for i in range(kids.size()):
 			if kids[i].is_in_group("cursor"):
