@@ -22,6 +22,7 @@ position = Vector2(0, -128)
 process_mode = 3
 
 [node name="plrDataTxt" type="RichTextLabel" parent="CanvasLayer" unique_id=138278691]
+visible = false
 offset_left = 8.0
 offset_top = 8.0
 offset_right = 168.0

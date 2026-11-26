@@ -65,6 +65,12 @@ var enemy_types = {
 
 @onready var scene = get_tree().current_scene
 
+var add_list = {
+	"cursor" : ["main"],
+	"player" : ["lobby"],
+	"tab" : ["main"],
+}
+
 func _input(event: InputEvent) -> void:
 	var new_dev = Input.get_joy_name(event.device)
 	var di = event.device
@@ -78,15 +84,15 @@ func _input(event: InputEvent) -> void:
 	if dt: 
 		dti = dt + "_" + str(di)
 	
-	if dti not in devices and dt:
+	if dti not in devices and dt and get_tree().current_scene.is_in_group("add_player"):
 		var dev_dict = {"profile" : "default", "plr_int": devices.size()}
 		devices[dti] = dev_dict
 		Game.add_player(dti)
-		if get_tree().current_scene.is_in_group("add_cursor"):
+		if add_list["cursor"].has(Game.state):
 			new_cursor(dti)
-		if get_tree().current_scene.is_in_group("add_player"):
+		if add_list["player"].has(Game.state):
 			new_player(dti)
-		if get_tree().current_scene.is_in_group("add_tab"):
+		if add_list["tab"].has(Game.state):
 			new_plr_tab(dti)
 	
 	if new_dev != dev:

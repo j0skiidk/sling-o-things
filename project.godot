@@ -32,10 +32,8 @@ window/stretch/aspect="expand"
 
 [global_group]
 
-add_cursor=""
 add_player=""
 camera=""
-add_tab=""
 
 [input]
 

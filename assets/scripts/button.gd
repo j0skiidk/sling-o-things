@@ -22,11 +22,13 @@ func _process(_delta: float) -> void:
 
 func trigger(n: String):
 	if n == "test": print("hello world")
-	elif n == "start":
+	elif n == "play":
 		var kids = get_tree().current_scene.get_children()
 		for i in range(kids.size()):
 			if kids[i].is_in_group("cursor"):
 				kids[i].queue_free()
+		get_tree().change_scene_to_file("res://assets/scenes/lobby.tscn")
+	elif n == "start":
 		get_tree().change_scene_to_file("res://assets/scenes/world.tscn")
 	elif n == "unpause":
 		Game.unpause(Game.paused_by)

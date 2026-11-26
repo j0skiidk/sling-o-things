@@ -10,7 +10,7 @@ var dt : String
 var di : int
 
 const WALK_SPEED = 350.0
-const JUMP_HEIGHT = -400.0
+const JUMP_HEIGHT = -350.0
 const GRAVITY = 15.0
 const WALK_DRAG = 0.15
 const IDLE_DRAG = 0.25
@@ -22,7 +22,8 @@ var aim_check: bool
 var dir = 1
 var move_drag = 0.15
 
-var dmg_per = 0
+var dmg_per: int = 0
+var dmg_tick = {}
 
 var is_aiming = false
 var pull_dist = 48
@@ -56,10 +57,17 @@ var bu : Node2D
 var dp_pl = preload("res://assets/scenes/death_particle.tscn")
 var dp : CPUParticles2D
 
+var ar_pl = preload("res://assets/scenes/arrow.tscn")
+var ar : Node2D
+
+var ph_pl = preload("res://assets/scenes/p_hud.tscn")
+var ph : Node2D
+
 var scene : Node
 
 var stats
 var items = []
+var fx = []
 
 var leg_states = {}
 
@@ -94,6 +102,19 @@ func _ready() -> void:
 	ss = ss_pl.instantiate()
 	ss.plr_int = plr_int
 	add_child(ss)
+	
+	# make an arrow
+	ar = ar_pl.instantiate()
+	ar.dti = dti
+	ar.plr_int = plr_int
+	ar.plr = self
+	get_tree().current_scene.add_child(ar)
+	
+	# make the HUD
+	ph = ph_pl.instantiate()
+	ph.dti = dti
+	ph.plr_int = plr_int
+	add_child(ph)
 	
 	# set color
 	if model:
@@ -130,8 +151,9 @@ func _physics_process(_delta: float) -> void:
 	
 	stats = Game.players[dti]["stats"]["p"]
 	
-	if stats["size"] != 1.0:
-		scale = Vector2(stats["size"], stats["size"])
+	## SIZE
+	if stats.has("p_size") and stats["p_size"] != 1.0:
+		scale = Vector2(stats["p_size"], stats["p_size"])
 	
 	## GRAVITY
 	if not is_on_floor():
@@ -159,7 +181,7 @@ func _physics_process(_delta: float) -> void:
 	## MOVEMENT
 	# jumping
 	if jump_check and is_on_floor():
-		velocity.y = JUMP_HEIGHT
+		velocity.y = JUMP_HEIGHT * stats["jump_mult"]
  	# walking
 	
 	if abs(walk_check) > 0.175: 
@@ -278,6 +300,42 @@ func _physics_process(_delta: float) -> void:
 		else:
 			if vis_aim["mx"] != null: vis_aim["mx"].queue_free()
 			if vis_aim["mline"] != null: vis_aim["mline"].queue_free()
+
+	## TICK DAMAGE
+	if dmg_tick.size() > 0:
+		for i in dmg_tick:
+			if dmg_tick[i]["amt"] > 0:
+				var t: Timer = null # tick timer
+				var amt = dmg_tick[i]["amt"]
+				for j in get_children():
+					if j is Timer and j.name == i + "Tick":
+						t = j
+				if t == null: 
+					# print("making " + i + "Tick...")
+					t = Timer.new()
+					t.name = i + "Tick"
+					t.wait_time = 1.0
+					add_child(t)
+				else:
+					if t.is_stopped(): 
+						# print("found a stopped " + t.name)
+						t.start() 
+					t.timeout.connect(func():
+						if dmg_tick[i]["amt"] == amt:
+							dmg_tick[i]["amt"] -= 1
+							# print(str(dmg_tick[i]["amt"]) + " <- (" + str(amt) + ")")
+							on_hurt(dmg_tick[i]["dmg"])
+							knockback(deg_to_rad(randi_range(0, 360)), .5)
+							if dmg_tick[i]["amt"] == 0:
+								t.queue_free()
+						)
+			else:
+				dmg_tick.erase(i)
+
+	## LOBBY
+	if Game.state == "lobby":
+		ui_per.visible = false
+		dmg_per = 25
 
 	## ARENA
 	# print(in_arena)
@@ -423,3 +481,12 @@ func died():
 		set_collision_layer_value(1, false) # make it so you can't get hitad
 		modulate = Color("afafafc8") # dim the player so they know their done
 		ui_per.visible = false # hide the % bc it doesn't matter anymore
+
+func add_effects(n: Dictionary):
+	for i in n:
+		if i == "poison" and n[i] > 0.0:
+			# this SHOULD make sure the player gets hit three seperate times
+			if !dmg_tick.has("poison"):
+				dmg_tick["poison"] = {"amt": 2, "dmg": n[i]}
+			else:
+				dmg_tick["poison"]["amt"] = 2

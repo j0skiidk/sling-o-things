@@ -3,6 +3,8 @@ class_name Cam2D
 
 @onready var scene = get_tree().current_scene
 
+var on_state = ["playing", "lobby"]
+
 var plrs = []
 var alv_pos = Vector2(0, -192)
 var avg_pos = Vector2(0, -192)
@@ -11,7 +13,7 @@ func _ready() -> void:
 	global_position = avg_pos
 
 func _process(_delta: float) -> void:
-	if Game.state == "playing" and Game.plrs_alive.size() > 0:
+	if on_state.has(Game.state) and Game.plrs_alive.size() > 0:
 		plrs = Game.get_players()
 		
 		if avg_pos:

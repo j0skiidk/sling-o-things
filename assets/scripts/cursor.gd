@@ -27,7 +27,7 @@ func _ready() -> void:
 	if Game.state == "picking":
 		b_picks = Game.b_picks
 	
-	print($area.can_process(), " ", $area/collision.can_process())
+	# print($area.can_process(), " ", $area/collision.can_process())
 
 func _process(delta: float) -> void:
 	# print($area.monitoring, " ", $area.collision_mask, " ", $area.get_overlapping_areas().size())

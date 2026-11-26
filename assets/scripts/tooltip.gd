@@ -29,12 +29,16 @@ func _process(_delta: float) -> void:
 			"grav_mult" = "player gravity",
 			"time_death" = "idfk",
 			"recoil" = "recoil",
-			"size" = "size",
+			"p_size" = "player size",
+			"b_size" = "bullet size",
 			"gravity" = "ball gravity",
 			"amt" = "balls",
 			"spread" = "spread",
 			"time_charge" = "charge time",
+			"poison" = "poison",
 		}
+
+		var inv = ["time_charge", "spread", "p_size"]
 
 		var att = []
 		var val = []
@@ -45,25 +49,34 @@ func _process(_delta: float) -> void:
 		for i in st:
 			att.append(renames[i])
 			var v = st[i]["val"]
+			var p_col
+			var n_col
+			if !inv.has(i):
+				p_col = pos
+				n_col = neg
+			else:
+				p_col = neg
+				n_col = pos
 			if v is int or v is float:
 				var op = st[i]["op"]
+
 				if op == "+":
 					if v > 0:
-						val.append("  [font_size=20][color=\"" + pos.to_html() + "\"][b]+[/b][/color][/font_size]")
+						val.append("  [font_size=20][color=\"" + p_col.to_html() + "\"][b]+[/b][/color][/font_size]")
 					else:
-						val.append("  [font_size=20][color=\"" + neg.to_html() + "\"][b]—[/b][/color][/font_size]")
+						val.append("  [font_size=20][color=\"" + n_col.to_html() + "\"][b]—[/b][/color][/font_size]")
 				elif op == "*":
 					if v >= 1:
-						val.append("  [font_size=20][color=\"" + pos.to_html() + "\"][b]+[/b][/color][/font_size]")
+						val.append("  [font_size=20][color=\"" + p_col.to_html() + "\"][b]+[/b][/color][/font_size]")
 					else:
-						val.append("  [font_size=20][color=\"" + neg.to_html() + "\"][b]—[/b][/color][/font_size]")
+						val.append("  [font_size=20][color=\"" + n_col.to_html() + "\"][b]—[/b][/color][/font_size]")
 				elif op == "=":
 					val.append("  [font_size=20][color=\"" + eq.to_html() + "\"][b]= " + str(v) + "[/b][/color][/font_size]")
 			elif v is bool:
 				if v == false:
-					val.append("  [font_size=20][color=\"" + neg.to_html() + "\"][b]![/b][/color][/font_size]")
+					val.append("  [font_size=20][color=\"" + n_col.to_html() + "\"][b]![/b][/color][/font_size]")
 				else:
-					val.append("  [font_size=20][color=\"" + pos.to_html() + "\"][b]+[/b][/color[/font_size]]")
+					val.append("  [font_size=20][color=\"" + p_col.to_html() + "\"][b]+[/b][/color[/font_size]]")
 
 		# print(att)
 		# print(val)

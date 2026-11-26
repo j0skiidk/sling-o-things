@@ -23,7 +23,7 @@ var plrs_alive = []
 var plrs_dead = []
 var winner : String
 var timer_end : Timer
-var state = "menu"
+var state = "main"
 var is_paused = false
 var paused_by : String
 var pause_delay : Timer
@@ -35,28 +35,34 @@ var b_picks = 3
 var b_amt = 3
 
 var boon_list = {
-	"p-spd" : { # +1 run
+	"p-wng" : { # +1 run
 		"name" : "winged boots",
 		"desc": "\"wanna see me run to that mountain and back? wanna see me do it again?\"",
-		"stats": {"run_mult": {"type": "p", "val": 1/0.85, "op": "*"},},
+		"stats": {
+			"run_mult": {"type": "p", "val": 1/0.85, "op": "*"},
+			"jump_mult": {"type": "p", "val": 1/0.85, "op": "*"},
+			},
 		"img" : "res://assets/sprites/boon-icons/b_boot.png",
 		},
 	"p-dmg" : { # +1 dmg
 		"name" : "spikes??",
 		"desc": "who even put these here?",
-		"stats": {"dmg": {"type": "p", "val": 0.5, "op": "+"},},
+		"stats": {
+			"dmg": {"type": "p", "val": .5, "op": "+"},
+			"b_size": {"type": "b", "val": .1, "op": "+"},
+			},
 		"img" : "res://assets/sprites/boon-icons/b_spikes.png",
 		}, 
 	"p-hvy" : { # /.75 grav
 		"name" : "weights",
-		"stats": {"grav_mult": {"type": "p", "val": 1/0.75, "op": "*"},}, 
+		"stats": {"grav_mult": {"type": "p", "val": 1/.75, "op": "*"},}, 
 		"img" : "res://assets/sprites/boon-icons/b_weight.png",
 		"conf": ["p-lgt"],
 		}, 
 	"p-lgt" : { # *.75 grav
 		"name" : "moon chunk",
 		"desc": "we're going to steal... THE MOOOOON!!",
-		"stats": {"grav_mult": {"type": "p", "val": 0.75, "op": "*"},}, 
+		"stats": {"grav_mult": {"type": "p", "val": .75, "op": "*"},}, 
 		"img" : "res://assets/sprites/boon-icons/b_moon-chunk.png",
 		"conf": ["p-hvy"],
 		},
@@ -70,9 +76,9 @@ var boon_list = {
 		"name" : "anchor-less arms",
 		"desc": "who gave this sponge muscles? and why is it sweaty??",
 		"stats": {
-			"size": {"type": "p", "val": 1/0.85, "op": "*"},
-			"dmg": {"type": "p", "val": 0.5, "op": "+"},
-			"run_mult": {"type": "p", "val": 0.8, "op": "*"},},
+			"p_size": {"type": "p", "val": 1/.85, "op": "*"},
+			"dmg": {"type": "p", "val": .5, "op": "+"},
+			"run_mult": {"type": "p", "val": .8, "op": "*"},},
 		"img" : "res://assets/sprites/boon-icons/b_tank-bob.png",
 		"conf": ["p-bby"],
 		},
@@ -80,8 +86,8 @@ var boon_list = {
 		"name" : "mama's milk",
 		"desc": "mmm... mommy milkies~ :3",
 		"stats": {
-			"size": {"type": "p", "val": 0.85, "op": "*"},
-			"run_mult": {"type": "p", "val": 1/0.8, "op": "*"},},
+			"p_size": {"type": "p", "val": .85, "op": "*"},
+			"run_mult": {"type": "p", "val": 1/.8, "op": "*"},},
 		"img" : "res://assets/sprites/boon-icons/b_baby-bottle.png",
 		"conf": ["p-tnk"],
 		},
@@ -96,7 +102,8 @@ var boon_list = {
 		"name" : "split shot",
 		"stats": {
 			"amt": {"type": "b", "val": 1, "op": "+"},
-			"dmg": {"type": "p", "val": 0.5, "op": "+"},
+			"dmg": {"type": "p", "val": .5, "op": "+"},
+			"time_charge": {"type": "b", "val": 1/.9, "op": "*"},
 			},
 		"img" : "res://assets/sprites/boon-icons/b_shot-split.png",
 		},
@@ -104,8 +111,17 @@ var boon_list = {
 		"name" : "laser pointer",
 		"desc": "so i haveth this laser pointere...",
 		"stats": {
-			"spread": {"type": "b", "val": .5, "op": "*"},},
+			"spread": {"type": "b", "val": .5, "op": "*"},
+			"time_charge": {"type": "b", "val": .9, "op": "*"},},
 		"img" : "res://assets/sprites/boon-icons/b_laser.png",
+		},
+	"e-poi" : { # poison fx
+		"name" : "poison",
+		"desc": "for legal reasons, this isn't real",
+		"stats": {
+			"poison": {"type": "e", "val": 1.0, "op": "+"},
+			"amt": {"type": "b", "val": 1, "op": "="},},
+		"img" : "res://assets/sprites/boon-icons/b_poison.png",
 		},
 }
 
@@ -117,7 +133,7 @@ var def_stats = {
 		"grav_mult" = 1,
 		"time_death" = 1.0,
 		"recoil" = 1.0,
-		"size" = 1.0,
+		"p_size" = 1.0,
 	},
 	"b" : {
 		"gravity" = true,
@@ -128,7 +144,11 @@ var def_stats = {
 		"amt" = 1,
 		"spread" = 15,
 		"time_charge" = 0.5,
+		"b_size" = 1.0,
 	},
+	"e" : {
+		"poison" = 0.0,
+	}
 }
 
 var scene
@@ -247,7 +267,8 @@ func add_boon(dti, boon):
 				if e["conf"].has(j):
 					if e["stats"][i]["val"] is int or e["stats"][i]["val"] is float:
 						if e["stats"][i]["op"] == "+":
-							players[dti]["stats"][type][i] -= boon_list[j]["stats"][i]["val"]
+							if round(players[dti]["stats"][type][i] - e["stats"][i]["val"]) >= 0:
+								players[dti]["stats"][type][i] -= e["stats"][i]["val"]
 						if e["stats"][i]["op"] == "*":
 							players[dti]["stats"][type][i] *= 1/snappedf(boon_list[j]["stats"][i]["val"], 0.01)
 					elif e["stats"][i]["val"] is bool:
@@ -263,7 +284,8 @@ func add_boon(dti, boon):
 		if e["stats"][i]["val"] is int or e["stats"][i]["val"] is float:
 			# p_stat += e["val"]
 			if e["stats"][i]["op"] == "+":
-				players[dti]["stats"][type][i] += e["stats"][i]["val"]
+				if round(players[dti]["stats"][type][i] + e["stats"][i]["val"]) >= 0:
+					players[dti]["stats"][type][i] += e["stats"][i]["val"]
 			elif e["stats"][i]["op"] == "*":
 				players[dti]["stats"][type][i] *= snappedf(e["stats"][i]["val"], 0.01)
 			elif e["stats"][i]["op"] == "=":
@@ -320,24 +342,3 @@ func unpause(dti: String):
 				pm.bye_bye()
 			get_tree().paused = false
 			paused_by = ""
-
-func tog_pause(dti: String):
-	if pause_delay.is_stopped():
-		if !is_paused:
-			pause_delay.start()
-			is_paused = true
-			paused_by = dti
-			get_tree().paused = true
-			Global.new_cursor(dti)
-			
-			for i in get_tree().current_scene.get_children():
-				if i is Cam2D:
-					find_cursor(dti).global_position = i.global_position
-		else:
-			if paused_by == dti:
-				pause_delay.start()
-				is_paused = false
-				if find_cursor(dti):
-					find_cursor(dti).queue_free()
-				get_tree().paused = false
-				paused_by = ""

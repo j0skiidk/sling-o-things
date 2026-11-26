@@ -16,7 +16,7 @@ var shot = false
 var has_hit = false
 
 var stats
-var att
+var fx = []
 
 var dust_pl = preload("res://assets/scenes/hit_particle.tscn")
 var bu_pl = preload("res://assets/scenes/bullet.tscn")
@@ -26,6 +26,7 @@ var is_bouncy : bool
 var b_amt : int
 
 var scaling = true
+@onready var init_size = scale.x
 
 func _ready() -> void:
 	continuous_cd = RigidBody2D.CCD_MODE_CAST_RAY
@@ -41,6 +42,10 @@ func _physics_process(_delta: float) -> void:
 		if not (hit_box.has_overlapping_areas() or hit_box.has_overlapping_bodies()):
 			shot = true
 			time_fade.stop()
+
+	## SIZE
+	if stats and stats["b"].has("b_size") and stats["b"]["b_size"] != 1.0:
+		scale = Vector2(init_size * stats["b"]["b_size"], init_size * stats["b"]["b_size"])
 
 	## ANIMATION
 	if scaling:
@@ -58,14 +63,14 @@ func shoot(ang, spd):
 	freeze = false
 
 	if who: 
-		stats = Game.players[who.dti]["stats"]["p"]
-		att = Game.players[who.dti]["stats"]["b"]
+		stats = Game.players[who.dti]["stats"]
 
 	if stats:
-		grav = att["gravity"]
-		is_bouncy = att["bouncy"]["is_bouncy"]
-		b_amt = att["bouncy"]["amt"]
-		dmg = stats["dmg"]
+		grav = stats["b"]["gravity"]
+		is_bouncy = stats["b"]["bouncy"]["is_bouncy"]
+		b_amt = stats["b"]["bouncy"]["amt"]
+		dmg = stats["p"]["dmg"]
+		fx = stats
 	else:
 		grav = true
 		is_bouncy = true
@@ -110,7 +115,11 @@ func on_hb_body_entered(body: Node2D) -> void:
 		elif body.is_in_group("player") and body != who and Game.plrs_alive.has(body.dti) and Game.plrs_alive.has(who.dti):
 			# hit player
 			# print(body.dti + " was hit by player '" + who.dti + "'")
-			body.on_hurt(ceilf(dmg / float(att["amt"])))
+			body.add_effects(fx)
+			if stats["b"]["amt"] > 1:
+				body.on_hurt(ceilf(dmg / float(stats["b"]["amt"])))
+			else:
+				body.on_hurt(dmg)
 			body.knockback(rom, snapped((linear_velocity.length() / max_speed), 0.1))
 			destroy()
 		# check for any floors or walls

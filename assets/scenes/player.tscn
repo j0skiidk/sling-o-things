@@ -842,6 +842,9 @@ bones = ["hip", PackedFloat32Array(0, 0, 0, 0), "hip/head", PackedFloat32Array(0
 [node name="collision" type="CollisionShape2D" parent="." unique_id=349769675]
 shape = SubResource("CapsuleShape2D_ysycn")
 
+[node name="onScreen" type="VisibleOnScreenNotifier2D" parent="." unique_id=1126827701]
+rect = Rect2(-36, -48, 72, 95)
+
 [node name="skeleton" type="Skeleton2D" parent="." unique_id=2008999689]
 
 [node name="hip" type="Bone2D" parent="skeleton" unique_id=376419589]
