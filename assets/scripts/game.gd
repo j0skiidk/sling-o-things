@@ -121,7 +121,8 @@ var boon_list = {
 		"stats": {
 			"poison": {"type": "e", "val": 1.0, "op": "+"},
 			"amt": {"type": "b", "val": 1, "op": "="},},
-		"img" : "res://assets/sprites/boon-icons/b_poison.png",
+		"img": "res://assets/sprites/boon-icons/b_poison.png",
+		"conf": ["b-amt"],
 		},
 }
 
@@ -261,25 +262,29 @@ func add_boon(dti, boon):
 		var type = e["stats"][i]["type"]
 		var p_stats = players[dti]["stats"][type][i] # player stat address based on boon
 		# check for boon conflicts
+		var has_conf = false
 		if e.has("conf"):
 			# print(boon + " has conflict (" + e["conf"] + ")")
 			for j in players[dti]["boons"]:
-				if e["conf"].has(j):
+				if e["conf"].has(j) and boon_list[j]["stats"].has(i):
+					has_conf = true
 					if e["stats"][i]["val"] is int or e["stats"][i]["val"] is float:
 						if e["stats"][i]["op"] == "+":
-							if round(players[dti]["stats"][type][i] - e["stats"][i]["val"]) >= 0:
-								players[dti]["stats"][type][i] -= e["stats"][i]["val"]
+							if round(players[dti]["stats"][type][i] - boon_list[j]["stats"][i]["val"]) >= 0:
+								players[dti]["stats"][type][i] -= boon_list[j]["stats"][i]["val"]
 						if e["stats"][i]["op"] == "*":
+							players[dti]["stats"][type][i] *= 1/snappedf(boon_list[j]["stats"][i]["val"], 0.01)
+						if e["stats"][i]["op"] == "=":
 							players[dti]["stats"][type][i] *= 1/snappedf(boon_list[j]["stats"][i]["val"], 0.01)
 					elif e["stats"][i]["val"] is bool:
 						if e["stats"][i]["val"] == false:
-							players[dti]["stats"][type][i] = !players[dti]["stats"][type][i]
+							players[dti]["stats"][type][i] = e["stats"][i]["val"]
 							print(boon + " is now " + str(p_stats))
-					players[dti]["boons"].erase(i)
+					players[dti]["boons"].erase(j)
 					# print(players[dti]["boons"])
 					print("player " + dti + " [" + i + "] = " + str(players[dti]["stats"][type][i]) + " <- (" + str(p_stats) + ")")
-					return
-		
+			if has_conf: return
+
 		# check what type of boon is being added + change the value
 		if e["stats"][i]["val"] is int or e["stats"][i]["val"] is float:
 			# p_stat += e["val"]
