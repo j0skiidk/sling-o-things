@@ -34,5 +34,5 @@ func _process(delta: float) -> void:
 	global_position = Vector2((vp_rect.size.x * .025) + (20 * plr_int) * spr.scale.x, vp_rect.size.y * .95)
 	
 	for i in range(boons.size()):
-		boons[i].global_position = global_position - Vector2(0.0, vp_rect.size.y * .065 + (vp_rect.size.y * .035 * i))
+		boons[i].global_position = global_position - Vector2((vp_rect.size.x * .01) - ((vp_rect.size.x * .02)*(i % 2)), vp_rect.size.y * .075 + (vp_rect.size.y * .035 * (i - (i % 2) - (i/2))))
 	
