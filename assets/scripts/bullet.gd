@@ -139,6 +139,11 @@ func on_hb_area_entered(area: Area2D) -> void:
 			# hit enemy
 			area.on_hit()
 			destroy()
+		# check for buttons
+		if area.is_in_group("bbtn"):
+			# hit enemy
+			destroy()
+			area.on_hit(who.dti)
 
 
 func _on_fade_timer_timeout() -> void:

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dajmw6gaq8cy4"]
 
-[ext_resource type="PackedScene" uid="uid://yqgcgfegg1io" path="res://assets/scenes/button.tscn" id="1_hdmo1"]
+[ext_resource type="PackedScene" uid="uid://yqgcgfegg1io" path="res://assets/scenes/cur_btn.tscn" id="1_hdmo1"]
 [ext_resource type="Script" uid="uid://nke0t56w5k50" path="res://assets/scripts/pause_menu.gd" id="1_uo1om"]
 
 [sub_resource type="Animation" id="Animation_yf6nb"]
@@ -43,6 +43,13 @@ libraries/ = SubResource("AnimationLibrary_vl0uo")
 autoplay = &"appear"
 
 [node name="resume" parent="." unique_id=682567178 instance=ExtResource("1_hdmo1")]
+position = Vector2(0, -40)
+scale = Vector2(2, 2)
+function = "unpause"
+txt = "unpause"
+
+[node name="quit" parent="." unique_id=131301033 instance=ExtResource("1_hdmo1")]
+position = Vector2(0, 40)
 scale = Vector2(2, 2)
 function = "unpause"
 txt = "unpause"

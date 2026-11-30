@@ -4,10 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://q0kfnieqity2" path="res://assets/scenes/platform.tscn" id="2_qmdfo"]
 [ext_resource type="Script" uid="uid://chetebye31bxe" path="res://assets/scripts/plr_data_txt.gd" id="3_gc7y0"]
 [ext_resource type="PackedScene" uid="uid://cmoekdiwp0qb6" path="res://assets/scenes/cam_2d.tscn" id="4_bd1kc"]
+[ext_resource type="AudioStream" uid="uid://c7pfkmqdoqus1" path="res://assets/sounds/sot_battle-music.mp3" id="5_vu0c7"]
 
 [node name="world" type="Node2D" unique_id=1588875126]
 script = ExtResource("1_yuetg")
-enemy_types = null
 
 [node name="platforms" type="Node" parent="." unique_id=1154442400]
 
@@ -18,10 +18,10 @@ enemy_types = null
 [node name="spawn" type="Marker2D" parent="." unique_id=88235565]
 position = Vector2(0, -128)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=168146099 groups=["canvas"]]
+[node name="canvas" type="CanvasLayer" parent="." unique_id=168146099 groups=["canvas"]]
 process_mode = 3
 
-[node name="plrDataTxt" type="RichTextLabel" parent="CanvasLayer" unique_id=138278691]
+[node name="plrDataTxt" type="RichTextLabel" parent="canvas" unique_id=138278691]
 visible = false
 offset_left = 8.0
 offset_top = 8.0
@@ -29,3 +29,7 @@ offset_right = 168.0
 offset_bottom = 328.0
 bbcode_enabled = true
 script = ExtResource("3_gc7y0")
+
+[node name="SotBattleMusic" type="AudioStreamPlayer" parent="." unique_id=810978183]
+stream = ExtResource("5_vu0c7")
+autoplay = true

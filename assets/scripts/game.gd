@@ -3,7 +3,7 @@ extends Node
 var players = {}
 # how this should be formatted                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
 	# players {
-		# "plr_dni" = {
+		# "dti" = {
 			# stats = {
 				# "p" = { # player stats
 					# "dmg" = 1,
@@ -21,7 +21,6 @@ var players = {}
 
 var plrs_alive = []
 var plrs_dead = []
-var winner : String
 var timer_end : Timer
 var state = "main"
 var is_paused = false
@@ -30,6 +29,9 @@ var pause_delay : Timer
 var pm_pl = preload("res://assets/scenes/pause_menu.tscn")
 var pm
 var cur
+
+var winner : String
+var points = {}
 
 var b_picks = 3
 var b_amt = 3
@@ -194,7 +196,7 @@ func end_round():
 
 func get_players():
 	var p_list = []
-	for i in scene.get_children():
+	for i in get_tree().current_scene.get_children():
 		if i is Player:
 			p_list.append(i)
 	
@@ -202,7 +204,7 @@ func get_players():
 
 func get_cursors():
 	var c_list = []
-	for i in scene.get_children():
+	for i in get_tree().current_scene.get_children():
 		if i is Cursor:
 			c_list.append(i)
 	
@@ -231,8 +233,14 @@ func add_player(dti : String):
 			boons = [],
 		}
 
-func remove_player(_dti : String):
-	pass
+func remove_player(dti : String):
+	if players.has("dti"):
+		find_player(dti).queue_free()
+		players.erase(dti)
+	if plrs_alive.has("dti"):
+		plrs_alive.erase(dti)
+	if plrs_dead.has("dti"):
+		plrs_dead.erase(dti)
 
 func reset_living():
 	for i in players:
@@ -321,7 +329,7 @@ func pause(dti: String):
 		if i is CanvasLayer:
 			c = i
 	
-	if pause_delay.is_stopped():
+	if pause_delay and pause_delay.is_stopped():
 		pause_delay.start()
 		is_paused = true
 		paused_by = dti
@@ -337,7 +345,7 @@ func pause(dti: String):
 		get_tree().paused = true
 
 func unpause(dti: String):
-	if pause_delay.is_stopped():
+	if pause_delay and pause_delay.is_stopped():
 		if paused_by == dti:
 			pause_delay.start()
 			is_paused = false

@@ -15,6 +15,7 @@ const GRAVITY = 15.0
 const WALK_DRAG = 0.15
 const IDLE_DRAG = 0.25
 
+var can_move = true
 var walk_check: float
 var jump_check: bool
 var aim_check: bool
@@ -142,12 +143,17 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	## PAUSE
-	if dt == "joy":
-		if Input.is_joy_button_pressed(di, Global.profile_list["ui"]["joy"]["pause"]):
-			Game.pause(dti)
-	elif dt == "kb":
-		if Input.is_key_pressed(Global.profile_list["ui"]["kb"]["pause"]):
-			Game.pause(dti)
+	if Game.state == "playing":
+		if dt == "joy":
+			if Input.is_joy_button_pressed(di, Global.profile_list["ui"]["joy"]["pause"]):
+				Game.pause(dti)
+		elif dt == "kb":
+			if Input.is_key_pressed(Global.profile_list["ui"]["kb"]["pause"]):
+				Game.pause(dti)
+	
+	if Game.state == "lobby":
+		if dt == "joy" and Input.is_joy_button_pressed(di, Global.profile_list["ui"]["joy"]["back"]):
+			Game.remove_player(dti)
 	
 	stats = Game.players[dti]["stats"]["p"]
 	
@@ -155,52 +161,53 @@ func _physics_process(_delta: float) -> void:
 	if stats.has("p_size") and stats["p_size"] != 1.0:
 		scale = Vector2(stats["p_size"], stats["p_size"])
 	
-	## GRAVITY
-	if not is_on_floor():
-		velocity.y += GRAVITY * stats["grav_mult"]
+	if can_move and !Game.find_cursor(dti):
+		## GRAVITY
+		if not is_on_floor():
+			velocity.y += GRAVITY * stats["grav_mult"]
 
-	## INPUTS
-	# controller
-	if dt == "joy":
-		walk_check = Input.get_joy_axis(di, JOY_AXIS_LEFT_X)
-		jump_check = Input.is_joy_button_pressed(di, Global.profile_list[profile]["joy_con"]["mjump"])
-		var joy_rax = Vector2(Input.get_joy_axis(di, JOY_AXIS_RIGHT_X), Input.get_joy_axis(di, JOY_AXIS_RIGHT_Y))
-		var joy_rdist = joy_rax.length()
-		aim_check = joy_rdist > 0.5 and joy_rdist * (pull_dist * 1.35) >= hold_off.length()
-	# keyboard
-	elif dt == "kb":
-		if Input.is_key_pressed(Global.profile_list[profile]["kb_con"]["mleft"]):
-			walk_check = -1.0
-		elif Input.is_key_pressed(Global.profile_list[profile]["kb_con"]["mright"]):
-			walk_check = 1.0
-		else:
-			walk_check = 0.0
-		jump_check = Input.is_key_pressed(Global.profile_list[profile]["kb_con"]["mjump"])
-		aim_check = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+		## INPUTS
+		# controller
+		if dt == "joy":
+			walk_check = Input.get_joy_axis(di, JOY_AXIS_LEFT_X)
+			jump_check = Input.is_joy_button_pressed(di, Global.profile_list[profile]["joy_con"]["mjump"])
+			var joy_rax = Vector2(Input.get_joy_axis(di, JOY_AXIS_RIGHT_X), Input.get_joy_axis(di, JOY_AXIS_RIGHT_Y))
+			var joy_rdist = joy_rax.length()
+			aim_check = joy_rdist > 0.5 and joy_rdist * (pull_dist * 1.35) >= hold_off.length()
+		# keyboard
+		elif dt == "kb":
+			if Input.is_key_pressed(Global.profile_list[profile]["kb_con"]["mleft"]):
+				walk_check = -1.0
+			elif Input.is_key_pressed(Global.profile_list[profile]["kb_con"]["mright"]):
+				walk_check = 1.0
+			else:
+				walk_check = 0.0
+			jump_check = Input.is_key_pressed(Global.profile_list[profile]["kb_con"]["mjump"])
+			aim_check = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 
-	## MOVEMENT
-	# jumping
-	if jump_check and is_on_floor():
-		velocity.y = JUMP_HEIGHT * stats["jump_mult"]
- 	# walking
-	
-	if abs(walk_check) > 0.175: 
-		if abs(velocity.x) < WALK_SPEED * stats["run_mult"]:
-			if is_on_floor():
-				velocity.x = lerpf(velocity.x, WALK_SPEED * sign(walk_check) * stats["run_mult"], move_drag)
+		## MOVEMENT
+		# jumping
+		if jump_check and is_on_floor():
+			velocity.y = JUMP_HEIGHT * stats["jump_mult"]
+	 	# walking
+		
+		if abs(walk_check) > 0.175: 
+			if abs(velocity.x) < WALK_SPEED * stats["run_mult"]:
+				if is_on_floor():
+					velocity.x = lerpf(velocity.x, WALK_SPEED * sign(walk_check) * stats["run_mult"], move_drag)
+				else:
+					velocity.x = lerpf(velocity.x, WALK_SPEED * sign(walk_check) * stats["run_mult"], 0.05)
 			else:
-				velocity.x = lerpf(velocity.x, WALK_SPEED * sign(walk_check) * stats["run_mult"], 0.05)
+				velocity.x = lerpf(velocity.x, WALK_SPEED * sign(walk_check) * stats["run_mult"], 0.025)
+			dir = sign(walk_check)
 		else:
-			velocity.x = lerpf(velocity.x, WALK_SPEED * sign(walk_check) * stats["run_mult"], 0.025)
-		dir = sign(walk_check)
-	else:
-		if abs(velocity.x) < WALK_SPEED:
-			if is_on_floor():
-				velocity.x = lerpf(velocity.x, 0.0, move_drag)
+			if abs(velocity.x) < WALK_SPEED:
+				if is_on_floor():
+					velocity.x = lerpf(velocity.x, 0.0, move_drag)
+				else:
+					velocity.x = lerpf(velocity.x, 0.0, 0.05)
 			else:
-				velocity.x = lerpf(velocity.x, 0.0, 0.05)
-		else:
-			velocity.x = lerpf(velocity.x, 0.0, 0.025)
+				velocity.x = lerpf(velocity.x, 0.0, 0.025)
 
 	## SLINGSHOT
 	# position
@@ -452,7 +459,7 @@ func on_hurt(dmg):
 
 func knockback(ang, spd):
 	var dir_vec = Vector2(cos(ang), sin(ang))
-	var mult = dmg_per * 10 * spd
+	var mult = dmg_per * 20 * spd
 	velocity += dir_vec * mult / (stats["grav_mult"] * 2)
 
 func arena_fallout():

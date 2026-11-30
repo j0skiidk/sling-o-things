@@ -2,9 +2,15 @@
 
 [ext_resource type="Script" uid="uid://20alrbdth1i5" path="res://assets/scripts/lobby.gd" id="1_vfkro"]
 [ext_resource type="PackedScene" uid="uid://q0kfnieqity2" path="res://assets/scenes/platform.tscn" id="2_87ruf"]
+[ext_resource type="Texture2D" uid="uid://2xvc4kr43c2w" path="res://assets/sprites/bg_doodles.png" id="3_qe23s"]
 [ext_resource type="PackedScene" uid="uid://cmoekdiwp0qb6" path="res://assets/scenes/cam_2d.tscn" id="3_ydlbi"]
-[ext_resource type="Texture2D" uid="uid://n3lr4xloq66u" path="res://assets/sprites/bg_stripes.png" id="4_e80kb"]
 [ext_resource type="TileSet" uid="uid://coftqkkqy80x4" path="res://assets/other/ts-floor.tres" id="5_oo8yk"]
+[ext_resource type="Script" uid="uid://dqiwq81ie2fhy" path="res://assets/scripts/ready_box.gd" id="8_g4tfb"]
+[ext_resource type="AudioStream" uid="uid://dc7fsu6f8v135" path="res://assets/sounds/sot_menu.mp3" id="8_mh50d"]
+[ext_resource type="Theme" uid="uid://r7uxcf87xv3s" path="res://assets/fonts/main-theme.tres" id="9_6ddyr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2k7wo"]
+size = Vector2(240, 48)
 
 [node name="lobby" type="Node2D" unique_id=281263899 groups=["add_player"]]
 script = ExtResource("1_vfkro")
@@ -34,7 +40,7 @@ repeat_times = 8
 [node name="sky" type="Sprite2D" parent="skyPLX" unique_id=1815831672]
 modulate = Color(0.46544576, 0.39170167, 0.72017664, 1)
 scale = Vector2(2, 2)
-texture = ExtResource("4_e80kb")
+texture = ExtResource("3_qe23s")
 
 [node name="floorPLX" type="Parallax2D" parent="." unique_id=2031737926]
 scroll_scale = Vector2(0.95, 0.95)
@@ -47,10 +53,53 @@ tile_set = ExtResource("5_oo8yk")
 
 [node name="tmArena" type="TileMapLayer" parent="." unique_id=1460106133]
 scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AADx////AAAAAAAAAADy////AAABAAAAAADz////AAABAAAAAAD0////AAABAAAAAAD1////AAABAAAAAAD2////AAABAAAAAAD3////AAABAAAAAAD4////AAABAAAAAAD5////AAABAAAAAAD6////AAABAAAAAAD7////AAABAAAAAAD8////AAABAAAAAAD9////AAABAAAAAAD+////AAABAAAAAAD/////AAABAAAAAAAAAP//AAABAAAAAAABAP//AAABAAAAAAACAP//AAABAAAAAAADAP//AAABAAAAAAAEAP//AAABAAAAAAAFAP//AAABAAAAAAAGAP//AAABAAAAAAAHAP//AAABAAAAAAAIAP//AAABAAAAAAAJAP//AAABAAAAAAAKAP//AAABAAAAAAALAP//AAABAAAAAAAMAP//AAABAAAAAAANAP//AAABAAAAAAAOAP//AAACAAAAAADx/wAAAAAAAAIAAADy/wAAAAABAAIAAADz/wAAAAABAAIAAAD0/wAAAAABAAIAAAD1/wAAAAABAAIAAAD2/wAAAAABAAIAAAD3/wAAAAABAAIAAAD4/wAAAAABAAIAAAD5/wAAAAABAAIAAAD6/wAAAAABAAIAAAD7/wAAAAABAAIAAAD8/wAAAAABAAIAAAD9/wAAAAABAAIAAAD+/wAAAAABAAIAAAD//wAAAAABAAIAAAAAAAAAAAABAAIAAAABAAAAAAABAAIAAAACAAAAAAABAAIAAAADAAAAAAABAAIAAAAEAAAAAAABAAIAAAAFAAAAAAABAAIAAAAGAAAAAAABAAIAAAAHAAAAAAABAAIAAAAIAAAAAAABAAIAAAAJAAAAAAABAAIAAAAKAAAAAAABAAIAAAALAAAAAAABAAIAAAAMAAAAAAABAAIAAAANAAAAAAABAAIAAAAOAAAAAAACAAIAAAA=")
+tile_map_data = PackedByteArray("AADx////AAAAAAAAAADy////AAABAAAAAADz////AAABAAAAAAD0////AAABAAAAAAD1////AAABAAAAAAD2////AAABAAAAAAD3////AAABAAAAAAD4////AAABAAAAAAD5////AAABAAAAAAD6////AAABAAAAAAD7////AAABAAAAAAD8////AAABAAAAAAD9////AAABAAAAAAD+////AAABAAAAAAD/////AAABAAAAAAAAAP//AAABAAAAAAABAP//AAABAAAAAAACAP//AAABAAAAAAADAP//AAABAAAAAAAEAP//AAABAAAAAAAFAP//AAABAAAAAAAGAP//AAABAAAAAAAHAP//AAACAAAAAAAIAP//AAAEAAAAAAAJAP//AAAFAAAAAAAKAP//AAAFAAAAAAALAP//AAAFAAAAAAAMAP//AAAGAAAAAAANAP//AAAAAAAAAAAOAP//AAACAAAAAADx/wAAAAAAAAIAAADy/wAAAAABAAIAAADz/wAAAAABAAIAAAD0/wAAAAABAAIAAAD1/wAAAAABAAIAAAD2/wAAAAABAAIAAAD3/wAAAAABAAIAAAD4/wAAAAABAAIAAAD5/wAAAAABAAIAAAD6/wAAAAABAAIAAAD7/wAAAAABAAIAAAD8/wAAAAABAAIAAAD9/wAAAAABAAIAAAD+/wAAAAABAAIAAAD//wAAAAABAAIAAAAAAAAAAAABAAIAAAABAAAAAAABAAIAAAACAAAAAAABAAIAAAADAAAAAAABAAIAAAAEAAAAAAABAAIAAAAFAAAAAAABAAIAAAAGAAAAAAABAAIAAAAHAAAAAAACAAIAAAAIAAAAAAAEAAIAAAAJAAAAAAAFAAIAAAAKAAAAAAAFAAIAAAALAAAAAAAFAAIAAAAMAAAAAAAGAAIAAAANAAAAAAAAAAIAAAAOAAAAAAACAAIAAAA=")
 tile_set = ExtResource("5_oo8yk")
+
+[node name="hitableBTN" type="Node" parent="." unique_id=182976956]
+
+[node name="readyBox" type="Area2D" parent="." unique_id=62071290]
+position = Vector2(512, 0)
+script = ExtResource("8_g4tfb")
+
+[node name="collision" type="CollisionShape2D" parent="readyBox" unique_id=993654564]
+position = Vector2(-8, -24)
+shape = SubResource("RectangleShape2D_2k7wo")
 
 [node name="cam2D" parent="." unique_id=976942562 instance=ExtResource("3_ydlbi")]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2119956395 groups=["canvas"]]
+[node name="ui" type="Node" parent="." unique_id=891142817]
+
+[node name="plrRCount" type="RichTextLabel" parent="ui" unique_id=1547789827]
+z_index = 5
+offset_left = 384.0
+offset_top = -184.0
+offset_right = 624.0
+offset_bottom = -144.0
+theme = ExtResource("9_6ddyr")
+bbcode_enabled = true
+text = "[font_size=16]0/0 players ready"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="readyTXT" type="RichTextLabel" parent="ui" unique_id=1496061737]
+z_index = 5
+offset_left = 328.0
+offset_top = -216.0
+offset_right = 680.0
+offset_bottom = -176.0
+theme = ExtResource("9_6ddyr")
+bbcode_enabled = true
+text = "[font_size=24][wave]STAND HERE TO READY UP"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="canvas" type="CanvasLayer" parent="." unique_id=2119956395 groups=["canvas"]]
 process_mode = 3
+
+[node name="SotMenu" type="AudioStreamPlayer" parent="." unique_id=1187562036]
+stream = ExtResource("8_mh50d")
+autoplay = true

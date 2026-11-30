@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://mamgftvyt4w8"]
+
+[ext_resource type="Script" uid="uid://qtwduel5821o" path="res://assets/scripts/ball_btn.gd" id="1_x7uow"]
+[ext_resource type="Texture2D" uid="uid://0y2s2p3bgcoq" path="res://assets/sprites/btn_bg.png" id="2_mki2x"]
+[ext_resource type="Texture2D" uid="uid://b1j83fu4h0aab" path="res://assets/sprites/btn-icons/btn_blank.png" id="3_vewvk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n824q"]
+size = Vector2(32, 32)
+
+[node name="ballBTN" type="Area2D" unique_id=1294620468]
+script = ExtResource("1_x7uow")
+
+[node name="control" type="Control" parent="." unique_id=1708269964]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 32.0
+offset_bottom = 32.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="9patch" type="NinePatchRect" parent="control" unique_id=677412828]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.5, -0.5)
+texture = ExtResource("2_mki2x")
+region_rect = Rect2(0, 0, 16, 16)
+patch_margin_left = 5
+patch_margin_top = 4
+patch_margin_right = 5
+patch_margin_bottom = 7
+
+[node name="sprite" type="Sprite2D" parent="control" unique_id=578762839]
+texture = ExtResource("3_vewvk")
+
+[node name="collision" type="CollisionShape2D" parent="." unique_id=880178005]
+shape = SubResource("RectangleShape2D_n824q")
