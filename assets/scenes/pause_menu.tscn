@@ -51,5 +51,5 @@ txt = "unpause"
 [node name="quit" parent="." unique_id=131301033 instance=ExtResource("1_hdmo1")]
 position = Vector2(0, 40)
 scale = Vector2(2, 2)
-function = "unpause"
-txt = "unpause"
+function = "quit"
+txt = "quit"

@@ -28,10 +28,11 @@ var paused_by : String
 var pause_delay : Timer
 var pm_pl = preload("res://assets/scenes/pause_menu.tscn")
 var pm
+var pv_pl = preload("res://assets/scenes/points_view.tscn")
 var cur
 
+var goal_pts = 5
 var winner : String
-var points = {}
 
 var b_picks = 3
 var b_amt = 3
@@ -175,6 +176,8 @@ func _process(_delta: float) -> void:
 			for i : Player in get_players():
 				if plrs_dead.has(i.dti):
 					winner = i.dti
+		
+		players[winner]["points"] += 1
 		end_round()
 	
 	if plrs_dead.size() == 0 and state == "picking":
@@ -188,11 +191,42 @@ func end_round():
 	timer_end.one_shot = true
 	timer_end.wait_time = 3
 	timer_end.start()
-	timer_end.timeout.connect(new_scene.bind("picker"))
+	timer_end.timeout.connect(show_points)
 	
 	# print("a: " + str(plrs_alive))
 	# print("c: " + str(c_plrs))
 	# print("d: " + str(plrs_dead))
+
+func show_points():
+	state = "endpts"
+	
+	# find the canvas layer
+	var c : CanvasLayer
+	for i in scene.get_children():
+		if i is CanvasLayer:
+			c = i
+	
+	# make the point trackers
+	for i in players:
+		var pv = pv_pl.instantiate()
+		pv.dti = i
+		c.add_child(pv)
+	
+	# make the timer to end the game
+	var t_pts = Timer.new()
+	t_pts.name = "pointTimer"
+	t_pts.one_shot = true
+	t_pts.wait_time = 5
+	scene.add_child(t_pts)
+	t_pts.start()
+	t_pts.timeout.connect(next)
+
+func next():
+	for i in players:
+		if players[i]["points"] != goal_pts: new_scene("picker")
+		else: 
+			reset_game()
+			new_scene("lobby")
 
 func get_players():
 	var p_list = []
@@ -214,14 +248,14 @@ func find_player(dti: String):
 	for i : Player in get_players():
 		if i.dti == dti:
 			return i
-	print("no player " + dti + " was found.")
+	# print("no player " + dti + " was found.")
 	return false
 
 func find_cursor(dti: String):
 	for i : Cursor in get_cursors():
 		if i.dti == dti:
 			return i
-	print("no cursor " + dti + " was found.")
+	# print("no cursor " + dti + " was found.")
 	return false
 
 func add_player(dti : String):
@@ -322,6 +356,8 @@ func new_scene(n: String):
 		get_tree().change_scene_to_file("res://assets/scenes/world.tscn")
 	elif n == "picker":
 		get_tree().change_scene_to_file("res://assets/scenes/item_picker.tscn")
+	elif n == "lobby":
+		get_tree().change_scene_to_file("res://assets/scenes/lobby.tscn")
 
 func pause(dti: String):
 	var c : CanvasLayer
@@ -355,3 +391,12 @@ func unpause(dti: String):
 				pm.bye_bye()
 			get_tree().paused = false
 			paused_by = ""
+
+func reset_game():
+	for i in players:
+		players[i] = {
+			state = "none",
+			points = 0,
+			stats = def_stats.duplicate(true),
+			boons = [],
+		}

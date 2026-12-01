@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://3rrtb2yjpoeh"]
+
+[ext_resource type="Script" uid="uid://bjcqg0ahma323" path="res://assets/scripts/points_view.gd" id="1_uypng"]
+[ext_resource type="Texture2D" uid="uid://83fgpgv8gfh8" path="res://assets/sprites/pxl-plr.png" id="2_0fdbo"]
+
+[node name="pointsView" type="Node2D" unique_id=229932268]
+script = ExtResource("1_uypng")
+
+[node name="sprite" type="Node2D" parent="." unique_id=1439640570]
+scale = Vector2(3, 3)
+
+[node name="head" type="Polygon2D" parent="sprite" unique_id=782252673]
+use_parent_material = true
+offset = Vector2(-40, -8)
+texture = ExtResource("2_0fdbo")
+polygon = PackedVector2Array(32.000015, 0, 32.000015, 16, 48, 16, 48, 0)
+uv = PackedVector2Array(32.000015, 0, 32.000015, 16, 48, 16, 48, 0)
+
+[node name="face" type="Polygon2D" parent="sprite/head" unique_id=108025350]
+use_parent_material = true
+position = Vector2(0, 3)
+offset = Vector2(-40, -24)
+texture = ExtResource("2_0fdbo")
+polygon = PackedVector2Array(48, 15.999998, 32, 15.999998, 32, 32, 48, 32)
+uv = PackedVector2Array(48, 15.999998, 32, 15.999998, 32, 32, 48, 32)
+polygons = [PackedInt32Array(1, 2, 3, 0)]
+
+[node name="waitTimer" type="Timer" parent="." unique_id=626251743]
+one_shot = true
+autostart = true

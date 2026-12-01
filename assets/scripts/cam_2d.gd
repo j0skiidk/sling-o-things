@@ -19,7 +19,7 @@ func _process(_delta: float) -> void:
 		if avg_pos:
 			global_position.x = lerp(global_position.x, avg_pos.x, 0.05)
 	
-	if Game.state == "ending":
+	if "end" in Game.state:
 		zoom = lerp(zoom, Vector2(2, 2), 0.1)
 		
 		if alv_pos and plrs.size() > 1:
