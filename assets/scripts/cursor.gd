@@ -94,7 +94,7 @@ func _process(delta: float) -> void:
 					break
 			if hovered:
 				if !hovered.is_in_group("boon"):
-					hovered.trigger(hovered.function)
+					hovered.trigger(dti)
 				else:
 					hovered.trigger(dti)
 							# print(dti + " used boon")

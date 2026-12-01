@@ -2,13 +2,26 @@ extends Area2D
 
 @export var function : String
 @export var txt : String
+var last_trig : String
 
 var t_list = {
 	"test": func(): print("hello world"),
-	"lobby": func(): get_tree().change_scene_to_file("res://assets/scenes/lobby.tscn"),
-	"start": func(): get_tree().change_scene_to_file("res://assets/scenes/world.tscn"),
+	"lobby": func(): 
+		Game.reset_game()
+		Game.new_scene("lobby"),
+	"start": func(): Game.new_scene("match"),
 	"unpause": func(): Game.unpause(Game.paused_by),
 	"quit": func(): get_tree().quit(),
+	"byebye" : func(): 
+		for i in Game.get_cursors():
+			if i.dti == last_trig:
+				i.queue_free(),
+	"ba+": func(): if Game.b_amt < 10: Game.b_amt += 1,
+	"ba-": func(): if Game.b_amt > 2: Game.b_amt -= 1,
+	"bp+": func(): if Game.b_picks < 5: Game.b_picks += 1,
+	"bp-": func(): if Game.b_picks > 1: Game.b_picks -= 1,
+	"gp+": func(): Game.goal_pts += 1,
+	"gp-": func(): if Game.goal_pts > 2: Game.goal_pts -= 1,
 }
 
 func _ready() -> void:
@@ -29,6 +42,8 @@ func _process(_delta: float) -> void:
 	# print(get_overlapping_areas())
 
 func trigger(n: String):
+	last_trig = n
+	if get_tree().paused: get_tree().paused = false
 	if t_list.has(function): t_list[function].call()
 
 func to_lobby():

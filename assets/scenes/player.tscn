@@ -878,6 +878,10 @@ position = Vector2(-6, 0)
 [node name="chargeTimer" type="Timer" parent="." unique_id=965630927]
 one_shot = true
 
+[node name="inputDelay" type="Timer" parent="." unique_id=1901476594]
+wait_time = 0.5
+one_shot = true
+
 [node name="animPlayer" type="AnimationPlayer" parent="." unique_id=620353382]
 root_node = NodePath("../animTree")
 libraries/ = SubResource("AnimationLibrary_0hrit")

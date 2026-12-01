@@ -48,6 +48,7 @@ var time_death : Timer
 @onready var anim_plr : AnimationPlayer = $animPlayer
 @onready var animTree : AnimationTree = $animTree
 var cam : Camera2D
+@onready var inp_delay = $inputDelay
 
 var ss_pl = preload("res://assets/scenes/slingshot.tscn")
 var ss : Node2D
@@ -160,54 +161,60 @@ func _physics_process(_delta: float) -> void:
 	## SIZE
 	if stats.has("p_size") and stats["p_size"] != 1.0:
 		scale = Vector2(stats["p_size"], stats["p_size"])
+
+	## GRAVITY
+	if not is_on_floor():
+		velocity.y += GRAVITY * stats["grav_mult"]
 	
 	if can_move and !Game.find_cursor(dti):
-		## GRAVITY
-		if not is_on_floor():
-			velocity.y += GRAVITY * stats["grav_mult"]
-
-		## INPUTS
-		# controller
-		if dt == "joy":
-			walk_check = Input.get_joy_axis(di, JOY_AXIS_LEFT_X)
-			jump_check = Input.is_joy_button_pressed(di, Global.profile_list[profile]["joy_con"]["mjump"])
-			var joy_rax = Vector2(Input.get_joy_axis(di, JOY_AXIS_RIGHT_X), Input.get_joy_axis(di, JOY_AXIS_RIGHT_Y))
-			var joy_rdist = joy_rax.length()
-			aim_check = joy_rdist > 0.5 and joy_rdist * (pull_dist * 1.35) >= hold_off.length()
-		# keyboard
-		elif dt == "kb":
-			if Input.is_key_pressed(Global.profile_list[profile]["kb_con"]["mleft"]):
-				walk_check = -1.0
-			elif Input.is_key_pressed(Global.profile_list[profile]["kb_con"]["mright"]):
-				walk_check = 1.0
-			else:
-				walk_check = 0.0
-			jump_check = Input.is_key_pressed(Global.profile_list[profile]["kb_con"]["mjump"])
-			aim_check = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
-
-		## MOVEMENT
-		# jumping
-		if jump_check and is_on_floor():
-			velocity.y = JUMP_HEIGHT * stats["jump_mult"]
-	 	# walking
-		
-		if abs(walk_check) > 0.175: 
-			if abs(velocity.x) < WALK_SPEED * stats["run_mult"]:
-				if is_on_floor():
-					velocity.x = lerpf(velocity.x, WALK_SPEED * sign(walk_check) * stats["run_mult"], move_drag)
+		if inp_delay.is_stopped():
+			## INPUTS
+			# controller
+			if dt == "joy":
+				walk_check = Input.get_joy_axis(di, JOY_AXIS_LEFT_X)
+				jump_check = Input.is_joy_button_pressed(di, Global.profile_list[profile]["joy_con"]["mjump"])
+				var joy_rax = Vector2(Input.get_joy_axis(di, JOY_AXIS_RIGHT_X), Input.get_joy_axis(di, JOY_AXIS_RIGHT_Y))
+				var joy_rdist = joy_rax.length()
+				aim_check = joy_rdist > 0.5 and joy_rdist * (pull_dist * 1.35) >= hold_off.length()
+			# keyboard
+			elif dt == "kb":
+				if Input.is_key_pressed(Global.profile_list[profile]["kb_con"]["mleft"]):
+					walk_check = -1.0
+				elif Input.is_key_pressed(Global.profile_list[profile]["kb_con"]["mright"]):
+					walk_check = 1.0
 				else:
-					velocity.x = lerpf(velocity.x, WALK_SPEED * sign(walk_check) * stats["run_mult"], 0.05)
-			else:
-				velocity.x = lerpf(velocity.x, WALK_SPEED * sign(walk_check) * stats["run_mult"], 0.025)
-			dir = sign(walk_check)
-		else:
-			if abs(velocity.x) < WALK_SPEED:
-				if is_on_floor():
-					velocity.x = lerpf(velocity.x, 0.0, move_drag)
+					walk_check = 0.0
+				jump_check = Input.is_key_pressed(Global.profile_list[profile]["kb_con"]["mjump"])
+				aim_check = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+
+			## MOVEMENT
+			# jumping
+			if jump_check and is_on_floor():
+				velocity.y = JUMP_HEIGHT * stats["jump_mult"]
+			# walking
+
+			if abs(walk_check) > 0.175: 
+				if abs(velocity.x) < WALK_SPEED * stats["run_mult"]:
+					if is_on_floor():
+						velocity.x = lerpf(velocity.x, WALK_SPEED * sign(walk_check) * stats["run_mult"], move_drag)
+					else:
+						velocity.x = lerpf(velocity.x, WALK_SPEED * sign(walk_check) * stats["run_mult"], 0.05)
 				else:
-					velocity.x = lerpf(velocity.x, 0.0, 0.05)
+					velocity.x = lerpf(velocity.x, WALK_SPEED * sign(walk_check) * stats["run_mult"], 0.025)
+				dir = sign(walk_check)
 			else:
-				velocity.x = lerpf(velocity.x, 0.0, 0.025)
+				if abs(velocity.x) < WALK_SPEED:
+					if is_on_floor():
+						velocity.x = lerpf(velocity.x, 0.0, move_drag)
+					else:
+						velocity.x = lerpf(velocity.x, 0.0, 0.05)
+				else:
+					velocity.x = lerpf(velocity.x, 0.0, 0.025)
+	else:
+		velocity.x = lerpf(velocity.x, 0.0, move_drag)
+		walk_check = 0.0
+		inp_delay.stop()
+		inp_delay.start()
 
 	## SLINGSHOT
 	# position

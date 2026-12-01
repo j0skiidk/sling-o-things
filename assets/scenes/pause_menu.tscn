@@ -43,13 +43,18 @@ libraries/ = SubResource("AnimationLibrary_vl0uo")
 autoplay = &"appear"
 
 [node name="resume" parent="." unique_id=682567178 instance=ExtResource("1_hdmo1")]
-position = Vector2(0, -40)
+position = Vector2(0, -72)
 scale = Vector2(2, 2)
 function = "unpause"
 txt = "unpause"
 
 [node name="quit" parent="." unique_id=131301033 instance=ExtResource("1_hdmo1")]
-position = Vector2(0, 40)
+position = Vector2(0, 72)
 scale = Vector2(2, 2)
 function = "quit"
 txt = "quit"
+
+[node name="lobby" parent="." unique_id=360609411 instance=ExtResource("1_hdmo1")]
+scale = Vector2(2, 2)
+function = "lobby"
+txt = "back to lobby"

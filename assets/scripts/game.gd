@@ -31,10 +31,10 @@ var pm
 var pv_pl = preload("res://assets/scenes/points_view.tscn")
 var cur
 
-var goal_pts = 5
+var goal_pts = 2
 var winner : String
 
-var b_picks = 3
+var b_picks = 1
 var b_amt = 3
 
 var boon_list = {
@@ -219,14 +219,18 @@ func show_points():
 	t_pts.wait_time = 5
 	scene.add_child(t_pts)
 	t_pts.start()
-	t_pts.timeout.connect(next)
-
-func next():
-	for i in players:
-		if players[i]["points"] != goal_pts: new_scene("picker")
-		else: 
+	t_pts.timeout.connect(func():
+		var is_winner = false
+		for i in players:
+			if players[i]["points"] != goal_pts: is_winner = false
+			else: is_winner = true
+			
+		if is_winner:
 			reset_game()
 			new_scene("lobby")
+		else:
+			new_scene("picker")
+		)
 
 func get_players():
 	var p_list = []

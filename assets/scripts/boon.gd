@@ -27,7 +27,10 @@ func _process(delta: float) -> void:
 		$mesh.visible = true
 		$mesh/label.visible = true
 	
-	if b_int: global_position.x = lerp(global_position.x, -1000.0 + (2000.0 / Game.b_amt) * b_int, 0.35)
+	var vp_rect = get_viewport().get_visible_rect()
+	var vp_size = vp_rect.size * min(((Game.b_amt + 1)/10.0), 0.8)
+	if b_int != null: 
+		global_position.x = lerp(global_position.x, -vp_size.x/2 + (vp_size.x / (Game.b_amt - 1) * b_int), 0.35)
 	
 	is_touching = false
 	for i in get_overlapping_areas():

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://83fgpgv8gfh8" path="res://assets/sprites/pxl-plr.png" id="2_0fdbo"]
 
 [node name="pointsView" type="Node2D" unique_id=229932268]
+z_index = 2
 script = ExtResource("1_uypng")
 
 [node name="sprite" type="Node2D" parent="." unique_id=1439640570]
