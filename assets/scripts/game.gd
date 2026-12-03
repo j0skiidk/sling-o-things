@@ -30,6 +30,7 @@ var pm_pl = preload("res://assets/scenes/pause_menu.tscn")
 var pm
 var pv_pl = preload("res://assets/scenes/points_view.tscn")
 var cur
+var sc_pl = preload("res://assets/scenes/screen_change.tscn")
 
 var goal_pts = 2
 var winner : String
@@ -155,14 +156,30 @@ var def_stats = {
 	}
 }
 
-var scene
+var scene : 
+	set(n):
+		var sc = sc_pl.instantiate()
+		sc.dir = "exit"
+
+		var c : CanvasLayer = null
+		for i in get_tree().current_scene.get_children():
+			if i is CanvasLayer:
+				c = i
+
+		if c == null:
+			c = CanvasLayer.new()
+			get_tree().current_scene.add_child(c)
+		
+		if c:
+			c.add_child(sc)
+		
+		get_tree().paused = false
 
 func _process(_delta: float) -> void:
-	scene = get_tree().current_scene
 	
 	if !pause_delay:
 		pause_delay = Timer.new()
-		scene.add_child(pause_delay)
+		get_tree().current_scene.add_child(pause_delay)
 		pause_delay.wait_time = 1
 		pause_delay.one_shot = true
 		pause_delay.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -186,7 +203,7 @@ func _process(_delta: float) -> void:
 func end_round():
 	state = "ending"
 	timer_end = Timer.new()
-	scene.add_child(timer_end)
+	get_tree().current_scene.add_child(timer_end)
 	timer_end.name = "endTimer"
 	timer_end.one_shot = true
 	timer_end.wait_time = 3
@@ -202,7 +219,7 @@ func show_points():
 	
 	# find the canvas layer
 	var c : CanvasLayer
-	for i in scene.get_children():
+	for i in get_tree().current_scene.get_children():
 		if i is CanvasLayer:
 			c = i
 	
@@ -217,7 +234,7 @@ func show_points():
 	t_pts.name = "pointTimer"
 	t_pts.one_shot = true
 	t_pts.wait_time = 5
-	scene.add_child(t_pts)
+	get_tree().current_scene.add_child(t_pts)
 	t_pts.start()
 	t_pts.timeout.connect(func():
 		var is_winner = false
@@ -356,12 +373,23 @@ func add_boon(dti, boon):
 	# print(players[dti]["boons"])
 
 func new_scene(n: String):
-	if n == "match":
-		get_tree().change_scene_to_file("res://assets/scenes/world.tscn")
-	elif n == "picker":
-		get_tree().change_scene_to_file("res://assets/scenes/item_picker.tscn")
-	elif n == "lobby":
-		get_tree().change_scene_to_file("res://assets/scenes/lobby.tscn")
+	get_tree().paused = true
+	
+	var sc = sc_pl.instantiate()
+	sc.dir = "enter"
+	sc.next = n
+
+	var c : CanvasLayer = null
+	for i in get_tree().current_scene.get_children():
+		if i is CanvasLayer:
+			c = i
+
+	if c == null:
+		c = CanvasLayer.new()
+		get_tree().current_scene.add_child(c)
+	
+	if c:
+		c.add_child(sc)
 
 func pause(dti: String):
 	var c : CanvasLayer

@@ -9,6 +9,7 @@ var bgs = [
 @onready var music = $SotBattleMusic
 
 func _ready() -> void:
+	Game.scene = self
 	Game.state = "playing"
 
 	# set the stage

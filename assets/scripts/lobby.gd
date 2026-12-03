@@ -8,6 +8,7 @@ class_name Lobby
 var start_time : Timer = null
 
 func _ready() -> void:
+	Game.scene = self
 	Game.state = "lobby"
 	for i in Global.devices:
 		Global.new_player(i)
@@ -26,7 +27,7 @@ func _process(_delta: float) -> void:
 			start_time.wait_time = 3.0
 			start_time.one_shot = true
 			add_child(start_time)
-			start_time.timeout.connect(func(): get_tree().change_scene_to_file("res://assets/scenes/world.tscn"))
+			start_time.timeout.connect(Game.new_scene.bind("match"))
 	else:
 		if start_time and !start_time.is_stopped():
 			start_time.stop()

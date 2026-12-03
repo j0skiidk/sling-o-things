@@ -5,6 +5,7 @@ var boons = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Game.scene = self
 	Game.state = "picking"
 	
 	var bgs = [load("res://assets/sprites/bg_doodles.png"), load("res://assets/sprites/bg_stripes.png")]
