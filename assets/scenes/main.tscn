@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c82wndqycv5d7" path="res://assets/scripts/main.gd" id="1_kpi06"]
 [ext_resource type="PackedScene" uid="uid://yqgcgfegg1io" path="res://assets/scenes/cur_btn.tscn" id="1_mr7gh"]
 [ext_resource type="Texture2D" uid="uid://n3lr4xloq66u" path="res://assets/sprites/bg_stripes.png" id="2_dfgan"]
+[ext_resource type="Texture2D" uid="uid://b4khv5m6waw72" path="res://assets/sprites/title.png" id="4_sfrgt"]
 
 [node name="menu" type="Node2D" unique_id=1210275422 groups=["add_player"]]
 script = ExtResource("1_kpi06")
@@ -14,26 +15,31 @@ autoscroll = Vector2(32, 12)
 repeat_times = 8
 
 [node name="sky" type="Sprite2D" parent="skyPLX" unique_id=1872119646]
-modulate = Color(0.46544576, 0.39170167, 0.72017664, 1)
+modulate = Color(1.19042, 0.48402467, 0.51248896, 1)
 scale = Vector2(2, 2)
 texture = ExtResource("2_dfgan")
 
 [node name="cam2D" type="Camera2D" parent="." unique_id=887029011 groups=["camera"]]
 
 [node name="button" parent="." unique_id=288817247 instance=ExtResource("1_mr7gh")]
-position = Vector2(0, -56)
+position = Vector2(0, 86)
 scale = Vector2(3, 3)
 function = "lobby"
 txt = "[b][i][wave]play"
 
 [node name="button3" parent="." unique_id=682567178 instance=ExtResource("1_mr7gh")]
-position = Vector2(0, 56)
+position = Vector2(0, 198)
 scale = Vector2(3, 3)
 function = "quit"
 txt = "[b][i]quit"
 
 [node name="button2" parent="." unique_id=317110611 instance=ExtResource("1_mr7gh")]
-position = Vector2(-498, -278)
+position = Vector2(-498, -368)
 scale = Vector2(2, 2)
 function = "start"
 txt = "[i][wave]start (temp)"
+
+[node name="title" type="Sprite2D" parent="." unique_id=1352975172]
+position = Vector2(1, -129)
+scale = Vector2(3, 3)
+texture = ExtResource("4_sfrgt")

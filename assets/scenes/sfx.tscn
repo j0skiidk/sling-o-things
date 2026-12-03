@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cufyaysmf3axx"]
+
+[ext_resource type="Script" uid="uid://1hfrhxmh7qwh" path="res://sfx.gd" id="1_gt3m8"]
+[ext_resource type="AudioStream" uid="uid://b0ytadl4p345q" path="res://assets/sounds/grenade-explosion.mp3" id="2_fybh7"]
+
+[node name="SFX" type="Node" unique_id=1028512418]
+process_mode = 3
+script = ExtResource("1_gt3m8")
+
+[node name="GrenadeExplosion" type="AudioStreamPlayer" parent="." unique_id=1041212219]
+stream = ExtResource("2_fybh7")
+volume_db = -15.0

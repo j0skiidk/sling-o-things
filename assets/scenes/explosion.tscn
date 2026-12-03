@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://b3josnvk57vg2"]
+
+[ext_resource type="Script" uid="uid://bq8n4uujnrhg4" path="res://assets/scripts/explosion.gd" id="1_75x3p"]
+[ext_resource type="Texture2D" uid="uid://dssa3qchjppve" path="res://assets/sprites/mini-boom.png" id="2_knj0n"]
+[ext_resource type="Texture2D" uid="uid://dwnj07yjuef37" path="res://assets/sprites/explosion.png" id="3_fuykc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n824q"]
+radius = 64.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukcmd"]
+atlas = ExtResource("3_fuykc")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nd1nj"]
+atlas = ExtResource("3_fuykc")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gea64"]
+atlas = ExtResource("3_fuykc")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbq6k"]
+atlas = ExtResource("3_fuykc")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n824q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ukcmd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nd1nj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gea64")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hbq6k")
+}],
+"loop": 0,
+"name": &"boom",
+"speed": 15.0
+}]
+
+[node name="explosion" type="Area2D" unique_id=1414366662]
+script = ExtResource("1_75x3p")
+
+[node name="collision" type="CollisionShape2D" parent="." unique_id=607411290]
+shape = SubResource("CircleShape2D_n824q")
+
+[node name="cpuParticles" type="CPUParticles2D" parent="." unique_id=2072287390]
+emitting = false
+amount = 20
+texture = ExtResource("2_knj0n")
+lifetime = 1.5
+one_shot = true
+explosiveness = 0.75
+local_coords = true
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 150)
+initial_velocity_min = 50.0
+initial_velocity_max = 250.0
+angular_velocity_min = -30.0
+angular_velocity_max = 30.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.5
+scale_amount_max = 3.0
+
+[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1131961028]
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_n824q")
+animation = &"boom"
+autoplay = "boom"

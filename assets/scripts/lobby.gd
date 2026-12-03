@@ -9,6 +9,9 @@ var start_time : Timer = null
 
 func _ready() -> void:
 	Game.scene = self
+	if Game.state == "playing":
+		Music.stream = load("res://assets/sounds/sot_menu.mp3")
+		Music.play()
 	Game.state = "lobby"
 	for i in Global.devices:
 		Global.new_player(i)

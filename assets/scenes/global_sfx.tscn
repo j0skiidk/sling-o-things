@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://cw1e8rfemf1ja"]
+
+[node name="globalSFX" type="AudioStreamPlayer" unique_id=440169306]

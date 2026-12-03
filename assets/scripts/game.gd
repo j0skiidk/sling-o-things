@@ -32,11 +32,10 @@ var pv_pl = preload("res://assets/scenes/points_view.tscn")
 var cur
 var sc_pl = preload("res://assets/scenes/screen_change.tscn")
 
-var goal_pts = 2
 var winner : String
-
-var b_picks = 1
+var goal_pts = 5
 var b_amt = 3
+var b_picks = 2
 
 var boon_list = {
 	"p-wng" : { # +1 run
@@ -98,7 +97,7 @@ var boon_list = {
 	"b-grv" : { # ! (tog) bullet gravity
 		"name" : "newton's bruised apple?",
 		"desc": "wait... wasn't this supposed to fall down?",
-		"stats": {"gravity": {"type": "b", "val": false},}, 
+		"stats": {"gravity": {"type": "b", "val": false, "op": "!"},}, 
 		"conf": ["b-grv"],
 		"img" : "res://assets/sprites/boon-icons/b_apple.png",
 		},
@@ -128,6 +127,16 @@ var boon_list = {
 		"img": "res://assets/sprites/boon-icons/b_poison.png",
 		"conf": ["b-amt"],
 		},
+	"e-tnt" : { # poison fx
+		"name" : "kaboom",
+		"desc": "yes rico, kaboom.",
+		"stats": {
+			"explosion": {"type": "e", "val": 1, "op": "+"},
+			"spread": {"type": "b", "val": 5, "op": "+"},
+			"bouncy": {"type": "b", "val": false, "op": "="},
+			"time_charge": {"type": "b", "val": 1/.8, "op": "*"},},
+		"img": "res://assets/sprites/boon-icons/b_tnt.png",
+		},
 }
 
 var def_stats = {
@@ -142,10 +151,7 @@ var def_stats = {
 	},
 	"b" : {
 		"gravity" = true,
-		"bouncy" = {
-			"is_bouncy" = true,
-			"amt" = -1
-		},
+		"bouncy" = true,
 		"amt" = 1,
 		"spread" = 15,
 		"time_charge" = 0.5,
@@ -153,6 +159,7 @@ var def_stats = {
 	},
 	"e" : {
 		"poison" = 0.0,
+		"explosion" = 0,
 	}
 }
 
@@ -174,6 +181,12 @@ var scene :
 			c.add_child(sc)
 		
 		get_tree().paused = false
+		
+		Music.pitch_scale = 1.0
+		
+		if SFX.looped.size() > 0:
+			for i in SFX.looped:
+				SFX.stop_sound(i)
 
 func _process(_delta: float) -> void:
 	
@@ -312,65 +325,58 @@ func kill_player(dti: String):
 		plrs_dead.append(dti)
 		plrs_alive.erase(dti)
 
-func add_boon(dti, boon):
+func add_boon(dti, boon): # keep your original func signature
 	# make sure the boon and player exist
 	if !players.has(dti) or !boon_list.has(boon):
 		push_warning("bad boon: %s for %s" % [boon, dti])
 		return
-	
-	var e = boon_list[boon] # specific boon directory 
-	# print("player " + dti + " just got boon \"" + boon + "\". " + e["stat"] + " = " + str(p_stat))
-	
-	for i in e["stats"]:
-		var type = e["stats"][i]["type"]
-		var p_stats = players[dti]["stats"][type][i] # player stat address based on boon
-		# check for boon conflicts
-		var has_conf = false
-		if e.has("conf"):
-			# print(boon + " has conflict (" + e["conf"] + ")")
-			for j in players[dti]["boons"]:
-				if e["conf"].has(j) and boon_list[j]["stats"].has(i):
-					has_conf = true
-					if e["stats"][i]["val"] is int or e["stats"][i]["val"] is float:
-						if e["stats"][i]["op"] == "+":
-							if round(players[dti]["stats"][type][i] - boon_list[j]["stats"][i]["val"]) >= 0:
-								players[dti]["stats"][type][i] -= boon_list[j]["stats"][i]["val"]
-						if e["stats"][i]["op"] == "*":
-							players[dti]["stats"][type][i] *= 1/snappedf(boon_list[j]["stats"][i]["val"], 0.01)
-						if e["stats"][i]["op"] == "=":
-							players[dti]["stats"][type][i] *= 1/snappedf(boon_list[j]["stats"][i]["val"], 0.01)
-					elif e["stats"][i]["val"] is bool:
-						if e["stats"][i]["val"] == false:
-							players[dti]["stats"][type][i] = e["stats"][i]["val"]
-							print(boon + " is now " + str(p_stats))
-					players[dti]["boons"].erase(j)
-					# print(players[dti]["boons"])
-					print("player " + dti + " [" + i + "] = " + str(players[dti]["stats"][type][i]) + " <- (" + str(p_stats) + ")")
-			if has_conf: return
 
-		# check what type of boon is being added + change the value
-		if e["stats"][i]["val"] is int or e["stats"][i]["val"] is float:
-			# p_stat += e["val"]
-			if e["stats"][i]["op"] == "+":
-				if round(players[dti]["stats"][type][i] + e["stats"][i]["val"]) >= 0:
-					players[dti]["stats"][type][i] += e["stats"][i]["val"]
-			elif e["stats"][i]["op"] == "*":
-				players[dti]["stats"][type][i] *= snappedf(e["stats"][i]["val"], 0.01)
-			elif e["stats"][i]["op"] == "=":
-				players[dti]["stats"][type][i] = e["stats"][i]["val"]
-		elif e["stats"][i]["val"] is bool:
-			if e["stats"][i]["val"] == false:
-				players[dti]["stats"][type][i] = !players[dti]["stats"][type][i]
-			else:
-				players[dti]["stats"][type][i] = true
-		elif e["val"] is Array:
-			for j in e["stats"][i]["val"]:
-				players[dti]["stats"][type][i].append(j)
-		print("player " + dti + " [" + i + "] = " + str(players[dti]["stats"][type][i]) + " <- (" + str(p_stats) + ")")
-	
-	# add the boon
-	players[dti]["boons"].append(boon)
-	# print(players[dti]["boons"])
+	var p = players[dti]
+	var new_conf = boon_list[boon].get("conf", [])
+
+	# keep only the boons that don't conflict (checked in both directions)
+	var kept = []
+	for old in p["boons"]:
+		if new_conf.has(old) or boon_list[old].get("conf", []).has(boon):
+			print("player %s lost boon %s (conflicts with %s)" % [dti, old, boon])
+		else:
+			kept.append(old)
+
+	kept.append(boon)
+	p["boons"] = kept
+	rebuild_stats(dti)
+
+func rebuild_stats(dti):
+	var p = players[dti]
+	p["stats"] = def_stats.duplicate(true)
+
+	for b in p["boons"]:
+		for stat_name in boon_list[b]["stats"]:
+			apply_stat(p["stats"], stat_name, boon_list[b]["stats"][stat_name])
+
+	print("player %s stats: %s" % [dti, p["stats"]])
+
+func apply_stat(stats, stat_name, data):
+	var type = data["type"]
+	var val = data["val"]
+
+	if val is int or val is float:
+		match data["op"]:
+			"+":
+				if round(stats[type][stat_name] + val) >= 0:
+					stats[type][stat_name] += val
+			"*":
+				stats[type][stat_name] *= snappedf(val, 0.01)
+			"=":
+				stats[type][stat_name] = val
+	elif val is bool:
+		match data["op"]:
+			"=":
+				stats[type][stat_name] = val
+			"!":
+				stats[type][stat_name] = !stats[type][stat_name]
+	elif val is Array:
+		stats[type][stat_name].append_array(val)
 
 func new_scene(n: String):
 	get_tree().paused = true
@@ -393,7 +399,7 @@ func new_scene(n: String):
 
 func pause(dti: String):
 	var c : CanvasLayer
-	for i in scene.get_children():
+	for i in get_tree().current_scene.get_children():
 		if i is CanvasLayer:
 			c = i
 	

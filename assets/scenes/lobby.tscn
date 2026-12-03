@@ -8,7 +8,6 @@
 [ext_resource type="Script" uid="uid://sms4ak3cbquf" path="res://assets/scripts/game_setter.gd" id="6_6ddyr"]
 [ext_resource type="Script" uid="uid://b0fnorc0y7xik" path="res://assets/scripts/g_settings.gd" id="7_q8pmi"]
 [ext_resource type="Script" uid="uid://dqiwq81ie2fhy" path="res://assets/scripts/ready_box.gd" id="8_g4tfb"]
-[ext_resource type="AudioStream" uid="uid://dc7fsu6f8v135" path="res://assets/sounds/sot_menu.mp3" id="8_mh50d"]
 [ext_resource type="Script" uid="uid://dcgkfpbq2lbc3" path="res://assets/scripts/cur_btn.gd" id="8_pn6mt"]
 [ext_resource type="Theme" uid="uid://r7uxcf87xv3s" path="res://assets/fonts/main-theme.tres" id="9_6ddyr"]
 [ext_resource type="Texture2D" uid="uid://0y2s2p3bgcoq" path="res://assets/sprites/btn_bg.png" id="9_dsq77"]
@@ -633,7 +632,3 @@ vertical_alignment = 1
 
 [node name="canvas" type="CanvasLayer" parent="." unique_id=2119956395 groups=["canvas"]]
 process_mode = 3
-
-[node name="SotMenu" type="AudioStreamPlayer" parent="." unique_id=1187562036]
-stream = ExtResource("8_mh50d")
-autoplay = true

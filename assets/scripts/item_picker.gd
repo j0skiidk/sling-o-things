@@ -7,6 +7,8 @@ var boons = []
 func _ready() -> void:
 	Game.scene = self
 	Game.state = "picking"
+	Music.stream = load("res://assets/sounds/sot_menu.mp3")
+	Music.play()
 	
 	var bgs = [load("res://assets/sprites/bg_doodles.png"), load("res://assets/sprites/bg_stripes.png")]
 	$bgPLX/bg.texture = bgs[randi_range(0, bgs.size() - 1)]

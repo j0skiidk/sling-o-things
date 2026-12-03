@@ -4,6 +4,9 @@ class_name Cursor
 @onready var cl_time = $clickDelay
 var anim_p : AnimationPlayer
 
+var ar_pl = preload("res://assets/scenes/arrow.tscn")
+var ar
+
 var profile : String
 var dti : String
 var dt : String
@@ -94,8 +97,10 @@ func _process(delta: float) -> void:
 					break
 			if hovered:
 				if !hovered.is_in_group("boon"):
+					SFX.play_sound("res://assets/sounds/Pickup18.wav")
 					hovered.trigger(dti)
 				else:
+					SFX.play_sound("res://assets/sounds/blip.wav")
 					hovered.trigger(dti)
 							# print(dti + " used boon")
 			

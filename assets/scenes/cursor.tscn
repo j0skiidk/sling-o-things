@@ -54,6 +54,10 @@ _data = {
 process_mode = 3
 script = ExtResource("1_18h5y")
 
+[node name="onScreen" type="VisibleOnScreenNotifier2D" parent="." unique_id=721850994]
+position = Vector2(8, 8)
+rect = Rect2(-8, -8, 48, 48)
+
 [node name="area" type="Area2D" parent="." unique_id=1728294742 groups=["cursor"]]
 process_mode = 3
 collision_layer = 16

@@ -10,10 +10,13 @@ var rom : float
 @onready var time_fade = $fadeTimer
 @onready var sprite = $sprite
 @onready var hit_box = $hitBox
+@onready var rc_floor = $floorCast
 
 var who : Player
 var shot = false
 var has_hit = false
+var shot_clock : Timer
+var decay = false
 
 var stats
 var fx = []
@@ -25,12 +28,21 @@ var grav : bool
 var is_bouncy : bool
 var b_amt : int
 
+var on_floor = false:
+	set(n): 
+		if n == true: if !is_bouncy: destroy()
+
 var scaling = true
 @onready var init_size = scale.x
 
 func _ready() -> void:
 	continuous_cd = RigidBody2D.CCD_MODE_CAST_RAY
 	freeze = true
+	
+	shot_clock = Timer.new()
+	shot_clock.one_shot = true
+	shot_clock.wait_time = 0.05
+	add_child(shot_clock)
 
 func _physics_process(_delta: float) -> void:
 	if who:
@@ -39,7 +51,7 @@ func _physics_process(_delta: float) -> void:
 			modulate = Color("afafafc8")
 
 	if not freeze:
-		if not (hit_box.has_overlapping_areas() or hit_box.has_overlapping_bodies()):
+		if !on_floor and shot_clock.is_stopped():
 			shot = true
 			time_fade.stop()
 
@@ -56,8 +68,27 @@ func _physics_process(_delta: float) -> void:
 	## FUNCTIONALITY
 	if grav: gravity_scale = lerp(gravity_scale, 1.2, 0.1)
 	rom = linear_velocity.angle()
+	
+	## FLOOR BOUNCIES
+	if shot and shot_clock.is_stopped() and rc_floor.is_colliding():
+		if on_floor != true: on_floor = true
+	else:
+		if on_floor != false: on_floor = false
+
+	## FADE AWAY
+	# gray out
+	if time_life.time_left / time_life.wait_time < 0.3:
+		if shot and !decay: 
+			shot = false
+			modulate = Color("gray")
+	
+	# decay
+	if decay:
+		modulate.a = lerp(modulate.a, 0.0, 0.05)
+		if modulate.a < 0.1: destroy()
 
 func shoot(ang, spd):
+	if shot_clock: shot_clock.start()
 	var d = Vector2 (cos(ang), sin(ang))
 	rom = ang
 	freeze = false
@@ -67,10 +98,9 @@ func shoot(ang, spd):
 
 	if stats:
 		grav = stats["b"]["gravity"]
-		is_bouncy = stats["b"]["bouncy"]["is_bouncy"]
-		b_amt = stats["b"]["bouncy"]["amt"]
+		is_bouncy = stats["b"]["bouncy"]
 		dmg = stats["p"]["dmg"]
-		fx = stats
+		fx = stats["e"]
 	else:
 		grav = true
 		is_bouncy = true
@@ -89,10 +119,13 @@ func shoot(ang, spd):
 	apply_central_impulse(d * spd * max_speed)
 	time_life.start()
 
-func _on_lifetime_timeout() -> void:
-	queue_free()
-
 func destroy():
+	if stats and stats["e"]["explosion"] > 0 and who and Game.plrs_alive.has(who.dti):
+		var ex_pl = preload("res://assets/scenes/explosion.tscn")
+		var ex = ex_pl.instantiate()
+		ex.who = who
+		get_tree().current_scene.add_child.call_deferred(ex)
+		ex.global_position = global_position
 	var dust : CPUParticles2D
 	dust = dust_pl.instantiate()
 	get_tree().current_scene.add_child(dust)
@@ -125,11 +158,7 @@ func on_hb_body_entered(body: Node2D) -> void:
 		# check for any floors or walls
 		elif body.is_in_group("solid"):
 			# bounce count down
-			if is_bouncy and b_amt > -1:
-				if b_amt == 0: is_bouncy = false
-				elif b_amt > 0: b_amt -= 1
-			if time_fade.is_stopped(): time_fade.start()
-
+			if !is_bouncy: destroy()
 
 func on_hb_area_entered(area: Area2D) -> void:
 	# make sure the bullet is shot
@@ -145,7 +174,5 @@ func on_hb_area_entered(area: Area2D) -> void:
 			destroy()
 			area.on_hit(who.dti)
 
-
-func _on_fade_timer_timeout() -> void:
-	shot = false
-	sprite.modulate = Color(0.252, 0.252, 0.252, 1.0)
+func _on_lifetime_timeout() -> void:
+	decay = true

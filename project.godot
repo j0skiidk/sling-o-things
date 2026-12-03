@@ -23,6 +23,8 @@ config/icon="res://icon.svg"
 
 Global="*res://assets/scripts/global.gd"
 Game="*uid://bquj60viqew4v"
+Music="*uid://bfpreaaqay314"
+SFX="*uid://cufyaysmf3axx"
 
 [display]
 

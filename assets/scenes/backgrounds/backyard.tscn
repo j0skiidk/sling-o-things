@@ -19,12 +19,27 @@ script = ExtResource("1_mgonn")
 position = Vector2(0, -384)
 shape = SubResource("RectangleShape2D_n824q")
 
+[node name="skyPLX2" type="Parallax2D" parent="." unique_id=1282045944]
+scroll_scale = Vector2(0.65, 0.65)
+scroll_offset = Vector2(0, -384)
+repeat_size = Vector2(768, 768)
+autoscroll = Vector2(8, 0)
+repeat_times = 6
+
+[node name="ColorRect" type="ColorRect" parent="skyPLX2" unique_id=574513843]
+offset_left = -384.0
+offset_top = -384.0
+offset_right = 384.0
+offset_bottom = 384.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+color = Color(0.35686275, 0.43137255, 0.88235295, 1)
+
 [node name="skyPLX" type="Parallax2D" parent="." unique_id=995716753]
 scroll_scale = Vector2(0.65, 0.65)
 scroll_offset = Vector2(0, -384)
 repeat_size = Vector2(768, 0)
 autoscroll = Vector2(8, 0)
-repeat_times = 5
+repeat_times = 6
 
 [node name="sky" type="Sprite2D" parent="skyPLX" unique_id=994246667]
 scale = Vector2(3, 3)

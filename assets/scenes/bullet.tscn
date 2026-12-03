@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bkkxovh6khk6q" path="res://assets/scripts/bullet.gd" id="1_bnlrb"]
 [ext_resource type="Texture2D" uid="uid://b5ru5aqm82l2o" path="res://assets/sprites/pellet.png" id="2_8hx1n"]
+[ext_resource type="AudioStream" uid="uid://du52hp4lwgtuo" path="res://assets/sounds/deltarune-explosion.mp3" id="3_0t1ha"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8hx1n"]
 friction = 0.0
@@ -44,6 +45,13 @@ collision_priority = 1.1
 
 [node name="collision" type="CollisionShape2D" parent="hitBox" unique_id=469620014]
 shape = SubResource("CircleShape2D_0t1ha")
+
+[node name="floorCast" type="RayCast2D" parent="." unique_id=488529370]
+target_position = Vector2(0, 24)
+collision_mask = 8
+
+[node name="DeltaruneExplosion" type="AudioStreamPlayer" parent="." unique_id=1963221690]
+stream = ExtResource("3_0t1ha")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="lifetimeTimer" to="." method="_on_lifetime_timeout"]

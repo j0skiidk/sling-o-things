@@ -191,8 +191,13 @@ func _physics_process(_delta: float) -> void:
 			# jumping
 			if jump_check and is_on_floor():
 				velocity.y = JUMP_HEIGHT * stats["jump_mult"]
-			# walking
 
+				SFX.play_sound(
+					"res://assets/sounds/whoosh-jump.mp3", 
+					randf_range(0.75, 1.25) / stats["p_size"], 
+					false)
+
+			# walking
 			if abs(walk_check) > 0.175: 
 				if abs(velocity.x) < WALK_SPEED * stats["run_mult"]:
 					if is_on_floor():
@@ -221,7 +226,18 @@ func _physics_process(_delta: float) -> void:
 	if ss:
 		ss.position = lerp(ss.position, hold_off, 0.5)
 	# aiming
+	
+	
 	if aim_check:
+		# start sound
+		if !SFX.looped.has("str_" + dti):
+			SFX.play_sound(
+				"res://assets/sounds/stretching-rubber.mp3", 
+				randf_range(0.75, 1.25) / stats["p_size"], 
+				true,
+				0.0,
+				"str_" + dti)
+		
 		# make the visual aid visible
 		aim_node.visible = true
 		# create a bullet
@@ -273,11 +289,18 @@ func _physics_process(_delta: float) -> void:
 				aim_ang = hold_off.angle()
 		vis_aim["cast"].target_position = lerp(vis_aim["cast"].target_position, hold_off * 50, aim_drag)
 	else:
+		SFX.stop_sound("str_" + dti)
 		if mrk_aim:
 			mrk_aim.queue_free()
 			mrk_aim = null
 			hold_off = Vector2(0,0)
 		if is_aiming and aim_dist > 32 and chrg_mult > 0.85:
+			# make sound
+			SFX.play_sound(
+				"res://assets/sounds/roblox-slingshot.mp3", 
+				randf_range(0.75, 1.25) / stats["p_size"], 
+				false)
+			
 			shoot(aim_ang, aim_dist/pull_dist * chrg_mult)
 			velocity += Vector2.LEFT.rotated(aim_ang) * aim_dist/pull_dist * chrg_mult * Game.players[dti]["stats"]["p"]["recoil"] * Game.players[dti]["stats"]["b"]["amt"] * 50
 			aim_ang = 0.0
@@ -371,18 +394,38 @@ func _physics_process(_delta: float) -> void:
 	else:
 		ui_nam.text = n_pf + profile
 
+	var txt_color : Color
+	var out_color : Color
+	var txt_fx : String
+
 	#set damage%
 	var p_pf : String
 	if dmg_per < 25: 
-		p_pf = "[color=\"ffffffff\"][outline_color=\"black\"][outline_size=6]"
+		txt_color = Color("ffffffff")
+		out_color = Color("black")
 	elif dmg_per < 50: 
-		p_pf = "[i][color=\"d96c6cff\"][outline_color=\"d93636ff\"][outline_size=6]"
+		txt_color = Color("d96c6cff")
+		out_color = Color("d93636ff")
+		txt_fx = "[i]"
 	elif dmg_per < 100: 
-		p_pf = "[wave][color=\"d93636ff\"][outline_color=\"801313ff\"][outline_size=6]"
+		txt_color = Color("d93636ff")
+		out_color = Color("801313ff")
+		txt_fx = "[wave]"
 	elif dmg_per < 150: 
-		p_pf = "[b][shake][color=\"801313ff\"][outline_color=\"ffffffff\"][outline_size=16]"
+		txt_color = Color("801313ff")
+		out_color = Color("ffffffff")
+		txt_fx = "[b][shake]"
 	else: 
-		p_pf = "[i][b][shake][wave][color=\"590d0dff\"][outline_color=\"ffffffff\"][outline_size=16]"
+		txt_color = Color("590d0dff")
+		out_color = Color("ffffffff")
+		txt_fx = "[i][b][shake][wave]"
+	
+	if dmg_tick.has("poison"):
+		txt_color = txt_color.lerp(Color("5f8322ff"), 0.8)
+		out_color = out_color.lerp(Color("5f8322ff"), 0.8)
+		if "[shake]" not in txt_fx: txt_fx += "[shake]"
+	
+	p_pf = txt_fx + "[color=\"" + txt_color.to_html() + "\"][outline_color=\"" + out_color.to_html() + "\"][outline_size=6]"
 	ui_per.text = "[font_size=48]" + p_pf + str(dmg_per) + "%"
 
 	## ANIMATIONS
@@ -440,7 +483,7 @@ func shoot(ang, dist):
 	if amt <= 1:
 		var b = bu
 		bu = null
-		b.global_position = global_position + hold_off
+		b.global_position = global_position - hold_off
 		
 		var s = deg_to_rad(randf_range(-spr, spr))
 		b.shoot(ang + s, dist)
@@ -455,7 +498,7 @@ func shoot(ang, dist):
 			b.who = get_node(".")
 			bu_array.append(b) 
 		for i in range(bu_array.size()):
-			bu_array[i].global_position = global_position + hold_off
+			bu_array[i].global_position = global_position - hold_off
 			
 			var s = deg_to_rad(randf_range(-spr, spr))
 			var off = deg_to_rad(-(spr * (amt - 1))/2 + (spr * i))
@@ -463,6 +506,11 @@ func shoot(ang, dist):
 
 func on_hurt(dmg):
 	dmg_per += roundi(dmg)
+	
+	SFX.play_sound(
+		"res://assets/sounds/weapon-ball-dagger-hit-sound-effect.mp3", 
+		stats["p_size"], 
+		false)
 
 func knockback(ang, spd):
 	var dir_vec = Vector2(cos(ang), sin(ang))
