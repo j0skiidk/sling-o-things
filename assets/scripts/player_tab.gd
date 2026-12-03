@@ -16,8 +16,12 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	## TEXT
-	if profile and profile != "default":
-		$RichTextLabel.text = "[font_size=24][b]   " + profile
+	if profile:
+		if profile != "default":
+			$RichTextLabel.text = "[font_size=24][b]   " + profile
+		else:
+			$RichTextLabel.text = "[font_size=24][b]   P" + str(plr_int + 1)
+	
 	
 	# getting # of players
 	plr_count = Global.devices.size()
@@ -34,7 +38,7 @@ func _physics_process(_delta: float) -> void:
 	global_position.y = lerp(global_position.y, cam.get_target_position().y + cam_size.y/2 - size.y, 0.25)
 
 	## COLOR
-	var c = Global.plr_colors[plr_int]
+	var c = Global.plr_colors[plr_int % (Global.plr_colors.size() - 1)]
 	$NinePatchRect.modulate = c
 	# if the bg is light...
 	if c.get_luminance() > .6: 

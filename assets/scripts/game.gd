@@ -168,6 +168,8 @@ var scene :
 		var sc = sc_pl.instantiate()
 		sc.dir = "exit"
 
+		winner = ""
+
 		var c : CanvasLayer = null
 		for i in get_tree().current_scene.get_children():
 			if i is CanvasLayer:
@@ -250,12 +252,11 @@ func show_points():
 	get_tree().current_scene.add_child(t_pts)
 	t_pts.start()
 	t_pts.timeout.connect(func():
-		var is_winner = false
+		var win = false
 		for i in players:
-			if players[i]["points"] != goal_pts: is_winner = false
-			else: is_winner = true
+			if players[i]["points"] >= goal_pts: win = true
 			
-		if is_winner:
+		if win:
 			reset_game()
 			new_scene("lobby")
 		else:
@@ -309,6 +310,11 @@ func remove_player(dti : String):
 		plrs_alive.erase(dti)
 	if plrs_dead.has("dti"):
 		plrs_dead.erase(dti)
+
+func remove_cursor(dti : String):
+	if players.has("dti"):
+		find_cursor(dti).queue_free()
+		players.erase(dti)
 
 func reset_living():
 	for i in players:

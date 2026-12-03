@@ -12,7 +12,7 @@ func _ready() -> void:
 		var mat = ShaderMaterial.new()
 		mat.shader = load("res://assets/shaders/player.gdshader").duplicate()
 		spr.material = mat
-		spr.material.set_shader_parameter("shift_amount", Global.plr_colors[plr_int].h * 360)
+		spr.material.set_shader_parameter("shift_amount", Global.plr_colors[plr_int % Global.plr_colors.size()].h * 360)
 	
 	for i in Game.players[dti]["boons"]:
 		if Game.boon_list[i].has("img"):

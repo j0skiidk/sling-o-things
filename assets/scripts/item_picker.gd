@@ -14,10 +14,11 @@ func _ready() -> void:
 	$bgPLX/bg.texture = bgs[randi_range(0, bgs.size() - 1)]
 	
 	var p = 0
-	for i in Game.players:
-		if i == Game.winner:
-			$bgPLX/bg.modulate = Global.plr_colors[p]
-		p += 1
+	if Game.winner:
+		for i in Game.players:
+			if i == Game.winner:
+				$bgPLX/bg.modulate = Global.plr_colors[p % (Global.plr_colors.size() - 1)]
+			p += 1
 	
 	for i in Game.plrs_dead:
 		Global.new_cursor(i)

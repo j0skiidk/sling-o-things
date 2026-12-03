@@ -10,7 +10,7 @@ var dt : String
 var di : int
 
 const WALK_SPEED = 350.0
-const JUMP_HEIGHT = -350.0
+const JUMP_HEIGHT = -400.0
 const GRAVITY = 15.0
 const WALK_DRAG = 0.15
 const IDLE_DRAG = 0.25
@@ -123,7 +123,7 @@ func _ready() -> void:
 		var mat = ShaderMaterial.new()
 		mat.shader = preload("res://assets/shaders/player.gdshader").duplicate()
 		model.material = mat
-		model.material.set_shader_parameter("shift_amount", Global.plr_colors[plr_int].h * 360)
+		model.material.set_shader_parameter("shift_amount", Global.plr_colors[plr_int % (Global.plr_colors.size() - 1)].h * 360)
 	
 	# leg states
 	leg_states = {
@@ -276,8 +276,8 @@ func _physics_process(_delta: float) -> void:
 				scene.add_child(vis_aim["mline"])
 				vis_aim["mx"].global_position = mrk_aim.global_position
 				vis_aim["mline"].set_point_position(0, mrk_aim.global_position)
-				vis_aim["mx"].modulate = Global.plr_colors[plr_int]
-				vis_aim["mline"].modulate = Global.plr_colors[plr_int]
+				vis_aim["mx"].modulate = Global.plr_colors[plr_int % (Global.plr_colors.size() - 1)]
+				vis_aim["mline"].modulate = Global.plr_colors[plr_int % (Global.plr_colors.size() - 1)]
 				if not is_aiming: is_aiming = true
 			else:
 				var dist = (mrk_aim.global_position - get_global_mouse_position())/5
@@ -322,8 +322,8 @@ func _physics_process(_delta: float) -> void:
 		vis_aim["line"].set_point_position(1, hold_off * 3 * chrg_mult)
 	
 	if chrg_mult > 0.85 and aim_dist > 32:
-		vis_aim["x"].modulate = Global.plr_colors[plr_int]
-		vis_aim["line"].modulate = Global.plr_colors[plr_int]
+		vis_aim["x"].modulate = Global.plr_colors[plr_int % (Global.plr_colors.size() - 1)]
+		vis_aim["line"].modulate = Global.plr_colors[plr_int % (Global.plr_colors.size() - 1)]
 	else:
 		vis_aim["x"].modulate = Color("ffffffff")
 		vis_aim["line"].modulate = Color("ffffffff")
@@ -373,6 +373,11 @@ func _physics_process(_delta: float) -> void:
 	if Game.state == "lobby":
 		ui_per.visible = false
 		dmg_per = 25
+		var back_check = false
+		if dt == "joy": back_check = Input.is_joy_button_pressed(di, Global.profile_list["ui"]["joy"]["back"])
+		elif dt == "kb": back_check = Input.is_key_pressed(Global.profile_list["ui"]["kb"]["back"])
+		if back_check and !Game.find_cursor(dti):
+			Game.remove_player(dti)
 
 	## ARENA
 	# print(in_arena)
@@ -384,7 +389,7 @@ func _physics_process(_delta: float) -> void:
 		# print("player " + dti + " is outside the arena")
 
 	## PLAYER UI
-	var plr_col = Global.plr_colors[plr_int]
+	var plr_col = Global.plr_colors[plr_int % (Global.plr_colors.size() - 1)]
 	var plr_cold = plr_col.lerp(Color("000000ff"), 0.75)
 	var n_pf = "[b][font_size=24][color=\"" + plr_col.to_html() + "\"][outline_color=\"" + plr_cold.to_html() + "\"][outline_size=6]"
 	
@@ -515,7 +520,9 @@ func on_hurt(dmg):
 func knockback(ang, spd):
 	var dir_vec = Vector2(cos(ang), sin(ang))
 	var mult = dmg_per * 20 * spd
-	velocity += dir_vec * mult / (stats["grav_mult"] * 2)
+	var vert : Vector2
+	if is_on_floor(): vert = Vector2(0, -100)
+	velocity += (dir_vec * mult / (stats["grav_mult"] * 2)) + vert
 
 func arena_fallout():
 	# print("P" + str(plr_int + 1) + ": \"im ded\"")
