@@ -31,7 +31,7 @@ txt = "[b][i][wave]play"
 position = Vector2(0, 198)
 scale = Vector2(3, 3)
 function = "quit"
-txt = "[b][i][wave]quit"
+txt = "[b][i]quit"
 
 [node name="button2" parent="." unique_id=317110611 instance=ExtResource("1_mr7gh")]
 position = Vector2(-498, -368)

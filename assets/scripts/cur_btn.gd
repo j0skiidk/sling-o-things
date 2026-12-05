@@ -9,9 +9,6 @@ var t_list = {
 	"lobby": func(): 
 		Game.reset_game()
 		Game.new_scene("lobby"),
-	"menu": func(): 
-		Game.reset_game()
-		Game.new_scene("menu"),
 	"start": func(): Game.new_scene("match"),
 	"unpause": func(): Game.unpause(Game.paused_by),
 	"quit": func(): get_tree().quit(),
@@ -21,7 +18,7 @@ var t_list = {
 				i.queue_free(),
 	"ba+": func(): if Game.b_amt < 10: Game.b_amt += 1,
 	"ba-": func(): if Game.b_amt > 2: Game.b_amt -= 1,
-	"bp+": func(): Game.b_picks += 1,
+	"bp+": func(): if Game.b_picks < 5: Game.b_picks += 1,
 	"bp-": func(): if Game.b_picks > 1: Game.b_picks -= 1,
 	"gp+": func(): Game.goal_pts += 1,
 	"gp-": func(): if Game.goal_pts > 2: Game.goal_pts -= 1,

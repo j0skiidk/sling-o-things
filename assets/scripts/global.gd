@@ -31,7 +31,7 @@ var profile_list = {
 	},
 	"ui" : {
 		"kb" : {
-			"accept" : [KEY_ENTER, KEY_SPACE],
+			"accept" : KEY_ENTER,
 			"back" : KEY_BACKSPACE,
 			"pause" : KEY_ESCAPE
 		},
@@ -76,15 +76,6 @@ func _input(event: InputEvent) -> void:
 	var di = event.device
 	var dt
 	var dti
-	
-	var new_check = false
-	if event is InputEventJoypadButton: 
-		if profile_list["ui"]["joy"]["accept"] is Array: new_check = profile_list["ui"]["joy"]["accept"].has(event.button_index)
-		else: new_check = profile_list["ui"]["joy"]["accept"] == event.button_index
-	elif event is InputEventKey: 
-		if profile_list["ui"]["kb"]["accept"] is Array: new_check = profile_list["ui"]["kb"]["accept"].has(event.keycode)
-		else: new_check = profile_list["ui"]["kb"]["accept"] == event.keycode
-
 	if "Key" in str(event):
 		dt = "kb"
 	elif "Joy" in str(event):
@@ -93,7 +84,7 @@ func _input(event: InputEvent) -> void:
 	if dt: 
 		dti = dt + "_" + str(di)
 	
-	if dti not in devices and dt and get_tree().current_scene.is_in_group("add_player") and new_check:
+	if dti not in devices and dt and get_tree().current_scene.is_in_group("add_player"):
 		var dev_dict = {"profile" : "default", "plr_int": devices.size()}
 		devices[dti] = dev_dict
 		Game.add_player(dti)

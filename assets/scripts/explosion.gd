@@ -30,9 +30,9 @@ func _ready() -> void:
 
 	SFX.play_sound(
 		"res://assets/sounds/deltarune-explosion.mp3", 
-		randf_range(0.5, 1.5), 
+		randf_range(0.75, 1.25), 
 		false,
-		-12.5)
+		-7.5)
 
 func _process(delta: float) -> void:
 	for i : Node2D in get_overlapping_bodies():
