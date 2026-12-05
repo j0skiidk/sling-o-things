@@ -32,9 +32,10 @@ func _process(_delta: float) -> void:
 			start_time.wait_time = 3.0
 			start_time.one_shot = true
 			add_child(start_time)
-			for i in Game.players:
-				Game.kill_player(i)
-			start_time.timeout.connect(Game.new_scene.bind("picker"))
+			start_time.timeout.connect(func():
+				for i in Game.players:
+					Game.kill_player(i)
+				Game.new_scene("picker"))
 	else:
 		if start_time and !start_time.is_stopped():
 			start_time.stop()

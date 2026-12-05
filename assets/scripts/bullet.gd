@@ -22,7 +22,7 @@ var stats
 var fx = []
 
 var dust_pl = preload("res://assets/scenes/hit_particle.tscn")
-var bu_pl = preload("res://assets/scenes/bullet.tscn")
+var bu_pl = preload("res://assets/scenes/player/bullet.tscn")
 
 var grav : bool
 var is_bouncy : bool
@@ -169,7 +169,7 @@ func on_hb_area_entered(area: Area2D) -> void:
 			area.on_hit()
 			destroy()
 		# check for buttons
-		if area.is_in_group("bbtn"):
+		if area.is_in_group("bbtn") and area.visible:
 			# hit enemy
 			destroy()
 			area.on_hit(who.dti)

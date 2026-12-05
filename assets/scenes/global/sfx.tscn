@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cufyaysmf3axx"]
 
-[ext_resource type="Script" uid="uid://1hfrhxmh7qwh" path="res://sfx.gd" id="1_gt3m8"]
+[ext_resource type="Script" uid="uid://1hfrhxmh7qwh" path="res://assets/scripts/global/sfx.gd" id="1_gt3m8"]
 [ext_resource type="AudioStream" uid="uid://b0ytadl4p345q" path="res://assets/sounds/grenade-explosion.mp3" id="2_fybh7"]
 
 [node name="SFX" type="Node" unique_id=1028512418]

@@ -32,7 +32,7 @@ func _process(_delta: float) -> void:
 			"b_size" = "bullet size",
 			"gravity" = "ball gravity",
 			"amt" = "balls",
-			"spread" = "spread",
+			"spread" = "accuracy",
 			"time_charge" = "charge time",
 		}
 

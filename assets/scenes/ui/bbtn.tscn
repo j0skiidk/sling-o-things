@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dxyh38tnreig1"]
+
+[ext_resource type="Script" uid="uid://1ubi47a1jqqf" path="res://assets/scripts/ui/bbtn.gd" id="1_aupuy"]
+[ext_resource type="Texture2D" uid="uid://c58ambti48ply" path="res://assets/sprites/btn-icons/n_bbtn.png" id="2_kqxad"]
+[ext_resource type="Theme" uid="uid://r7uxcf87xv3s" path="res://assets/fonts/main-theme.tres" id="3_ixo2g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n824q"]
+size = Vector2(48, 48)
+
+[node name="bbtn" type="Area2D" unique_id=1977742870 groups=["bbtn"]]
+script = ExtResource("1_aupuy")
+
+[node name="collision" type="CollisionShape2D" parent="." unique_id=1545441368]
+shape = SubResource("RectangleShape2D_n824q")
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=1567948138]
+scale = Vector2(3, 3)
+texture = ExtResource("2_kqxad")
+
+[node name="plrRCount" type="RichTextLabel" parent="." unique_id=2039038251]
+z_index = 5
+offset_top = -39.0
+offset_right = 240.0
+offset_bottom = 1.0
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.5, -0.5)
+theme = ExtResource("3_ixo2g")
+bbcode_enabled = true
+text = "[font_size=16][b][i]match settings"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1

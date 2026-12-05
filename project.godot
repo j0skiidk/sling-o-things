@@ -21,7 +21,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Global="*res://assets/scripts/global.gd"
+Global="*res://assets/scripts/global/global.gd"
 Game="*uid://bquj60viqew4v"
 Music="*uid://bfpreaaqay314"
 SFX="*uid://cufyaysmf3axx"

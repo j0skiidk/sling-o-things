@@ -1,14 +1,49 @@
 [gd_scene format=3 uid="uid://mamgftvyt4w8"]
 
-[ext_resource type="Script" uid="uid://qtwduel5821o" path="res://assets/scripts/ball_btn.gd" id="1_x7uow"]
 [ext_resource type="Texture2D" uid="uid://0y2s2p3bgcoq" path="res://assets/sprites/btn_bg.png" id="2_mki2x"]
 [ext_resource type="Texture2D" uid="uid://b1j83fu4h0aab" path="res://assets/sprites/btn-icons/btn_blank.png" id="3_vewvk"]
+
+[sub_resource type="GDScript" id="GDScript_7hx85"]
+script/source = "extends Area2D
+
+@export var trigger: String
+var hit_dti : String
+
+var t_list = {
+	\"play\": {
+		\"img\": \"res://assets/sprites/btn-icons/btn_play.png\",
+		\"func\": func(): get_tree().change_scene_to_file(\"res://assets/scenes/world.tscn\")
+	},
+	\"settings\": {
+		
+	}
+}
+func _ready() -> void:
+	var col = $collision
+	var new_col = CollisionShape2D.new()
+	var sh = RectangleShape2D.new()
+	sh.size = $control.size
+	new_col.shape = sh
+	
+	col.queue_free()
+	add_child(new_col)
+
+func _process(delta: float) -> void:
+	if trigger and t_list.has(trigger):
+		if t_list[trigger].has(\"img\") and t_list[trigger][\"img\"] != \"\":
+			$control/sprite.texture = load(t_list[trigger][\"img\"])
+
+func on_hit(dti: String):
+	hit_dti = dti
+	if t_list.has(trigger) and t_list[trigger].has(\"func\"):
+		t_list[trigger][\"func\"].call()
+"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n824q"]
 size = Vector2(32, 32)
 
 [node name="ballBTN" type="Area2D" unique_id=1294620468]
-script = ExtResource("1_x7uow")
+script = SubResource("GDScript_7hx85")
 
 [node name="control" type="Control" parent="." unique_id=1708269964]
 layout_mode = 3

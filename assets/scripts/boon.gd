@@ -69,11 +69,7 @@ func trigger(dti: String):
 			return
 	Game.add_boon(dti, n)
 	new_boon()
-	var curs : Cursor
-	for i in get_tree().current_scene.get_children():
-		if i is Cursor:
-			curs = i
-	
+	var curs : Cursor = Game.find_cursor(dti)
 	if curs.b_picks > 1:
 		curs.b_picks -= 1
 	else:

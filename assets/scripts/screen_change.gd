@@ -4,10 +4,10 @@ extends Control
 @export var next = ""
 
 var pl = {
-	"lobby" : "res://assets/scenes/lobby.tscn",
-	"menu" : "res://assets/scenes/main.tscn",
-	"match" : "res://assets/scenes/world.tscn",
-	"picker" : "res://assets/scenes/item_picker.tscn",
+	"lobby" : "res://assets/scenes/roots/lobby.tscn",
+	"menu" : "res://assets/scenes/roots/main.tscn",
+	"match" : "res://assets/scenes/roots/world.tscn",
+	"picker" : "res://assets/scenes/roots/item_picker.tscn",
 }
 
 func _ready() -> void:

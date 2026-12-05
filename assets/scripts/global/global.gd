@@ -3,9 +3,9 @@ extends Node
 ## NOTES:
 # you wanted to call this "the sling of things"
 
-var ch_pl = preload("res://assets/scenes/player.tscn")
-var cu_pl = preload("res://assets/scenes/cursor.tscn")
-var pt_pl = preload("res://assets/scenes/player_tab.tscn")
+var ch_pl = preload("res://assets/scenes/player/player.tscn")
+var cu_pl = preload("res://assets/scenes/player/cursor.tscn")
+var pt_pl = preload("res://assets/scenes/player/player_tab.tscn")
 var dev
 
 var devices = {}
@@ -57,11 +57,6 @@ var plr_colors = [
 	Color("40ffffff"),
 	Color("ff40ffff")
 ]
-
-var enemy_types = {
-	"r" : preload("res://assets/scenes/richard.tscn"),
-	"f" : preload("res://assets/scenes/franklin.tscn")
-}
 
 @onready var scene = get_tree().current_scene
 

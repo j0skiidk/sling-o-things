@@ -50,19 +50,16 @@ var time_death : Timer
 var cam : Camera2D
 @onready var inp_delay = $inputDelay
 
-var ss_pl = preload("res://assets/scenes/slingshot.tscn")
+var ss_pl = preload("res://assets/scenes/player/slingshot.tscn")
 var ss : Node2D
 
-var bu_pl = preload("res://assets/scenes/bullet.tscn")
+var bu_pl = preload("res://assets/scenes/player/bullet.tscn")
 var bu : Node2D
 
-var dp_pl = preload("res://assets/scenes/death_particle.tscn")
-var dp : CPUParticles2D
-
-var ar_pl = preload("res://assets/scenes/arrow.tscn")
+var ar_pl = preload("res://assets/scenes/player/arrow.tscn")
 var ar : Node2D
 
-var ph_pl = preload("res://assets/scenes/p_hud.tscn")
+var ph_pl = preload("res://assets/scenes/player/p_hud.tscn")
 var ph : Node2D
 
 var scene : Node
@@ -486,6 +483,7 @@ func shoot(ang, dist):
 		b.global_position = global_position - hold_off
 		
 		var s = deg_to_rad(randf_range(-spr, spr))
+		if Game.state == "lobby": s = 0
 		b.shoot(ang + s, dist)
 	else:
 		var bu_array = []

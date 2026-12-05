@@ -26,9 +26,10 @@ var state = "main"
 var is_paused = false
 var paused_by : String
 var pause_delay : Timer
-var pm_pl = preload("res://assets/scenes/pause_menu.tscn")
+var pm_pl = preload("res://assets/scenes/ui/pause_menu.tscn")
 var pm
 var pv_pl = preload("res://assets/scenes/points_view.tscn")
+var cu_pl = preload("res://assets/scenes/player/cursor.tscn")
 var cur
 var sc_pl = preload("res://assets/scenes/screen_change.tscn")
 
@@ -329,7 +330,7 @@ func kill_player(dti: String):
 		plrs_dead.append(dti)
 		plrs_alive.erase(dti)
 
-func add_boon(dti, boon): # keep your original func signature
+func add_boon(dti, boon):
 	# make sure the boon and player exist
 	if !players.has(dti) or !boon_list.has(boon):
 		push_warning("bad boon: %s for %s" % [boon, dti])
@@ -342,7 +343,8 @@ func add_boon(dti, boon): # keep your original func signature
 	var kept = []
 	for old in p["boons"]:
 		if new_conf.has(old) or boon_list[old].get("conf", []).has(boon):
-			print("player %s lost boon %s (conflicts with %s)" % [dti, old, boon])
+			# print("player %s lost boon %s (conflicts with %s)" % [dti, old, boon])
+			return
 		else:
 			kept.append(old)
 
@@ -358,7 +360,7 @@ func rebuild_stats(dti):
 		for stat_name in boon_list[b]["stats"]:
 			apply_stat(p["stats"], stat_name, boon_list[b]["stats"][stat_name])
 
-	print("player %s stats: %s" % [dti, p["stats"]])
+	# print("player %s stats: %s" % [dti, p["stats"]])
 
 func apply_stat(stats, stat_name, data):
 	var type = data["type"]
@@ -411,7 +413,7 @@ func pause(dti: String):
 		pause_delay.start()
 		is_paused = true
 		paused_by = dti
-		cur = Global.cu_pl.instantiate()
+		cur = cu_pl.instantiate()
 		cur.global_position = get_viewport().get_visible_rect().size/2
 		cur.dti = dti
 		cur.profile = Global.devices[dti]["profile"]

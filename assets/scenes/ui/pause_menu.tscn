@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dajmw6gaq8cy4"]
 
-[ext_resource type="PackedScene" uid="uid://yqgcgfegg1io" path="res://assets/scenes/cur_btn.tscn" id="1_hdmo1"]
-[ext_resource type="Script" uid="uid://nke0t56w5k50" path="res://assets/scripts/pause_menu.gd" id="1_uo1om"]
+[ext_resource type="PackedScene" uid="uid://yqgcgfegg1io" path="res://assets/scenes/ui/cur_btn.tscn" id="1_hdmo1"]
+[ext_resource type="Script" uid="uid://nke0t56w5k50" path="res://assets/scripts/ui/pause_menu.gd" id="1_uo1om"]
 
 [sub_resource type="Animation" id="Animation_yf6nb"]
 length = 0.001

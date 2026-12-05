@@ -4,8 +4,10 @@ class_name Cursor
 @onready var cl_time = $clickDelay
 var anim_p : AnimationPlayer
 
-var ar_pl = preload("res://assets/scenes/arrow.tscn")
+var ar_pl = preload("res://assets/scenes/player/arrow.tscn")
 var ar
+var ph_pl = preload("res://assets/scenes/player/p_hud.tscn")
+var ph
 
 var profile : String
 var dti : String
@@ -29,6 +31,12 @@ func _ready() -> void:
 	
 	if Game.state == "picking":
 		b_picks = Game.b_picks
+		
+		# make the HUD
+		ph = ph_pl.instantiate()
+		ph.dti = dti
+		ph.plr_int = plr_int
+		add_child(ph)
 	
 	# print($area.can_process(), " ", $area/collision.can_process())
 

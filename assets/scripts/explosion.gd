@@ -32,11 +32,11 @@ func _ready() -> void:
 		"res://assets/sounds/deltarune-explosion.mp3", 
 		randf_range(0.5, 1.5), 
 		false,
-		-12.5)
+		-15)
 
 func _process(delta: float) -> void:
 	for i : Node2D in get_overlapping_bodies():
 		if i is Player and !hit_list.has(i) and Game.plrs_alive.has(who.dti) and Game.plrs_alive.has(i.dti):
 			hit_list.append(i)
 			i.on_hurt(2 * mult / stats["b"]["amt"])
-			i.knockback(global_position.angle_to_point(i.global_position), 1 + (.25 * (mult - 1)))
+			i.knockback(global_position.angle_to_point(i.global_position), .1 * mult)

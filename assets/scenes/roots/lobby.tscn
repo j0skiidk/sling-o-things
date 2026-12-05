@@ -1,35 +1,41 @@
 [gd_scene format=4 uid="uid://c4ht8oye7iojv"]
 
-[ext_resource type="Script" uid="uid://20alrbdth1i5" path="res://assets/scripts/lobby.gd" id="1_vfkro"]
-[ext_resource type="PackedScene" uid="uid://q0kfnieqity2" path="res://assets/scenes/platform.tscn" id="2_87ruf"]
-[ext_resource type="Texture2D" uid="uid://2xvc4kr43c2w" path="res://assets/sprites/bg_doodles.png" id="3_qe23s"]
-[ext_resource type="PackedScene" uid="uid://cmoekdiwp0qb6" path="res://assets/scenes/cam_2d.tscn" id="3_ydlbi"]
-[ext_resource type="TileSet" uid="uid://coftqkkqy80x4" path="res://assets/other/ts-floor.tres" id="5_oo8yk"]
-[ext_resource type="Script" uid="uid://sms4ak3cbquf" path="res://assets/scripts/game_setter.gd" id="6_6ddyr"]
-[ext_resource type="Script" uid="uid://b0fnorc0y7xik" path="res://assets/scripts/g_settings.gd" id="7_q8pmi"]
-[ext_resource type="Script" uid="uid://dqiwq81ie2fhy" path="res://assets/scripts/ready_box.gd" id="8_g4tfb"]
-[ext_resource type="Script" uid="uid://dcgkfpbq2lbc3" path="res://assets/scripts/cur_btn.gd" id="8_pn6mt"]
-[ext_resource type="Theme" uid="uid://r7uxcf87xv3s" path="res://assets/fonts/main-theme.tres" id="9_6ddyr"]
-[ext_resource type="Texture2D" uid="uid://0y2s2p3bgcoq" path="res://assets/sprites/btn_bg.png" id="9_dsq77"]
+[ext_resource type="Script" uid="uid://20alrbdth1i5" path="res://assets/scripts/lobby.gd" id="1_ke8gk"]
+[ext_resource type="PackedScene" uid="uid://q0kfnieqity2" path="res://assets/scenes/platform.tscn" id="2_5b8g6"]
+[ext_resource type="Texture2D" uid="uid://2xvc4kr43c2w" path="res://assets/sprites/bg_doodles.png" id="3_rr1ko"]
+[ext_resource type="TileSet" uid="uid://coftqkkqy80x4" path="res://assets/other/ts-floor.tres" id="4_ik2se"]
+[ext_resource type="Script" uid="uid://dqiwq81ie2fhy" path="res://assets/scripts/ready_box.gd" id="5_2sdur"]
+[ext_resource type="Script" uid="uid://sms4ak3cbquf" path="res://assets/scripts/game_setter.gd" id="6_306sw"]
+[ext_resource type="Script" uid="uid://1ubi47a1jqqf" path="res://assets/scripts/ui/bbtn.gd" id="7_ke8gk"]
+[ext_resource type="Texture2D" uid="uid://c58ambti48ply" path="res://assets/sprites/btn-icons/n_bbtn.png" id="8_fakdb"]
+[ext_resource type="Theme" uid="uid://r7uxcf87xv3s" path="res://assets/fonts/main-theme.tres" id="9_rbgnm"]
+[ext_resource type="PackedScene" uid="uid://o7kphowj7vmu" path="res://assets/scenes/ui/m_set.tscn" id="10_5b8g6"]
+[ext_resource type="Script" uid="uid://b0fnorc0y7xik" path="res://assets/scripts/g_settings.gd" id="10_dv2yx"]
+[ext_resource type="Texture2D" uid="uid://0y2s2p3bgcoq" path="res://assets/sprites/btn_bg.png" id="11_xljxt"]
+[ext_resource type="Script" uid="uid://dcgkfpbq2lbc3" path="res://assets/scripts/ui/cur_btn.gd" id="12_qa6ai"]
+[ext_resource type="PackedScene" uid="uid://cmoekdiwp0qb6" path="res://assets/scenes/cam_2d.tscn" id="13_73dpf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2k7wo"]
 size = Vector2(240, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n824q"]
+size = Vector2(48, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_unl2x"]
 size = Vector2(64, 32)
 
 [node name="lobby" type="Node2D" unique_id=281263899 groups=["add_player"]]
-script = ExtResource("1_vfkro")
+script = ExtResource("1_ke8gk")
 
 [node name="platforms" type="Node" parent="." unique_id=817945792]
 
-[node name="platform" parent="platforms" unique_id=2026858700 instance=ExtResource("2_87ruf")]
+[node name="platform" parent="platforms" unique_id=2026858700 instance=ExtResource("2_5b8g6")]
 
-[node name="wallL" parent="platforms" unique_id=528533884 instance=ExtResource("2_87ruf")]
+[node name="wallL" parent="platforms" unique_id=528533884 instance=ExtResource("2_5b8g6")]
 position = Vector2(-1024, 0)
 rotation = 1.5707964
 
-[node name="wallR" parent="platforms" unique_id=2081071778 instance=ExtResource("2_87ruf")]
+[node name="wallR" parent="platforms" unique_id=2081071778 instance=ExtResource("2_5b8g6")]
 position = Vector2(1024, 0)
 rotation = -1.5707964
 
@@ -46,7 +52,7 @@ repeat_times = 8
 [node name="sky" type="Sprite2D" parent="skyPLX" unique_id=1815831672]
 modulate = Color(0.46544576, 0.39170167, 0.72017664, 1)
 scale = Vector2(2, 2)
-texture = ExtResource("3_qe23s")
+texture = ExtResource("3_rr1ko")
 
 [node name="floorPLX" type="Parallax2D" parent="." unique_id=2031737926]
 scroll_scale = Vector2(0.95, 0.95)
@@ -55,19 +61,19 @@ scroll_scale = Vector2(0.95, 0.95)
 modulate = Color(0.85, 0.85, 0.85, 1)
 scale = Vector2(3, 3)
 tile_map_data = PackedByteArray("AAABAAUAAAABAAEAAAABAAYAAAABAAEAAAABAAcAAAABAAEAAAABAAgAAAABAAEAAAACAAUAAAABAAEAAAACAAYAAAABAAEAAAACAAcAAAABAAEAAAACAAgAAAABAAEAAAADAAUAAAABAAEAAAADAAYAAAABAAEAAAADAAcAAAABAAEAAAADAAgAAAABAAEAAAAEAAUAAAABAAEAAAAEAAYAAAABAAEAAAAEAAcAAAABAAEAAAAEAAgAAAABAAEAAAAFAAUAAAABAAEAAAAFAAYAAAABAAEAAAAFAAcAAAABAAEAAAAFAAgAAAABAAEAAAAGAAUAAAABAAEAAAAGAAYAAAABAAEAAAAGAAcAAAABAAEAAAAGAAgAAAABAAEAAAAHAAUAAAABAAEAAAAHAAYAAAABAAEAAAAHAAcAAAABAAEAAAAHAAgAAAABAAEAAAAIAAUAAAABAAEAAAAIAAYAAAABAAEAAAAIAAcAAAABAAEAAAAIAAgAAAABAAEAAAAJAAUAAAABAAEAAAAJAAYAAAABAAEAAAAJAAcAAAABAAEAAAAJAAgAAAABAAEAAAAKAAUAAAABAAEAAAAKAAYAAAABAAEAAAAKAAcAAAABAAEAAAAKAAgAAAABAAEAAAALAAUAAAABAAEAAAALAAYAAAABAAEAAAALAAcAAAABAAEAAAALAAgAAAABAAEAAAAMAAUAAAABAAEAAAAMAAYAAAABAAEAAAAMAAcAAAABAAEAAAAMAAgAAAABAAEAAAANAAUAAAABAAEAAAANAAYAAAABAAEAAAANAAcAAAABAAEAAAANAAgAAAABAAEAAAAOAAUAAAABAAEAAAAOAAYAAAABAAEAAAAOAAcAAAABAAEAAAAOAAgAAAABAAEAAAAPAAUAAAABAAEAAAAPAAYAAAABAAEAAAAPAAcAAAABAAEAAAAPAAgAAAABAAEAAADw/wUAAAABAAEAAADw/wYAAAABAAEAAADw/wcAAAABAAEAAADw/wgAAAABAAEAAADx/wUAAAABAAEAAADx/wYAAAABAAEAAADx/wcAAAABAAEAAADx/wgAAAABAAEAAADy/wUAAAABAAEAAADy/wYAAAABAAEAAADy/wcAAAABAAEAAADy/wgAAAABAAEAAADz/wUAAAABAAEAAADz/wYAAAABAAEAAADz/wcAAAABAAEAAADz/wgAAAABAAEAAAD0/wUAAAABAAEAAAD0/wYAAAABAAEAAAD0/wcAAAABAAEAAAD0/wgAAAABAAEAAAD1/wUAAAABAAEAAAD1/wYAAAABAAEAAAD1/wcAAAABAAEAAAD1/wgAAAABAAEAAAD2/wUAAAABAAEAAAD2/wYAAAABAAEAAAD2/wcAAAABAAEAAAD2/wgAAAABAAEAAAD3/wUAAAABAAEAAAD3/wYAAAABAAEAAAD3/wcAAAABAAEAAAD3/wgAAAABAAEAAAD4/wUAAAABAAEAAAD4/wYAAAABAAEAAAD4/wcAAAABAAEAAAD4/wgAAAABAAEAAAD5/wUAAAABAAEAAAD5/wYAAAABAAEAAAD5/wcAAAABAAEAAAD5/wgAAAABAAEAAAD6/wUAAAABAAEAAAD6/wYAAAABAAEAAAD6/wcAAAABAAEAAAD6/wgAAAABAAEAAAD7/wUAAAABAAEAAAD7/wYAAAABAAEAAAD7/wcAAAABAAEAAAD7/wgAAAABAAEAAAD8/wUAAAABAAEAAAD8/wYAAAABAAEAAAD8/wcAAAABAAEAAAD8/wgAAAABAAEAAAD9/wUAAAABAAEAAAD9/wYAAAABAAEAAAD9/wcAAAABAAEAAAD9/wgAAAABAAEAAAD+/wUAAAABAAEAAAD+/wYAAAABAAEAAAD+/wcAAAABAAEAAAD+/wgAAAABAAEAAAD//wUAAAABAAEAAAD//wYAAAABAAEAAAD//wcAAAABAAEAAAD//wgAAAABAAEAAAAAAAUAAAABAAEAAAAAAAYAAAABAAEAAAAAAAcAAAABAAEAAAAAAAgAAAABAAEAAADw/wQAAAABAAEAAADx/wQAAAABAAEAAADy/wQAAAABAAEAAADz/wQAAAABAAEAAAD0/wQAAAABAAEAAAD1/wQAAAABAAEAAAD2/wQAAAABAAEAAAD3/wQAAAABAAEAAAD4/wQAAAABAAEAAAD5/wQAAAABAAEAAAD6/wQAAAABAAEAAAD7/wQAAAABAAEAAAD8/wQAAAABAAEAAAD9/wQAAAABAAEAAAD+/wQAAAABAAEAAAD//wQAAAABAAEAAAAAAAQAAAABAAEAAAABAAQAAAABAAEAAAACAAQAAAABAAEAAAADAAQAAAABAAEAAAAEAAQAAAABAAEAAAAFAAQAAAABAAEAAAAGAAQAAAABAAEAAAAHAAQAAAABAAEAAAAIAAQAAAABAAEAAAAJAAQAAAABAAEAAAAKAAQAAAABAAEAAAALAAQAAAABAAEAAAAMAAQAAAABAAEAAAANAAQAAAABAAEAAAAOAAQAAAABAAEAAAAPAAQAAAABAAEAAADr////AAABAAEAAADr/wAAAAABAAEAAADr/wEAAAABAAEAAADr/wIAAAABAAEAAADr/wMAAAABAAEAAADr/wQAAAABAAEAAADr/wUAAAABAAEAAADr/wYAAAABAAEAAADr/wcAAAABAAEAAADr/wgAAAABAAEAAADr/wkAAAABAAEAAADr/woAAAABAAEAAADs////AAABAAEAAADs/wAAAAABAAEAAADs/wEAAAABAAEAAADs/wIAAAABAAEAAADs/wMAAAABAAEAAADs/wQAAAABAAEAAADs/wUAAAABAAEAAADs/wYAAAABAAEAAADs/wcAAAABAAEAAADs/wgAAAABAAEAAADs/wkAAAABAAEAAADs/woAAAABAAEAAADt////AAABAAEAAADt/wAAAAABAAEAAADt/wEAAAABAAEAAADt/wIAAAABAAEAAADt/wMAAAABAAEAAADt/wQAAAABAAEAAADt/wUAAAABAAEAAADt/wYAAAABAAEAAADt/wcAAAABAAEAAADt/wgAAAABAAEAAADt/wkAAAABAAEAAADt/woAAAABAAEAAADu////AAABAAEAAADu/wAAAAABAAEAAADu/wEAAAABAAEAAADu/wIAAAABAAEAAADu/wMAAAABAAEAAADu/wQAAAABAAEAAADu/wUAAAABAAEAAADu/wYAAAABAAEAAADu/wcAAAABAAEAAADu/wgAAAABAAEAAADu/wkAAAABAAEAAADu/woAAAABAAEAAADv////AAABAAEAAADv/wAAAAABAAEAAADv/wEAAAABAAEAAADv/wIAAAABAAEAAADv/wMAAAABAAEAAADv/wQAAAABAAEAAADv/wUAAAABAAEAAADv/wYAAAABAAEAAADv/wcAAAABAAEAAADv/wgAAAABAAEAAADv/wkAAAABAAEAAADv/woAAAABAAEAAADw////AAABAAEAAADw/wAAAAABAAEAAADw/wEAAAABAAEAAADw/wIAAAABAAEAAADw/wMAAAABAAEAAADw/wkAAAABAAEAAADw/woAAAABAAEAAADx////AAABAAEAAADx/wAAAAABAAEAAADx/wEAAAABAAEAAADx/wIAAAABAAEAAADx/wMAAAABAAEAAADx/wkAAAABAAEAAADx/woAAAABAAEAAADy////AAABAAEAAADy/wAAAAABAAEAAADy/wEAAAABAAEAAADy/wIAAAABAAEAAADy/wMAAAABAAEAAADy/wkAAAABAAEAAADy/woAAAABAAEAAADz////AAABAAEAAADz/wAAAAABAAEAAADz/wEAAAABAAEAAADz/wIAAAABAAEAAADz/wMAAAABAAEAAADz/wkAAAABAAEAAADz/woAAAABAAEAAAD0////AAABAAEAAAD0/wAAAAABAAEAAAD0/wEAAAABAAEAAAD0/wIAAAABAAEAAAD0/wMAAAABAAEAAAD0/wkAAAABAAEAAAD0/woAAAABAAEAAAD1////AAABAAEAAAD1/wAAAAABAAEAAAD1/wEAAAABAAEAAAD1/wIAAAABAAEAAAD1/wMAAAABAAEAAAD1/wkAAAABAAEAAAD1/woAAAABAAEAAAD2////AAABAAEAAAD2/wAAAAABAAEAAAD2/wEAAAABAAEAAAD2/wIAAAABAAEAAAD2/wMAAAABAAEAAAD2/wkAAAABAAEAAAD2/woAAAABAAEAAAD3////AAABAAEAAAD3/wAAAAABAAEAAAD3/wEAAAABAAEAAAD3/wIAAAABAAEAAAD3/wMAAAABAAEAAAD3/wkAAAABAAEAAAD3/woAAAABAAEAAAD4////AAABAAEAAAD4/wAAAAABAAEAAAD4/wEAAAABAAEAAAD4/wIAAAABAAEAAAD4/wMAAAABAAEAAAD4/wkAAAABAAEAAAD4/woAAAABAAEAAAD5////AAABAAEAAAD5/wAAAAABAAEAAAD5/wEAAAABAAEAAAD5/wIAAAABAAEAAAD5/wMAAAABAAEAAAD5/wkAAAABAAEAAAD5/woAAAABAAEAAAD6////AAABAAEAAAD6/wAAAAABAAEAAAD6/wEAAAABAAEAAAD6/wIAAAABAAEAAAD6/wMAAAABAAEAAAD6/wkAAAABAAEAAAD6/woAAAABAAEAAAD7////AAABAAEAAAD7/wAAAAABAAEAAAD7/wEAAAABAAEAAAD7/wIAAAABAAEAAAD7/wMAAAABAAEAAAD7/wkAAAABAAEAAAD7/woAAAABAAEAAAD8////AAABAAEAAAD8/wAAAAABAAEAAAD8/wEAAAABAAEAAAD8/wIAAAABAAEAAAD8/wMAAAABAAEAAAD8/wkAAAABAAEAAAD8/woAAAABAAEAAAD9////AAABAAEAAAD9/wAAAAABAAEAAAD9/wEAAAABAAEAAAD9/wIAAAABAAEAAAD9/wMAAAABAAEAAAD9/wkAAAABAAEAAAD9/woAAAABAAEAAAD+////AAABAAEAAAD+/wAAAAABAAEAAAD+/wEAAAABAAEAAAD+/wIAAAABAAEAAAD+/wMAAAABAAEAAAD+/wkAAAABAAEAAAD+/woAAAABAAEAAAD/////AAABAAEAAAD//wAAAAABAAEAAAD//wEAAAABAAEAAAD//wIAAAABAAEAAAD//wMAAAABAAEAAAD//wkAAAABAAEAAAD//woAAAABAAEAAAAAAP//AAABAAEAAAAAAAEAAAABAAEAAAAAAAIAAAABAAEAAAAAAAMAAAABAAEAAAAAAAkAAAABAAEAAAAAAAoAAAABAAEAAAABAP//AAABAAEAAAABAAAAAAABAAEAAAABAAEAAAABAAEAAAABAAIAAAABAAEAAAABAAMAAAABAAEAAAABAAkAAAABAAEAAAABAAoAAAABAAEAAAACAP//AAABAAEAAAACAAAAAAABAAEAAAACAAEAAAABAAEAAAACAAIAAAABAAEAAAACAAMAAAABAAEAAAACAAkAAAABAAEAAAACAAoAAAABAAEAAAADAP//AAABAAEAAAADAAAAAAABAAEAAAADAAEAAAABAAEAAAADAAIAAAABAAEAAAADAAMAAAABAAEAAAADAAkAAAABAAEAAAADAAoAAAABAAEAAAAEAP//AAABAAEAAAAEAAAAAAABAAEAAAAEAAEAAAABAAEAAAAEAAIAAAABAAEAAAAEAAMAAAABAAEAAAAEAAkAAAABAAEAAAAEAAoAAAABAAEAAAAFAP//AAABAAEAAAAFAAAAAAABAAEAAAAFAAEAAAABAAEAAAAFAAIAAAABAAEAAAAFAAMAAAABAAEAAAAFAAkAAAABAAEAAAAFAAoAAAABAAEAAAAGAP//AAABAAEAAAAGAAAAAAABAAEAAAAGAAEAAAABAAEAAAAGAAIAAAABAAEAAAAGAAMAAAABAAEAAAAGAAkAAAABAAEAAAAGAAoAAAABAAEAAAAHAP//AAABAAEAAAAHAAAAAAABAAEAAAAHAAEAAAABAAEAAAAHAAIAAAABAAEAAAAHAAMAAAABAAEAAAAHAAkAAAABAAEAAAAHAAoAAAABAAEAAAAIAP//AAABAAEAAAAIAAAAAAABAAEAAAAIAAEAAAABAAEAAAAIAAIAAAABAAEAAAAIAAMAAAABAAEAAAAIAAkAAAABAAEAAAAIAAoAAAABAAEAAAAJAP//AAABAAEAAAAJAAAAAAABAAEAAAAJAAEAAAABAAEAAAAJAAIAAAABAAEAAAAJAAMAAAABAAEAAAAJAAkAAAABAAEAAAAJAAoAAAABAAEAAAAKAP//AAABAAEAAAAKAAAAAAABAAEAAAAKAAEAAAABAAEAAAAKAAIAAAABAAEAAAAKAAMAAAABAAEAAAAKAAkAAAABAAEAAAAKAAoAAAABAAEAAAALAP//AAABAAEAAAALAAAAAAABAAEAAAALAAEAAAABAAEAAAALAAIAAAABAAEAAAALAAMAAAABAAEAAAALAAkAAAABAAEAAAALAAoAAAABAAEAAAAMAP//AAABAAEAAAAMAAAAAAABAAEAAAAMAAEAAAABAAEAAAAMAAIAAAABAAEAAAAMAAMAAAABAAEAAAAMAAkAAAABAAEAAAAMAAoAAAABAAEAAAANAP//AAABAAEAAAANAAAAAAABAAEAAAANAAEAAAABAAEAAAANAAIAAAABAAEAAAANAAMAAAABAAEAAAANAAkAAAABAAEAAAANAAoAAAABAAEAAAAOAP//AAABAAEAAAAOAAAAAAABAAEAAAAOAAEAAAABAAEAAAAOAAIAAAABAAEAAAAOAAMAAAABAAEAAAAOAAkAAAABAAEAAAAOAAoAAAABAAEAAAAPAP//AAABAAEAAAAPAAAAAAABAAEAAAAPAAEAAAABAAEAAAAPAAIAAAABAAEAAAAPAAMAAAABAAEAAAAPAAkAAAABAAEAAAAPAAoAAAABAAEAAAAQAP//AAABAAEAAAAQAAAAAAABAAEAAAAQAAEAAAABAAEAAAAQAAIAAAABAAEAAAAQAAMAAAABAAEAAAAQAAQAAAABAAEAAAAQAAUAAAABAAEAAAAQAAYAAAABAAEAAAAQAAcAAAABAAEAAAAQAAgAAAABAAEAAAAQAAkAAAABAAEAAAAQAAoAAAABAAEAAAARAP//AAABAAEAAAARAAAAAAABAAEAAAARAAEAAAABAAEAAAARAAIAAAABAAEAAAARAAMAAAABAAEAAAARAAQAAAABAAEAAAARAAUAAAABAAEAAAARAAYAAAABAAEAAAARAAcAAAABAAEAAAARAAgAAAABAAEAAAARAAkAAAABAAEAAAARAAoAAAABAAEAAAASAP//AAABAAEAAAASAAAAAAABAAEAAAASAAEAAAABAAEAAAASAAIAAAABAAEAAAASAAMAAAABAAEAAAASAAQAAAABAAEAAAASAAUAAAABAAEAAAASAAYAAAABAAEAAAASAAcAAAABAAEAAAASAAgAAAABAAEAAAASAAkAAAABAAEAAAASAAoAAAABAAEAAAATAP//AAABAAEAAAATAAAAAAABAAEAAAATAAEAAAABAAEAAAATAAIAAAABAAEAAAATAAMAAAABAAEAAAATAAQAAAABAAEAAAATAAUAAAABAAEAAAATAAYAAAABAAEAAAATAAcAAAABAAEAAAATAAgAAAABAAEAAAATAAkAAAABAAEAAAATAAoAAAABAAEAAAAUAP//AAABAAEAAAAUAAAAAAABAAEAAAAUAAEAAAABAAEAAAAUAAIAAAABAAEAAAAUAAMAAAABAAEAAAAUAAQAAAABAAEAAAAUAAUAAAABAAEAAAAUAAYAAAABAAEAAAAUAAcAAAABAAEAAAAUAAgAAAABAAEAAAAUAAkAAAABAAEAAAAUAAoAAAABAAEAAAAVAP//AAACAAEAAAAVAAAAAAACAAEAAAAVAAEAAAACAAEAAAAVAAIAAAACAAEAAAAVAAMAAAACAAEAAAAVAAQAAAACAAEAAAAVAAUAAAACAAEAAAAVAAYAAAACAAEAAAAVAAcAAAACAAEAAAAVAAgAAAACAAEAAAAVAAkAAAACAAEAAAAVAAoAAAACAAEAAADr//7/AAABAAAAAADs//7/AAABAAAAAADt//7/AAABAAAAAADu//7/AAABAAAAAADv//7/AAABAAAAAADw//7/AAABAAAAAADx//7/AAABAAAAAADy//7/AAABAAAAAADz//7/AAABAAAAAAD0//7/AAABAAAAAAD1//7/AAABAAAAAAD2//7/AAABAAAAAAD3//7/AAABAAAAAAD4//7/AAABAAAAAAD5//7/AAABAAAAAAD6//7/AAABAAAAAAD7//7/AAABAAAAAAD8//7/AAABAAAAAAD9//7/AAABAAAAAAD+//7/AAABAAAAAAD///7/AAABAAAAAAAAAP7/AAABAAAAAAABAP7/AAABAAAAAAACAP7/AAABAAAAAAADAP7/AAABAAAAAAAEAP7/AAABAAAAAAAFAP7/AAABAAAAAAAGAP7/AAABAAAAAAAHAP7/AAABAAAAAAAIAP7/AAABAAAAAAAJAP7/AAABAAAAAAAKAP7/AAABAAAAAAALAP7/AAABAAAAAAAMAP7/AAABAAAAAAANAP7/AAABAAAAAAAOAP7/AAABAAAAAAAPAP7/AAABAAAAAAAQAP7/AAABAAAAAAARAP7/AAABAAAAAAASAP7/AAABAAAAAAATAP7/AAABAAAAAAAUAP7/AAABAAAAAAAVAP7/AAACAAAAAAAAAAAAAAABAAEAAADq//7/AAAAAAAAAADq////AAAAAAEAAADq/wAAAAAAAAEAAADq/wEAAAAAAAEAAADq/wIAAAAAAAEAAADq/wMAAAAAAAEAAADq/wQAAAAAAAEAAADq/wUAAAAAAAEAAADq/wYAAAAAAAEAAADq/wcAAAAAAAEAAADq/wgAAAAAAAEAAADq/wkAAAAAAAEAAADq/woAAAAAAAEAAAA=")
-tile_set = ExtResource("5_oo8yk")
+tile_set = ExtResource("4_ik2se")
 
 [node name="tmArena" type="TileMapLayer" parent="." unique_id=1460106133]
 scale = Vector2(3, 3)
 tile_map_data = PackedByteArray("AADx////AAAAAAAAAADy////AAACAAAAAADz////AAAEAAAAAAD0////AAAFAAAAAAD1////AAAFAAAAAAD2////AAAFAAAAAAD3////AAAGAAAAAAD4////AAAAAAAAAAD5////AAABAAAAAAD6////AAABAAAAAAD7////AAABAAAAAAD8////AAABAAAAAAD9////AAABAAAAAAD+////AAABAAAAAAD/////AAABAAAAAAAAAP//AAABAAAAAAABAP//AAABAAAAAAACAP//AAABAAAAAAADAP//AAABAAAAAAAEAP//AAABAAAAAAAFAP//AAABAAAAAAAGAP//AAABAAAAAAAHAP//AAACAAAAAAAIAP//AAAEAAAAAAAJAP//AAAFAAAAAAAKAP//AAAFAAAAAAALAP//AAAFAAAAAAAMAP//AAAGAAAAAAANAP//AAAAAAAAAAAOAP//AAACAAAAAADx/wAAAAAAAAIAAADy/wAAAAACAAIAAADz/wAAAAAEAAIAAAD0/wAAAAAFAAIAAAD1/wAAAAAFAAIAAAD2/wAAAAAFAAIAAAD3/wAAAAAGAAIAAAD4/wAAAAAAAAIAAAD5/wAAAAABAAIAAAD6/wAAAAABAAIAAAD7/wAAAAABAAIAAAD8/wAAAAABAAIAAAD9/wAAAAABAAIAAAD+/wAAAAABAAIAAAD//wAAAAABAAIAAAAAAAAAAAABAAIAAAABAAAAAAABAAIAAAACAAAAAAABAAIAAAADAAAAAAABAAIAAAAEAAAAAAABAAIAAAAFAAAAAAABAAIAAAAGAAAAAAABAAIAAAAHAAAAAAACAAIAAAAIAAAAAAAEAAIAAAAJAAAAAAAFAAIAAAAKAAAAAAAFAAIAAAALAAAAAAAFAAIAAAAMAAAAAAAGAAIAAAANAAAAAAAAAAIAAAAOAAAAAAACAAIAAAA=")
-tile_set = ExtResource("5_oo8yk")
+tile_set = ExtResource("4_ik2se")
 
 [node name="hitableBTN" type="Node" parent="." unique_id=182976956]
 
 [node name="readyBox" type="Area2D" parent="." unique_id=62071290]
 position = Vector2(504, 0)
 collision_layer = 0
-script = ExtResource("8_g4tfb")
+script = ExtResource("5_2sdur")
 
 [node name="collision" type="CollisionShape2D" parent="readyBox" unique_id=993654564]
 position = Vector2(0, -24)
@@ -76,16 +82,44 @@ shape = SubResource("RectangleShape2D_2k7wo")
 [node name="gameSetter" type="Area2D" parent="." unique_id=2077261832]
 position = Vector2(-504, 0)
 collision_layer = 0
-script = ExtResource("6_6ddyr")
+script = ExtResource("6_306sw")
 
 [node name="collision" type="CollisionShape2D" parent="gameSetter" unique_id=552145147]
 position = Vector2(0, -24)
 shape = SubResource("RectangleShape2D_2k7wo")
 
+[node name="matchBBtn" type="Area2D" parent="." unique_id=1977742870 groups=["bbtn"]]
+position = Vector2(0, -384)
+script = ExtResource("7_ke8gk")
+
+[node name="collision" type="CollisionShape2D" parent="matchBBtn" unique_id=1545441368]
+shape = SubResource("RectangleShape2D_n824q")
+
+[node name="sprite" type="Sprite2D" parent="matchBBtn" unique_id=1567948138]
+scale = Vector2(3, 3)
+texture = ExtResource("8_fakdb")
+
+[node name="plrRCount" type="RichTextLabel" parent="matchBBtn" unique_id=2039038251]
+z_index = 5
+offset_top = -39.0
+offset_right = 240.0
+offset_bottom = 1.0
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.5, -0.5)
+theme = ExtResource("9_rbgnm")
+bbcode_enabled = true
+text = "[font_size=16][b][i]match settings"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="mSet" parent="." unique_id=1118313693 instance=ExtResource("10_5b8g6")]
+position = Vector2(0, -256)
+
 [node name="gSettings" type="Node2D" parent="." unique_id=1993456719]
 modulate = Color(1, 1, 1, 0)
 position = Vector2(-512, -256)
-script = ExtResource("7_q8pmi")
+script = ExtResource("10_dv2yx")
 
 [node name="9patch" type="NinePatchRect" parent="gSettings" unique_id=1491284389]
 modulate = Color(0.27845326, 0.20932451, 0.32055005, 1)
@@ -100,7 +134,7 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 offset_transform_position_ratio = Vector2(-0.5, -0.5)
-texture = ExtResource("9_dsq77")
+texture = ExtResource("11_xljxt")
 region_rect = Rect2(0, 0, 16, 16)
 patch_margin_left = 5
 patch_margin_top = 4
@@ -112,7 +146,7 @@ process_mode = 3
 position = Vector2(144, -72)
 collision_layer = 16
 collision_mask = 0
-script = ExtResource("8_pn6mt")
+script = ExtResource("12_qa6ai")
 function = "ba+"
 txt = "[font_size=24][b]+"
 
@@ -138,7 +172,7 @@ grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-0.5, -0.5)
-texture = ExtResource("9_dsq77")
+texture = ExtResource("11_xljxt")
 region_rect = Rect2(0, 0, 16, 16)
 patch_margin_left = 5
 patch_margin_top = 4
@@ -157,7 +191,7 @@ grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-0.5, -0.5)
-theme = ExtResource("9_6ddyr")
+theme = ExtResource("9_rbgnm")
 bbcode_enabled = true
 text = "[font_size=12][b]+"
 fit_content = true
@@ -169,7 +203,7 @@ process_mode = 3
 position = Vector2(16, -72)
 collision_layer = 16
 collision_mask = 0
-script = ExtResource("8_pn6mt")
+script = ExtResource("12_qa6ai")
 function = "ba-"
 txt = "[font_size=24][b]-"
 
@@ -195,7 +229,7 @@ grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-0.5, -0.5)
-texture = ExtResource("9_dsq77")
+texture = ExtResource("11_xljxt")
 region_rect = Rect2(0, 0, 16, 16)
 patch_margin_left = 5
 patch_margin_top = 4
@@ -214,7 +248,7 @@ grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-0.5, -0.5)
-theme = ExtResource("9_6ddyr")
+theme = ExtResource("9_rbgnm")
 bbcode_enabled = true
 text = "[font_size=12][b]-
 "
@@ -227,7 +261,7 @@ process_mode = 3
 position = Vector2(144, -24)
 collision_layer = 16
 collision_mask = 0
-script = ExtResource("8_pn6mt")
+script = ExtResource("12_qa6ai")
 function = "bp+"
 txt = "[font_size=24][b]+"
 
@@ -253,7 +287,7 @@ grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-0.5, -0.5)
-texture = ExtResource("9_dsq77")
+texture = ExtResource("11_xljxt")
 region_rect = Rect2(0, 0, 16, 16)
 patch_margin_left = 5
 patch_margin_top = 4
@@ -272,7 +306,7 @@ grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-0.5, -0.5)
-theme = ExtResource("9_6ddyr")
+theme = ExtResource("9_rbgnm")
 bbcode_enabled = true
 text = "[font_size=12][b]+"
 fit_content = true
@@ -284,7 +318,7 @@ process_mode = 3
 position = Vector2(16, -24)
 collision_layer = 16
 collision_mask = 0
-script = ExtResource("8_pn6mt")
+script = ExtResource("12_qa6ai")
 function = "bp-"
 txt = "[font_size=24][b]-"
 
@@ -310,7 +344,7 @@ grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-0.5, -0.5)
-texture = ExtResource("9_dsq77")
+texture = ExtResource("11_xljxt")
 region_rect = Rect2(0, 0, 16, 16)
 patch_margin_left = 5
 patch_margin_top = 4
@@ -329,7 +363,7 @@ grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-0.5, -0.5)
-theme = ExtResource("9_6ddyr")
+theme = ExtResource("9_rbgnm")
 bbcode_enabled = true
 text = "[font_size=12][b]-
 "
@@ -342,7 +376,7 @@ process_mode = 3
 position = Vector2(144, 24)
 collision_layer = 16
 collision_mask = 0
-script = ExtResource("8_pn6mt")
+script = ExtResource("12_qa6ai")
 function = "gp+"
 txt = "[font_size=24][b]+"
 
@@ -368,7 +402,7 @@ grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-0.5, -0.5)
-texture = ExtResource("9_dsq77")
+texture = ExtResource("11_xljxt")
 region_rect = Rect2(0, 0, 16, 16)
 patch_margin_left = 5
 patch_margin_top = 4
@@ -387,7 +421,7 @@ grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-0.5, -0.5)
-theme = ExtResource("9_6ddyr")
+theme = ExtResource("9_rbgnm")
 bbcode_enabled = true
 text = "[font_size=12][b]+"
 fit_content = true
@@ -399,7 +433,7 @@ process_mode = 3
 position = Vector2(16, 24)
 collision_layer = 16
 collision_mask = 0
-script = ExtResource("8_pn6mt")
+script = ExtResource("12_qa6ai")
 function = "gp-"
 txt = "[font_size=24][b]-"
 
@@ -425,7 +459,7 @@ grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-0.5, -0.5)
-texture = ExtResource("9_dsq77")
+texture = ExtResource("11_xljxt")
 region_rect = Rect2(0, 0, 16, 16)
 patch_margin_left = 5
 patch_margin_top = 4
@@ -444,7 +478,7 @@ grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-0.5, -0.5)
-theme = ExtResource("9_6ddyr")
+theme = ExtResource("9_rbgnm")
 bbcode_enabled = true
 text = "[font_size=12][b]-
 "
@@ -457,7 +491,7 @@ process_mode = 3
 position = Vector2(80, 72)
 collision_layer = 16
 collision_mask = 0
-script = ExtResource("8_pn6mt")
+script = ExtResource("12_qa6ai")
 function = "byebye"
 txt = "[font_size=12][b]done"
 
@@ -483,7 +517,7 @@ grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-0.5, -0.5)
-texture = ExtResource("9_dsq77")
+texture = ExtResource("11_xljxt")
 region_rect = Rect2(0, 0, 16, 16)
 patch_margin_left = 5
 patch_margin_top = 4
@@ -502,7 +536,7 @@ grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-0.5, -0.5)
-theme = ExtResource("9_6ddyr")
+theme = ExtResource("9_rbgnm")
 bbcode_enabled = true
 text = "[font_size=12][b]done"
 fit_content = true
@@ -515,7 +549,7 @@ offset_left = -168.0
 offset_top = -88.0
 offset_right = -8.0
 offset_bottom = -56.0
-theme = ExtResource("9_6ddyr")
+theme = ExtResource("9_rbgnm")
 bbcode_enabled = true
 text = "[font_size=16]# of toy options:"
 fit_content = true
@@ -528,7 +562,7 @@ offset_left = -168.0
 offset_top = -40.0
 offset_right = -8.0
 offset_bottom = -8.0
-theme = ExtResource("9_6ddyr")
+theme = ExtResource("9_rbgnm")
 bbcode_enabled = true
 text = "[font_size=16]# of toy picks:"
 fit_content = true
@@ -541,7 +575,7 @@ offset_left = -168.0
 offset_top = 8.0
 offset_right = -8.0
 offset_bottom = 40.0
-theme = ExtResource("9_6ddyr")
+theme = ExtResource("9_rbgnm")
 bbcode_enabled = true
 text = "[font_size=16]# of points for win:"
 fit_content = true
@@ -554,7 +588,7 @@ offset_left = 56.0
 offset_top = -88.0
 offset_right = 104.0
 offset_bottom = -56.0
-theme = ExtResource("9_6ddyr")
+theme = ExtResource("9_rbgnm")
 bbcode_enabled = true
 text = "[font_size=16]#"
 fit_content = true
@@ -567,7 +601,7 @@ offset_left = 56.0
 offset_top = -40.0
 offset_right = 104.0
 offset_bottom = -8.0
-theme = ExtResource("9_6ddyr")
+theme = ExtResource("9_rbgnm")
 bbcode_enabled = true
 text = "[font_size=16]#"
 fit_content = true
@@ -580,14 +614,14 @@ offset_left = 56.0
 offset_top = 8.0
 offset_right = 104.0
 offset_bottom = 40.0
-theme = ExtResource("9_6ddyr")
+theme = ExtResource("9_rbgnm")
 bbcode_enabled = true
 text = "[font_size=16]#"
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="cam2D" parent="." unique_id=976942562 instance=ExtResource("3_ydlbi")]
+[node name="cam2D" parent="." unique_id=976942562 instance=ExtResource("13_73dpf")]
 
 [node name="ui" type="Node" parent="." unique_id=891142817]
 
@@ -597,7 +631,7 @@ offset_left = 384.0
 offset_top = -168.0
 offset_right = 624.0
 offset_bottom = -128.0
-theme = ExtResource("9_6ddyr")
+theme = ExtResource("9_rbgnm")
 bbcode_enabled = true
 text = "[font_size=16]0/0 players ready"
 fit_content = true
@@ -610,7 +644,7 @@ offset_left = 328.0
 offset_top = -136.0
 offset_right = 680.0
 offset_bottom = -96.0
-theme = ExtResource("9_6ddyr")
+theme = ExtResource("9_rbgnm")
 bbcode_enabled = true
 text = "[font_size=24][wave]STAND HERE TO READY UP"
 fit_content = true
@@ -623,7 +657,7 @@ offset_left = -664.0
 offset_top = -136.0
 offset_right = -344.0
 offset_bottom = -96.0
-theme = ExtResource("9_6ddyr")
+theme = ExtResource("9_rbgnm")
 bbcode_enabled = true
 text = "[font_size=24][wave]JUMP HERE FOR GAME RULES"
 fit_content = true
