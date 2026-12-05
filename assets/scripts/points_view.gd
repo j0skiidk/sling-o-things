@@ -36,7 +36,7 @@ func make_orbs():
 			s.texture = load("res://assets/sprites/crown.png")
 		else:
 			s.texture = load("res://assets/sprites/pellet.png")
-			s.modulate = Global.plr_colors[Game.find_player(dti).plr_int]
+			s.modulate = Global.plr_colors[Game.find_player(dti).plr_int % (Global.plr_colors.size() - 1)]
 		s.scale = Vector2.ZERO
 		add_child(s)
 		orbs.append(s)

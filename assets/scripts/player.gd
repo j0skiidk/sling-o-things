@@ -123,7 +123,7 @@ func _ready() -> void:
 		var mat = ShaderMaterial.new()
 		mat.shader = preload("res://assets/shaders/player.gdshader").duplicate()
 		model.material = mat
-		model.material.set_shader_parameter("shift_amount", Global.plr_colors[plr_int].h * 360)
+		model.material.set_shader_parameter("shift_amount", Global.plr_colors[plr_int % (Global.plr_colors.size() - 1)].h * 360)
 	
 	# leg states
 	leg_states = {
@@ -276,8 +276,8 @@ func _physics_process(_delta: float) -> void:
 				scene.add_child(vis_aim["mline"])
 				vis_aim["mx"].global_position = mrk_aim.global_position
 				vis_aim["mline"].set_point_position(0, mrk_aim.global_position)
-				vis_aim["mx"].modulate = Global.plr_colors[plr_int]
-				vis_aim["mline"].modulate = Global.plr_colors[plr_int]
+				vis_aim["mx"].modulate = Global.plr_colors[plr_int % (Global.plr_colors.size() - 1)]
+				vis_aim["mline"].modulate = Global.plr_colors[plr_int % (Global.plr_colors.size() - 1)]
 				if not is_aiming: is_aiming = true
 			else:
 				var dist = (mrk_aim.global_position - get_global_mouse_position())/5
@@ -322,8 +322,8 @@ func _physics_process(_delta: float) -> void:
 		vis_aim["line"].set_point_position(1, hold_off * 3 * chrg_mult)
 	
 	if chrg_mult > 0.85 and aim_dist > 32:
-		vis_aim["x"].modulate = Global.plr_colors[plr_int]
-		vis_aim["line"].modulate = Global.plr_colors[plr_int]
+		vis_aim["x"].modulate = Global.plr_colors[plr_int % (Global.plr_colors.size() - 1)]
+		vis_aim["line"].modulate = Global.plr_colors[plr_int % (Global.plr_colors.size() - 1)]
 	else:
 		vis_aim["x"].modulate = Color("ffffffff")
 		vis_aim["line"].modulate = Color("ffffffff")
@@ -384,7 +384,7 @@ func _physics_process(_delta: float) -> void:
 		# print("player " + dti + " is outside the arena")
 
 	## PLAYER UI
-	var plr_col = Global.plr_colors[plr_int]
+	var plr_col = Global.plr_colors[plr_int % (Global.plr_colors.size() - 1)]
 	var plr_cold = plr_col.lerp(Color("000000ff"), 0.75)
 	var n_pf = "[b][font_size=24][color=\"" + plr_col.to_html() + "\"][outline_color=\"" + plr_cold.to_html() + "\"][outline_size=6]"
 	

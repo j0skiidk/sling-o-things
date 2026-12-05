@@ -5,11 +5,13 @@ class_name Lobby
 @export var plr_amt : int
 @export var plrs_rdy : int
 
+var rdy_list = []
+
 var start_time : Timer = null
 
 func _ready() -> void:
 	Game.scene = self
-	if Game.state == "playing":
+	if Game.state == "playing" or "end" in Game.state:
 		Music.stream = load("res://assets/sounds/sot_menu.mp3")
 		Music.play()
 	Game.state = "lobby"
@@ -30,7 +32,9 @@ func _process(_delta: float) -> void:
 			start_time.wait_time = 3.0
 			start_time.one_shot = true
 			add_child(start_time)
-			start_time.timeout.connect(Game.new_scene.bind("match"))
+			for i in Game.players:
+				Game.kill_player(i)
+			start_time.timeout.connect(Game.new_scene.bind("picker"))
 	else:
 		if start_time and !start_time.is_stopped():
 			start_time.stop()
