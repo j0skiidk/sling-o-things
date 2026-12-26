@@ -5,7 +5,7 @@ class_name Boon
 var spr : Sprite2D
 var b_int = 0
 var time = 0.0
-var tt_pl = preload("res://assets/scenes/tooltip.tscn")
+var tt_pl = preload("res://assets/scenes/ui/tooltip.tscn")
 var tt : Control
 var is_touching = false
 

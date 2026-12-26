@@ -20,7 +20,7 @@ var walk_check: float
 var jump_check: bool
 var aim_check: bool
 
-var dir = 1
+var dir = 1.0
 var move_drag = 0.15
 
 var dmg_per: int = 0
@@ -41,12 +41,12 @@ var turn_off : Vector2
 var mrk_aim : Marker2D
 @onready var time_charge = $chargeTimer
 var chrg_mult : float
-@onready var ui_nam = $model/ui/name
-@onready var ui_per = $model/ui/percent
+@onready var ui_nam = $ui/name
+@onready var ui_per = $ui/percent
 var time_death : Timer
 @onready var model = $model
 @onready var anim_plr : AnimationPlayer = $animPlayer
-@onready var animTree : AnimationTree = $animTree
+@onready var anim_tree : AnimationTree = $animTree
 var cam : Camera2D
 @onready var inp_delay = $inputDelay
 
@@ -426,45 +426,42 @@ func _physics_process(_delta: float) -> void:
 	ui_per.text = "[font_size=48]" + p_pf + str(dmg_per) + "%"
 
 	## ANIMATIONS
-	# blend tree
-	if animTree:
-		var run_blend = animTree["parameters/run_blend/blend_amount"]
-		var run_dir = animTree["parameters/run_dir/blend_position"]
-		var jump_dir = animTree["parameters/jump_blend/jump_dir/blend_position"]
-		var is_jumping = false
-		var jump_blend = animTree["parameters/jump_blend/blend_position"]
-		
-		if is_on_floor():
-			animTree.set("parameters/jump_shot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
-			if is_jumping:
-				is_jumping = false
-			
-			if abs(walk_check) >= .1: 
-				animTree.set("parameters/run_blend/blend_amount", lerp(run_blend, 1.0, .25))
-				animTree.set("parameters/anim_speed/scale", 1.5)
-			else:
-				animTree.set("parameters/run_blend/blend_amount", lerp(run_blend, 0.0, .25))
-				animTree.set("parameters/anim_speed/scale", 1.0)
+	anim_tree["parameters/body_dir/blend_position"] = lerp(
+		anim_tree["parameters/body_dir/blend_position"],
+		sign(dir),
+		0.5)
+	anim_tree["parameters/walk_spd/blend_position"] = min(stats["run_mult"], 2.0)
+	model.skew = lerp(model.skew, walk_check * deg_to_rad(5), 0.05)
+	if is_on_floor():
+		anim_tree.set("parameters/jump_shot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
+		if abs(walk_check) >= 0.1:
+			anim_tree.set("parameters/walk_blend/blend_amount", lerp(
+				anim_tree["parameters/walk_blend/blend_amount"],
+				1.0,
+				0.25
+			))
 		else:
-			if !is_jumping:
-				animTree.set("parameters/jump_blend/blend_position", 0.0)
-				animTree.set("parameters/jump_shot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
-				is_jumping = true
-		
-		if is_jumping:
-			animTree.set("parameters/jump_blend/jump_dir/blend_position", lerp(jump_dir, walk_check, 0.5))
-			animTree.set("parameters/jump_blend/blend_position", lerp(jump_blend, velocity.normalized().y, .25))
-		
-		if run_blend >= .1:
-			animTree.set("parameters/run_dir/blend_position", lerp(run_dir, walk_check, 0.5))
+			anim_tree.set("parameters/walk_blend/blend_amount", lerp(
+				anim_tree["parameters/walk_blend/blend_amount"],
+				0.0,
+				0.25
+				))
+	else:
+		if not anim_tree["parameters/jump_shot/active"]:
+			anim_tree.set("parameters/jump_shot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+		anim_tree.set("parameters/jump_blend/blend_position", lerp(
+			anim_tree["parameters/jump_blend/blend_position"],
+			velocity.y / velocity.length(),
+			0.1
+			))
 
 	# face
-	var face = $model/head/face
+	var face = $model/body/head/face
 	if face:
 		if is_aiming:
-			face.position = lerp(face.position, (Vector2.RIGHT.rotated(hold_off.angle()) * 2) + Vector2(0,6), 0.25)
+			face.position = lerp(face.position, (Vector2.RIGHT.rotated(hold_off.angle()) * 2 * Vector2(sign(model.scale.x), 1)) + Vector2(0,6), 0.25)
 		else:
-			face.position = lerp(face.position, (Vector2.RIGHT.rotated(velocity.angle()) * 2) + Vector2(0,6), 0.25)
+			face.position = lerp(face.position, (Vector2.RIGHT.rotated(velocity.angle()) * 2 * Vector2(sign(model.scale.x), 1)) + Vector2(0,6), 0.25)
 
 	# slingshot
 	if !is_aiming:
@@ -550,3 +547,8 @@ func add_effects(n: Dictionary):
 				dmg_tick["poison"] = {"amt": 2, "dmg": n[i]}
 			else:
 				dmg_tick["poison"]["amt"] = 2
+
+func set_animation(n: String):
+	if anim_plr:
+		if (anim_plr.is_playing() and anim_plr.current_animation != n) or !anim_plr.is_playing():
+			anim_plr.play(n)

@@ -28,10 +28,10 @@ var paused_by : String
 var pause_delay : Timer
 var pm_pl = preload("res://assets/scenes/ui/pause_menu.tscn")
 var pm
-var pv_pl = preload("res://assets/scenes/points_view.tscn")
+var pv_pl = preload("res://assets/scenes/ui/points_view.tscn")
 var cu_pl = preload("res://assets/scenes/player/cursor.tscn")
 var cur
-var sc_pl = preload("res://assets/scenes/screen_change.tscn")
+var sc_pl = preload("res://assets/scenes/ui/screen_change.tscn")
 
 var winner : String
 var goal_pts = 5
